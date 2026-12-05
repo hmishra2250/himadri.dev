@@ -2,7 +2,6 @@ import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Home from "../../src/app/page";
 import ResumePage from "../../src/app/resume/page";
-import { SiteFooter } from "../../src/components/site/SiteFooter";
 import { SiteHeader } from "../../src/components/site/SiteHeader";
 
 export type RenderedPage = {
@@ -30,7 +29,6 @@ function render(path: string, page: () => React.ReactNode): RenderedPage {
       null,
       createElement(SiteHeader),
       createElement("main", { id: "main-content" }, page()),
-      createElement(SiteFooter),
     ),
   );
   const visible = html

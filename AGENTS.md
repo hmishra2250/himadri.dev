@@ -9,8 +9,8 @@ This repository contains himadri.dev, the personal site of Himadri Mishra: one h
 - Framework: Next.js App Router, statically prerendered
 - Language: TypeScript
 - UI: React server components
-- Styling: the himadri.dev Design System in `design-system/`, imported by `src/styles/globals.css` on top of Tailwind CSS v4 preflight; React components in `src/components/ds/`
-- Fonts: IBM Plex Sans and IBM Plex Mono through `next/font/google`
+- Styling: the himadri.dev Design System v3 in `design-system/v3/`, imported by `src/styles/globals.css` on top of Tailwind CSS v4 preflight; React components in `src/components/ds/`
+- Fonts: Geist and Geist Mono through `next/font/google`
 - Content model: typed modules under `src/content/`
 - Route authority: `src/lib/routes.ts`
 - Validation: local TypeScript scripts under `scripts/`
@@ -23,7 +23,7 @@ This repository contains himadri.dev, the personal site of Himadri Mishra: one h
 3. `src/content/proof.ts`
 4. `src/lib/routes.ts`
 5. `src/lib/validation.ts`
-6. `design-system/readme.md`
+6. `design-system/v3/readme.md`
 
 ## Route model
 
@@ -68,18 +68,17 @@ Every other path from earlier versions is retired in `src/lib/routes.ts` and red
 
 ## Design system
 
-- `design-system/` is the himadri.dev Design System and the single source for the site's look. It follows the claude.ai/design project (v2); `design-system/SYNC.md` records the differences. Read `design-system/readme.md` before any UI change.
-- `src/styles/globals.css` imports its tokens, `components/components.css` and `components/additions.css` directly. Do not copy design-system CSS into `src/`.
-- Build pages from the typed components in `src/components/ds/` (`Button`, `ArrowLink`, `Label`, `Status`, `Section`, `PageHeader`, `DiagramFigure` with `DgNode`, `DgEdge`, `DgLabel` and `DgZone`, `WorkRows`, `SystemGrid`, `SystemCard`, `Timeline`, `Evidence`, `DocumentPages`, `SocialLinks`). They emit only documented `hm-*` classes. Avoid inline styles and one-off classes.
-- Change v2 patterns in the claude.ai/design project and pull them; do not edit `components/components.css` here. To add a site-only pattern: add its CSS to `design-system/components/additions.css`, a component to `src/components/ds/`, and a row to the readme's "Site additions" table, then use it.
-- Visual rules: pearl, graphite and one cobalt accent; IBM Plex Sans, with Plex Mono only for indices, labels, dates, status, provenance and figures; one 1080px column on one left edge; square corners; no shadows, gradients or entrance animation; light only.
-- Space, not rules, between sections: each section opens with its mono index and label (no graphite rule, at the owner's request); rows are separated by hairlines, and pearl-warm fills are only for figures.
-- The header's home link is the HM mark (the favicon), not the name; the name appears once, in the introduction.
-- Icons: the only icons are the header marks in `src/components/ds/SocialLinks.tsx`: the Agent Experience AX monogram (official raster mark, never recoloured) and the GitHub, LinkedIn and X brand marks (Simple Icons paths, CC0). Add no others without updating the design system readme.
-- The first screen (introduction and the three work cards) must fit a 1440x790 view, a 13-inch laptop with browser chrome; check with a screenshot at that size after changing the hero.
-- The hero follows the UI kit's Home: identity, the statement as h1, one positioning paragraph (now, in the open, before), one proof line with its evidence links, one action (the header carries the only Resume button) and the portrait, then the three selected works as link cards at the foot of the first screen. Sections: 01 Selected work (a featured record, two substantial records with figures, compact rows, a short "Before agents" block), 02 Latest (hand-picked guides), 03 Built on the side. Nothing on the page sits behind an accordion.
-- Diagrams follow the diagram-design method in v2 tokens (see the readme, "Site additions"). Draw a system from its code, not from memory: every node and arrow must match how it works, and every word lives in `src/content/site.ts`.
-- `design-system/ui_kits/` (the v2 UI kit, a six-page reference) is git-ignored. `design-system/SYNC.md` records how the folder differs from the claude.ai/design project; push changes back with `/design-sync`.
+- `design-system/v3/` is the himadri.dev Design System v3 and the single source for the site's look: `tokens.css`, `components.css` and `readme.md`. It was designed on the claude.ai Design canvas; the boards, their generator and the review live in `docs/design/v3` (regenerate with `python3 gen/build.py boards` and check with `node gen/check.mjs boards` from that folder). Read `design-system/v3/readme.md` before any UI change.
+- `src/styles/globals.css` imports `design-system/v3/tokens.css` and `components.css`. Do not copy design-system CSS into `src/`. v2 (`design-system/tokens`, `components`, `ui_kits`) is kept as a record and is not imported.
+- Build pages from the typed components in `src/components/ds/`: `Status`, `Chip`, `Chips`, `ArrowLink`, `Section`, `SectionHead`, `LinkRow`, `EvidenceRow`, `FigurePlayer`, `FlowForm`, `LoopForm`, `BeforeAfterForm`, `BeforeAfterChart`, `MeasuresChart`, `HeroFigure`, `Background` and `DocumentPages`. They emit only documented `hm-*` classes. Inline styles are for diagram geometry and CSS variables only. To add a pattern, add its CSS to `components.css`, a component here, and a row to the v3 readme.
+- Visual rules: pearl page, graphite text, one cobalt accent for action and the active step; amber only for "before", green only for merged pull requests and a running figure. Geist for text, Geist Mono for labels, dates, figures and step names. One 1200px column on one left edge. Radii from the tokens (2, 4, 6, 8, 12); one hover elevation (`--elev-hover`) for cards and tiles; no gradients; light only.
+- Motion: only transform, opacity and colour animate. Figures rest with every step lit. FIG. 1 to 3 play once when 60% in view, then rest; the hero's FIG. 0 is the only loop and pauses on hover, focus, under half in view, a hidden tab and its own button. Under reduced motion nothing moves on its own. The work cards are the only entrance animation.
+- Each section opens with its mono index and label, then its h2; rows are separated by hairlines.
+- The header carries the HM mark (home), anchors to Work, Background and Writing, and the quiet Resume button. There are no icons; the profile links live in the closing block.
+- The first screen (introduction, FIG. 0 and the three work cards) must fit a 1440x790 view, a 13-inch laptop with browser chrome; check with a screenshot at that size after changing the hero.
+- The hero: identity with the portrait, the statement as h1, one positioning paragraph, one proof line with its evidence links, one button to the work, FIG. 0, then the three work cards. Sections: 01 Selected work (three records, each with its figure, and "Also" rows), 02 Background (a timeline to scale and capability tiles), 03 Writing (Agent Experience guides), 04 On the side, then the closing block. Nothing sits behind an accordion.
+- Diagrams: draw a system from its code, not from memory: every node and arrow must match how it works, and every word lives in `src/content/site.ts`.
+- The homepage stays at 1,200 words or fewer (`npm run test:privacy-contract` counts them).
 
 ## Confidentiality constraints
 

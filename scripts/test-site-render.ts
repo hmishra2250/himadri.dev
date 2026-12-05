@@ -39,7 +39,7 @@ for (const section of sections) {
   assert(home.ids.has(section.id), `home is missing section #${section.id}`);
 }
 
-for (const item of [...projects.side, ...projects.earlier]) {
+for (const item of projects.side) {
   assert(home.text.includes(item.name), `row not rendered: ${item.name}`);
   if (item.href) {
     assert(home.hrefs.includes(item.href), `row link missing: ${item.name}`);

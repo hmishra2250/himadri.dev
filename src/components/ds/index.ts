@@ -1,22 +1,21 @@
 /**
- * React components for the himadri.dev Design System (v2, from claude.ai/design).
- * Styles live in /design-system (tokens, components.css and additions.css);
- * these components only emit the documented hm-* classes.
+ * React components for the himadri.dev Design System v3. Styles live in
+ * design-system/v3 (tokens.css and components.css); these components emit
+ * only the classes documented in design-system/v3/readme.md.
  */
-export { ArrowLink, Button } from "./Actions";
-export {
-  DgEdge,
-  DgLabel,
-  DgNode,
-  DgZone,
-  DiagramFigure,
-  type DiagramTone,
-} from "./Diagram";
+export { Background } from "./Background";
+export { BeforeAfterChart, MeasuresChart } from "./Charts";
 export { DocumentPages, type DocumentPage } from "./DocumentPages";
-export { Evidence, type EvidenceItem } from "./Evidence";
-export { Label, Status } from "./Label";
-export { PageHeader, Section } from "./Section";
-export { SocialIcon, SocialLinks } from "./SocialLinks";
-export { SystemCard, SystemGrid } from "./SystemGrid";
-export { Timeline, type TimelineItem } from "./Timeline";
-export { WorkRows, type WorkRowItem } from "./WorkRows";
+export { BeforeAfterForm, FlowForm, LoopForm } from "./forms";
+export { HeroFigure } from "./HeroFigure";
+export { FigurePlayer } from "./Player";
+export {
+  ArrowLink,
+  Chip,
+  Chips,
+  EvidenceRow,
+  LinkRow,
+  Section,
+  SectionHead,
+  Status,
+} from "./primitives";

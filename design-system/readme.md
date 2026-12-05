@@ -1,5 +1,7 @@
 # himadri.dev Design System (v2)
 
+> Superseded on the site by v3 (`design-system/v3`, designed in `docs/design/v3`) in December 2026. This folder is the v2 record and is no longer imported.
+
 A design system for **himadri.dev**, the portfolio of Himadri Mishra, *Agent Experience Engineer and AI Product Engineer*. It is inspired by the current site, not a copy of it. The color coding is kept exactly. Layout, type and components are new.
 
 **Concept: the engineering record.** The site reads like a well-set technical publication. Everything sits on **one left edge** inside a 1080px container. Each section opens with a graphite rule carrying a mono index and label (with an optional link on the right), then a sentence headline, then content that fills the width: 7:5 splits, 3-column grids, or full-width rows. Rules do the work that cards do on most sites. Everything is square, flat and fast.
