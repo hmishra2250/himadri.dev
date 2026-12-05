@@ -2,27 +2,26 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import {
   ArrowLink,
-  Button,
-  Evidence,
-  Label,
+  Background,
+  Chips,
+  EvidenceRow,
+  FigurePlayer,
+  HeroFigure,
+  LinkRow,
+  MeasuresChart,
   Section,
-  SystemCard,
-  SystemGrid,
-  Timeline,
-  WorkRows,
+  Status,
 } from "@/components/ds";
 import { RouteJsonLd } from "@/components/seo/RouteJsonLd";
 import {
-  BeforeAfterFigure,
-  CodingAgentFigure,
-  HarnessLoopFigure,
-} from "@/components/site/Diagrams";
-import {
+  background,
+  closing,
   hero,
   latest,
   links,
   projects,
   pullRequestUrl,
+  sections,
   work,
   type OneLiner,
   type PullRequest,
@@ -34,19 +33,10 @@ export const dynamic = "error";
 
 export const metadata: Metadata = buildPageMetadata("/");
 
-const evidence = (prs: readonly PullRequest[]) =>
+const prChips = (prs: readonly PullRequest[]) =>
   prs.map((pr) => ({
-    label: pr.summary,
-    reference: `${pr.repo} #${pr.number}`,
+    label: `${pr.repo} #${pr.number}`,
     href: pullRequestUrl(pr),
-  }));
-
-const rows = (items: readonly OneLiner[]) =>
-  items.map((item) => ({
-    title: item.name,
-    summary: item.line,
-    meta: item.meta,
-    href: item.href,
   }));
 
 /** Running text with inline links */
@@ -59,6 +49,9 @@ function Text({ segments }: { segments: readonly Segment[] }) {
         ) : (
           <a key={index} className="hm-link" href={segment.href}>
             {segment.text}
+            {segment.href.startsWith("https://") ? (
+              <span aria-hidden="true">{"\u00a0↗"}</span>
+            ) : null}
           </a>
         ),
       )}
@@ -66,227 +59,250 @@ function Text({ segments }: { segments: readonly Segment[] }) {
   );
 }
 
-function Points({ points }: { points: readonly string[] }) {
+/** C8 rows for side projects: a link row, or chips when the line has a number */
+function ProjectRows({ items }: { items: readonly OneLiner[] }) {
   return (
-    <ul className="hm-bullets">
-      {points.map((point) => (
-        <li key={point}>{point}</li>
-      ))}
-    </ul>
+    <div className="hm-rows">
+      {items.map((item) =>
+        item.evidence || !item.href ? (
+          <EvidenceRow
+            key={item.name}
+            meta={item.meta}
+            title={
+              item.href ? (
+                <a className="hm-link" href={item.href}>
+                  {item.name}
+                </a>
+              ) : (
+                item.name
+              )
+            }
+            text={item.line}
+            links={item.evidence ? [item.evidence] : []}
+          />
+        ) : (
+          <LinkRow
+            key={item.name}
+            href={item.href}
+            meta={item.meta}
+            title={item.name}
+            text={item.line}
+          />
+        ),
+      )}
+    </div>
   );
 }
 
 export default function Home() {
   const { featured, mcp, harness } = work;
+  const [workSection, backgroundSection, latestSection, projectsSection] =
+    sections;
 
   return (
     <>
       <RouteJsonLd path="/" />
 
       <section className="hm-wrap hm-hero">
-        <div className="hm-hero-id">
-          <div className="hm-hero-who">
-            <span className="hm-hero-name">{hero.name}</span>
-            <Label>
-              {hero.role}, 8+ years · {hero.location}
-            </Label>
+        <HeroFigure
+          index={hero.index}
+          forms={{
+            flow: featured.diagram,
+            ba: mcp.diagram,
+            loop: harness.diagram,
+          }}
+          words={hero.figure}
+        >
+          <div className="hm-hero-text">
+            <div className="hm-identity">
+              <Image
+                src="/images/himadri-portrait.png"
+                alt={hero.name}
+                width={96}
+                height={96}
+                priority
+              />
+              <div>
+                <span className="hm-identity-name">{hero.name}</span>
+                <span className="hm-identity-role hm-label">
+                  {hero.role}, 8+ years · {hero.location}
+                </span>
+              </div>
+            </div>
+            <h1 className="hm-h1">{hero.punchline}</h1>
+            <div className="hm-hero-copy">
+              <p className="hm-lead">
+                <Text segments={hero.lead} />
+              </p>
+              <p className="hm-proof-line">
+                <Text segments={hero.latest} />
+              </p>
+            </div>
+            <div>
+              <a className="hm-btn" href={`#${workSection.id}`}>
+                {hero.action} <span aria-hidden="true">↓</span>
+              </a>
+            </div>
           </div>
-        </div>
-        <h1 className="hm-h1 hm-hero-statement">{hero.punchline}</h1>
-        <div className="hm-hero-copy">
-          <span className="hm-portrait hm-hero-photo">
-            <Image
-              src="/images/himadri-portrait.png"
-              alt={hero.name}
-              width={460}
-              height={460}
-              sizes="(max-width: 860px) 128px, 264px"
-              priority
-            />
-          </span>
-          <p className="hm-lead">
-            <Text segments={hero.lead} />
-          </p>
-          <p className="hm-lead hm-lead--soft">
-            <Text segments={hero.latest} />
-          </p>
-          <div className="hm-page-actions hm-hero-actions">
-            <Button href="#work" variant="primary" arrow="↓">
-              {hero.action}
-            </Button>
-          </div>
-        </div>
-        <div className="hm-hero-index">
-          <SystemGrid>
-            {hero.index.map((item) => (
-              <SystemCard
-                key={item.href}
-                href={item.href}
-                status={item.label}
-                title={item.title}
-              >
-                <p>{item.line}</p>
-              </SystemCard>
-            ))}
-          </SystemGrid>
-        </div>
+        </HeroFigure>
       </section>
 
       <Section
-        id="work"
+        id={workSection.id}
         index="01"
         label={work.label}
         title={work.title}
-        aside={
-          <ArrowLink href={links.firecrawlPullRequests}>
-            Open-source pull requests
-          </ArrowLink>
-        }
+        link={{ label: work.allLink, href: links.firecrawlPullRequests }}
       >
-        <SystemGrid columns={2}>
-          <SystemCard
-            id={featured.id}
-            status={featured.status}
-            title={featured.title}
-            wide
-          >
-            <div className="hm-system-split">
-              <div className="hm-stack">
-                <p>{featured.story}</p>
-                <Points points={featured.points} />
-              </div>
-              <div className="hm-figure hm-figure--diagram">
-                <Label tone="ink" className="hm-figure-label">
-                  {featured.diagram.label}
-                </Label>
-                <CodingAgentFigure diagram={featured.diagram} />
-              </div>
+        <div className="hm-records">
+          <article id={featured.id} className="hm-record">
+            <div className="hm-record-text">
+              <Status status={featured.status} />
+              <h3 className="hm-h3">{featured.title}</h3>
+              <p className="hm-body">{featured.story}</p>
+              {featured.points.map((point) => (
+                <p key={point} className="hm-body">
+                  {point}
+                </p>
+              ))}
+              <Chips links={featured.evidence} />
             </div>
-          </SystemCard>
-          <SystemCard id={mcp.id} status={mcp.status} title={mcp.title}>
-            <div className="hm-figure hm-figure--diagram">
-              <Label tone="ink" className="hm-figure-label">
-                {mcp.diagram.label}
-              </Label>
-              <BeforeAfterFigure diagram={mcp.diagram} />
+            <div className="hm-record-figure">
+              <FigurePlayer kind="flow" diagram={featured.diagram} />
             </div>
-            <p>{mcp.story}</p>
-            {mcp.points.map((point) => (
-              <p key={point}>{point}</p>
+          </article>
+
+          <article id={mcp.id} className="hm-record">
+            <div className="hm-record-text">
+              <Status status={mcp.status} />
+              <h3 className="hm-h3">{mcp.title}</h3>
+              <p className="hm-body">{mcp.story}</p>
+              {mcp.points.map((point) => (
+                <p key={point} className="hm-body">
+                  {point}
+                </p>
+              ))}
+              <Chips links={prChips(mcp.prs)} />
+            </div>
+            <div className="hm-record-figure">
+              <FigurePlayer kind="ba" diagram={mcp.diagram} chart={mcp.chart} />
+            </div>
+          </article>
+
+          <article id={harness.id} className="hm-record">
+            <div className="hm-record-text">
+              <Status status={harness.status} />
+              <h3 className="hm-h3">{harness.title}</h3>
+              <p className="hm-body">{harness.story}</p>
+              {harness.points.map((point) => (
+                <p key={point} className="hm-body">
+                  {point}
+                </p>
+              ))}
+              <Chips links={prChips(harness.prs)} />
+            </div>
+            <div className="hm-record-figure">
+              <FigurePlayer kind="loop" diagram={harness.diagram} />
+              <MeasuresChart
+                label={harness.measures.label}
+                groups={harness.measures.groups}
+              />
+            </div>
+          </article>
+
+          <div>
+            <div className="hm-rows-label hm-label">{work.alsoLabel}</div>
+            {work.also.map((row) => (
+              <EvidenceRow
+                key={row.title}
+                meta={row.meta}
+                title={row.title}
+                text={row.text}
+                links={row.links}
+              />
             ))}
-            <div className="hm-evidence-block">
-              <Evidence items={evidence(mcp.prs)} />
-            </div>
-          </SystemCard>
-          <SystemCard
-            id={harness.id}
-            status={harness.status}
-            title={harness.title}
-          >
-            <div className="hm-figure hm-figure--diagram">
-              <Label tone="ink" className="hm-figure-label">
-                {harness.diagram.label}
-              </Label>
-              <HarnessLoopFigure diagram={harness.diagram} />
-            </div>
-            <p>{harness.story}</p>
-            <Points points={harness.points} />
-            <div className="hm-evidence-block">
-              <Evidence items={evidence(harness.prs)} />
-            </div>
-          </SystemCard>
-        </SystemGrid>
-
-        <div className="hm-sublist">
-          <Label tone="ink">{work.alsoLabel}</Label>
-          <Timeline
-            items={work.also.map((row) => ({
-              years: row.meta,
-              event: (
-                <>
-                  <strong>{row.title}</strong>. {row.text}
-                  {row.links.map((link) => (
-                    <span key={link.href}>
-                      {" "}
-                      <a href={link.href}>
-                        {link.label} <span aria-hidden="true">↗</span>
-                      </a>
-                    </span>
-                  ))}
-                </>
-              ),
-            }))}
-          />
-        </div>
-
-        <div className="hm-sublist">
-          <div className="hm-sublist-bar">
-            <Label tone="ink">{work.beforeLabel}</Label>
-            <ArrowLink href={links.resume} arrow="→">
-              Full resume
-            </ArrowLink>
           </div>
-          <Timeline
-            items={work.before.map((entry) => ({
-              years: entry.years,
-              event: (
-                <>
-                  <strong>{entry.name}</strong>, {entry.line}
-                </>
-              ),
-            }))}
-          />
         </div>
       </Section>
 
       <Section
-        id="latest"
+        id={backgroundSection.id}
         index="02"
+        label={background.label}
+        title={background.title}
+      >
+        <Background
+          axis={background.axis}
+          roles={background.roles}
+          areas={background.areas}
+          timelineDesc={background.timelineDesc}
+          areasLabel={background.areasLabel}
+        />
+        <ArrowLink href={links.resume}>{background.resumeLink}</ArrowLink>
+      </Section>
+
+      <Section
+        id={latestSection.id}
+        index="03"
         label={latest.label}
         title={latest.title}
-        aside={
-          <ArrowLink href={links.agentExperienceGuides}>All guides</ArrowLink>
-        }
+        link={{ label: "agentexperience.tech", href: links.agentExperience }}
       >
-        <div className="hm-split hm-split--5-7">
+        <div className="hm-split">
           <div className="hm-stack">
-            <p className="hm-prose">{latest.intro}</p>
-            <ul className="hm-bullets">
+            <p className="hm-body">{latest.intro}</p>
+            <ul className="hm-link-list">
               {latest.more.map((link) => (
                 <li key={link.href}>
-                  <a className="hm-link" href={link.href}>
-                    {link.label}
-                  </a>
+                  <ArrowLink href={link.href}>{link.label}</ArrowLink>
                 </li>
               ))}
             </ul>
           </div>
-          <Timeline
-            items={latest.items.map((item) => ({
-              years: item.date,
-              event: (
-                <>
-                  <a href={item.href}>{item.title}</a>{" "}
-                  <span className="hm-label">{item.kind}</span>
-                </>
-              ),
-            }))}
-          />
+          <div className="hm-rows">
+            {latest.items.map((item) => (
+              <LinkRow
+                key={item.href}
+                href={item.href}
+                meta={item.date}
+                title={item.title}
+                kind={item.kind}
+              />
+            ))}
+          </div>
         </div>
       </Section>
 
       <Section
-        id="projects"
-        index="03"
+        id={projectsSection.id}
+        index="04"
         label={projects.label}
         title={projects.title}
+        link={{ label: projects.allLink, href: links.github }}
       >
-        <WorkRows items={rows(projects.side)} />
-        <div className="hm-sublist">
-          <Label tone="ink">{projects.earlierLabel}</Label>
-          <WorkRows items={rows(projects.earlier)} />
-        </div>
+        <ProjectRows items={projects.side} />
       </Section>
+
+      <section className="hm-wrap hm-closing-wrap">
+        <div className="hm-closing hm-ink">
+          <div className="hm-closing-title">
+            <span className="hm-label">{closing.label}</span>
+            <h2 className="hm-h2">{closing.title}</h2>
+          </div>
+          <div className="hm-closing-actions">
+            <a className="hm-btn hm-btn--bright" href={links.resume}>
+              {closing.action} <span aria-hidden="true">→</span>
+            </a>
+            <div className="hm-ink-links">
+              {closing.links.map((link) => (
+                <a key={link.href} className="hm-ink-link" href={link.href}>
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

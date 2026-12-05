@@ -1,0 +1,95 @@
+/*
+ * himadri.dev Design System v3: tokens.
+ * Source: the v3 canvas, board 02 (docs/design/v3/boards/Foundations.dc.html).
+ * Fonts come from next/font in src/app/layout.tsx as --font-geist-sans and
+ * --font-geist-mono; globals.css maps them to --font-sans and --font-mono.
+ */
+:root {
+  /* Reading surface */
+  --pearl: #f6f7f8;
+  --paper: #ffffff;
+  --pearl-warm: #eceef0;
+  --graphite: #14232c;
+  --graphite-soft: #3d4d56;
+  --muted: #56646c;
+  --hair: rgba(20, 35, 44, 0.12);
+  --rule: rgba(20, 35, 44, 0.18);
+  --line-strong: rgba(20, 35, 44, 0.28);
+
+  /* System surface (ink): every diagram and the closing block */
+  --ink: #0e1a21;
+  --ink-2: #16252e;
+  --ink-3: #111f27;
+  --ink-line: #2b3d47;
+  --ink-edge: #3a4e59;
+  --ink-rail: #55697a;
+  --ink-muted: #8fa1ab;
+  --ink-soft: #c9d3d8;
+  --ink-text: #e6ecef;
+
+  /* Accent and signal: one cobalt per view */
+  --cobalt: #2855d8;
+  --cobalt-dark: #1f43ae;
+  --cobalt-press: #18368f;
+  --cobalt-wash: #e8eefc;
+  --cobalt-bright: #4c7dff;
+  --cobalt-light: #9db6ff;
+  --cobalt-night: #16254a;
+  --live: #1f8a4c;
+  --live-text: #197a42;
+  --live-on-ink: #6fe3a1;
+  --before: #d9a55b;
+  --before-text: #8a5e0e;
+
+  /* Type: eleven sizes, nothing else */
+  --fs-h1: clamp(34px, 3.9vw, 56px);
+  --fs-h2: clamp(28px, 2.78vw, 40px);
+  --fs-h3: 24px;
+  --fs-title: 20px;
+  --fs-lead: clamp(17px, 1.46vw, 21px);
+  --fs-body: 17px;
+  --fs-caption: 15px;
+  --fs-small: 14px;
+  --fs-label: 12px;
+  --fs-figure: 13px;
+  --fs-micro: 11px;
+
+  /* Space: 4px base */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+  --s-32: 128px;
+  --section-gap: clamp(80px, 8.9vw, 128px);
+
+  /* Radius */
+  --r-bar: 2px;
+  --r-figure: 4px;
+  --r-control: 6px;
+  --r-node: 8px;
+  --r-card: 12px;
+
+  /* Elevation: one, for hover */
+  --elev-hover: 0 12px 32px -12px rgba(14, 26, 33, 0.28);
+
+  /* Motion: six durations, four curves */
+  --dur-instant: 80ms;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --dur-figure: 560ms;
+  --dur-step: 3000ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.2, 1);
+
+  /* Layout */
+  --wrap: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --header: 64px;
+}
