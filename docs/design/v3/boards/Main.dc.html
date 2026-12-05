@@ -10,105 +10,80 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <style>
-body{margin:0;background:#F6F7F8}
-a{color:#1F43AE;text-decoration:none}a:hover{color:#2855D8}
-@keyframes hmFlow{to{stroke-dashoffset:-24}}
-@keyframes hmPulse{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes hmTravel{0%{left:0%}100%{left:100%}}
+body{margin:0;background:#F6F7F8}*,*::before,*::after{box-sizing:border-box}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.pg{container:page/inline-size;font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;position:relative}.fig{container:fig/inline-size}
+:focus-visible{outline:2px solid #2855D8;outline-offset:2px}.ink :focus-visible{outline-color:#4C7DFF}
+.rise{animation:rise 560ms cubic-bezier(.16,1,.3,1) backwards}.lift{transition:transform 200ms cubic-bezier(.2,0,0,1),box-shadow 200ms cubic-bezier(.2,0,0,1)}.lift:hover{transform:translateY(-3px);box-shadow:0 12px 32px -12px rgba(14,26,33,.28)}
+.arw{display:inline-block;color:#56646C;transition:transform 200ms cubic-bezier(.2,0,0,1),color 120ms cubic-bezier(.45,0,.2,1)}.lift:hover .arw,.r8:hover .arw{transform:translateX(4px);color:#1F43AE}
+.nd{position:relative;z-index:1;border:1px solid;border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:64px;transition:background-color 320ms cubic-bezier(.45,0,.2,1),border-color 320ms cubic-bezier(.45,0,.2,1),color 320ms cubic-bezier(.45,0,.2,1),box-shadow 320ms cubic-bezier(.45,0,.2,1)}
+.nd b{font:600 15px/1.25 Geist,sans-serif}.nd small{font:400 11px/1.4 'Geist Mono',monospace;transition:color 320ms cubic-bezier(.45,0,.2,1)}.ml{font:500 11px/1.4 'Geist Mono',monospace;letter-spacing:.08em;white-space:nowrap}
+.eh{display:flex;align-items:center;height:10px;min-width:0}.ev{display:flex;flex-direction:column;align-items:center;height:100%}.eh .ln{flex:1;height:2px;background-size:12px 2px}.ev .ln{flex:1;width:2px;background-size:2px 12px}
+.hd{flex:none;width:0;height:0;border:5px solid transparent}.hr{border-right:0;border-left:7px solid currentColor}.hl{border-left:0;border-right:7px solid currentColor}.hdn{border-bottom:0;border-top:7px solid currentColor}.hup{border-top:0;border-bottom:7px solid currentColor}
+.ff,.fl{display:grid;grid-template-columns:minmax(0,1fr) var(--g) minmax(0,1fr) var(--g) minmax(0,1fr);--g:48px;--r:64px}.ff{grid-template-rows:28px auto var(--r) auto}.fl{grid-template-rows:24px auto var(--r) auto 32px auto}
+@container fig (max-width:479px){.ff,.fl{--g:24px;--r:48px}.nd{padding:8px;min-height:48px}.nd b{font-size:14px}.nd small:not(.k),.wide{display:none}}
 </style>
 </helmet>
-<div style="width:1440px;min-height:1960px;box-sizing:border-box;padding:72px 120px 96px;font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;display:flex;flex-direction:column;gap:72px">
-
-<div style="display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#56646C">
-<div style="display:flex;align-items:center;gap:12px"><span style="width:28px;height:28px;border-radius:6px;background:#2855D8;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Geist;font-weight:600;font-size:12px;letter-spacing:0">HM</span><span>himadri.dev · design system v3 · concept</span></div>
-<div style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#1F8A4C;animation:hmPulse 2s ease-in-out infinite"></span><span>Draft · 5 Dec 2026</span></div>
-</div>
-
-<div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end">
-<div style="display:flex;flex-direction:column;gap:28px">
-<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">00 · THE IDEA</div>
-<h1 style="margin:0;font-size:96px;line-height:.98;letter-spacing:-.045em;font-weight:600">Systems,<br>shown running.</h1>
-<p style="margin:0;font-size:22px;line-height:1.5;color:#3D4D56;max-width:40ch">The site should work like the things Himadri builds. A visitor sees how each system is wired, watches a request go through it step by step, and opens the pull request behind any step.</p>
-</div>
-<div style="background:#0E1A21;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:20px;color:#E6ECEF">
-<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#8FA1AB"><span>FIG. 0 · A REQUEST, LIVE</span><span style="color:#6FE3A1">● RUNNING</span></div>
-<div style="position:relative;height:120px">
-<svg aria-hidden="true" width="100%" height="120" style="position:absolute;inset:0"><line x1="40" y1="60" x2="380" y2="60" stroke="#4C7DFF" stroke-width="2" stroke-dasharray="6 6" style="animation:hmFlow 1.2s linear infinite"></line></svg>
-<div style="position:absolute;left:0;top:36px;width:96px;height:48px;border-radius:8px;border:1px solid #2B3D47;background:#16252E;display:flex;align-items:center;justify-content:center;font-size:13px">Ticket</div>
-<div style="position:absolute;left:140px;top:36px;width:110px;height:48px;border-radius:8px;border:1px solid #4C7DFF;background:#16254A;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 0 0 4px rgba(76,125,255,.15)">Agent</div>
-<div style="position:absolute;right:0;top:36px;width:110px;height:48px;border-radius:8px;border:1px solid #2B3D47;background:#16252E;display:flex;align-items:center;justify-content:center;font-size:13px">Draft PR</div>
-</div>
-<div style="font-family:'Geist Mono',monospace;font-size:12px;color:#8FA1AB;line-height:1.6">Every figure on the site plays like this one: real steps, in order, each with its evidence.</div>
-</div>
-</div>
-
-<div style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px">
-<div style="display:flex;flex-direction:column;gap:12px">
-<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">01 · WHY V2 FALLS SHORT</div>
-<h2 style="margin:0;font-size:36px;line-height:1.1;letter-spacing:-.03em;font-weight:600">It reads like a document about a product engineer.</h2>
-</div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid rgba(20,35,44,.18)">
-<div style="padding:20px 24px 20px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:600">Every block weighs the same.</b><div style="color:#3D4D56;margin-top:6px;line-height:1.55">Hero, records, rows and lists share one size and one rhythm, so nothing pulls the eye to the strongest work.</div></div>
-<div style="padding:20px 0 20px 24px;border-bottom:1px solid rgba(20,35,44,.18);border-left:1px solid rgba(20,35,44,.18)"><b style="font-weight:600">The diagrams sit still.</b><div style="color:#3D4D56;margin-top:6px;line-height:1.55">Small grey figures for systems that are all about flow. You cannot see what happens first, or what gets sent back.</div></div>
-<div style="padding:20px 24px 20px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:600">No feedback when you touch it.</b><div style="color:#3D4D56;margin-top:6px;line-height:1.55">No hover lift, no reveal, no state change. A site about interactive systems feels like a printout.</div></div>
-<div style="padding:20px 0 20px 24px;border-bottom:1px solid rgba(20,35,44,.18);border-left:1px solid rgba(20,35,44,.18)"><b style="font-weight:600">The range is buried.</b><div style="color:#3D4D56;margin-top:6px;line-height:1.55">Agents, ML search, computer vision, infra and hardware projects show up as plain lists at the bottom of the page.</div></div>
-</div>
-</div>
-
-<div style="display:flex;flex-direction:column;gap:28px">
-<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">02 · THREE PRINCIPLES</div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
-<div style="background:#FFFFFF;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
-<div style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">P1</div>
-<h3 style="margin:0;font-size:24px;letter-spacing:-.02em;font-weight:600">Show it running</h3>
-<p style="margin:0;color:#3D4D56;line-height:1.55">Diagrams are drawn from the code and play the real flow on scroll, one step at a time, with a scrubber to go back.</p>
-</div>
-<div style="background:#FFFFFF;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
-<div style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">P2</div>
-<h3 style="margin:0;font-size:24px;letter-spacing:-.02em;font-weight:600">Evidence at every step</h3>
-<p style="margin:0;color:#3D4D56;line-height:1.55">Each claim carries an evidence chip: the PR, the repo or the resume line. One click, opens in place, no hunting.</p>
-</div>
-<div style="background:#FFFFFF;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
-<div style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">P3</div>
-<h3 style="margin:0;font-size:24px;letter-spacing:-.02em;font-weight:600">Range, in order</h3>
-<p style="margin:0;color:#3D4D56;line-height:1.55">Depth first (three systems), then breadth as a capability map: agents, ML, vision, infra, hardware, each tied to work.</p>
-</div>
-</div>
-</div>
-
-<div style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px">
-<div style="display:flex;flex-direction:column;gap:12px">
-<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">03 · WHAT CHANGES</div>
-<h2 style="margin:0;font-size:36px;line-height:1.1;letter-spacing:-.03em;font-weight:600">Keep the identity, replace the mechanics.</h2>
-<p style="margin:0;color:#3D4D56;line-height:1.55">Cobalt, one left edge, mono labels and the proof model stay. Type, depth, motion and figures are new. Four AGENTS.md rules change with it.</p>
-</div>
-<div style="display:flex;flex-direction:column;font-size:15px">
-<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:10px 0;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#56646C;border-bottom:1px solid #14232C"><span>AREA</span><span>V2 TODAY</span><span>V3</span></div>
-<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Type</b><span style="color:#56646C">IBM Plex Sans 400 headings</span><span>Geist 600, tight tracking; Geist Mono for data</span></div>
-<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Surfaces</b><span style="color:#56646C">Pearl only, light only</span><span>Pearl for reading, ink panels for systems</span></div>
-<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Corners, depth</b><span style="color:#56646C">Square, no shadows</span><span>6 and 12px radii; two soft elevations on hover</span></div>
-<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Motion</b><span style="color:#56646C">Colour fades only</span><span>Reveal on scroll, diagram playback, hover lift, view transitions</span></div>
-<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Layout</b><span style="color:#56646C">One 1080px column of rows</span><span>1200px, 12 columns; bento for selected work</span></div>
-<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Pages</b><span style="color:#56646C">Home and resume</span><span>Home, three case pages, resume</span></div>
-</div>
-</div>
-
-<div style="display:flex;flex-direction:column;gap:20px">
-<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">04 · ON THIS CANVAS</div>
-<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;font-size:15px">
-<a href="Workflow.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(20,35,44,.18);border-radius:8px;background:#fff;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">01</span>Workflow and IA →</a>
-<a href="Foundations.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(20,35,44,.18);border-radius:8px;background:#fff;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">02 to 03</span>Tokens and components →</a>
-<a href="Motion.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(20,35,44,.18);border-radius:8px;background:#fff;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">04 to 05</span>Motion and diagrams →</a>
-<a href="Home.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(20,35,44,.18);border-radius:8px;background:#fff;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">06 to 08</span>Home, case, resume →</a>
-<a href="Mobile.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(20,35,44,.18);border-radius:8px;background:#fff;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">09</span>On a phone →</a>
-</div>
-</div>
-
-</div>
+<div class="pg" style="width:1440px;box-sizing:border-box;padding:72px 120px 96px;font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;display:flex;flex-direction:column;gap:96px;min-height:2500px"><div style="display:flex;justify-content:space-between;align-items:center;font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#56646C"><div style="display:flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:6px;background:#14232C;color:#fff;display:flex;align-items:center;justify-content:center;font:600 12px Geist,sans-serif">HM</span><span>HIMADRI.DEV · DESIGN SYSTEM V3 · CONCEPT</span></div><span>DRAFT · REVISED 6 DEC 2026</span></div><div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end"><div style="display:flex;flex-direction:column;gap:24px"><div style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE">00 · THE IDEA</div><h1 style="margin:0;font-size:56px;line-height:1.02;letter-spacing:-.04em;font-weight:600">Systems,<br>shown running.</h1><p style="margin:0;font-size:21px;line-height:1.5;color:#3D4D56;max-width:40ch">The site should work like the things Himadri builds. A visitor sees how each system is wired, steps a request through it, and opens the pull request behind any claim.</p></div><div class="ink" style="background:#0E1A21;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:16px;color:#E6ECEF"><div style="display:flex;justify-content:space-between;font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#8FA1AB"><span>FIG. 0 · THE CODING AGENT</span><span>AT REST</span></div><div class="fig" role="img" aria-label="A request in Slack starts a coding agent in a sandbox with no credentials; a second model reviews its diff and can send it back; only the patch leaves; checks outside the agent's reach run before a draft pull request goes to a person, whose reply sends the work back."><div class="ff"><div aria-hidden="true" style="grid-column:3/6;grid-row:1/3;margin:0 -8px -8px;border:1px dashed #3A4E59;border-radius:12px"></div><span class="ml" style="grid-column:3/6;grid-row:1;align-self:center;padding-left:4px;color:#8FA1AB">SANDBOX · NO KEYS</span><div class="nd" style="grid-column:1;grid-row:2;border-color:{{ g.n0.b }};background:{{ g.n0.bg }};box-shadow:{{ g.n0.sh }};color:{{ g.n0.c }}"><b>Request</b><small style="color:{{ g.n0.sc }}">Slack · Jira ticket</small></div><div class="nd" style="grid-column:3;grid-row:2;border-color:{{ g.n1.b }};background:{{ g.n1.bg }};box-shadow:{{ g.n1.sh }};color:{{ g.n1.c }}"><b>Coding agent</b><small style="color:{{ g.n1.sc }}">explores, codes, tests</small></div><div class="nd" style="grid-column:5;grid-row:2;border-color:{{ g.n2.b }};background:{{ g.n2.bg }};box-shadow:{{ g.n2.sh }};color:{{ g.n2.c }}"><b>Second model</b><small style="color:{{ g.n2.sc }}">reviews the diff</small></div><div class="nd" style="grid-column:5;grid-row:4;border-color:{{ g.n3.b }};background:{{ g.n3.bg }};box-shadow:{{ g.n3.sh }};color:{{ g.n3.c }}"><b>Independent checks</b><small style="color:{{ g.n3.sc }}">tests · browser · proof</small></div><div class="nd" style="grid-column:3;grid-row:4;border-color:{{ g.n4.b }};background:{{ g.n4.bg }};box-shadow:{{ g.n4.sh }};color:{{ g.n4.c }}"><b>Draft pull request</b><small style="color:{{ g.n4.sc }}">bot cannot merge</small></div><div class="nd" style="grid-column:1;grid-row:4;border-color:{{ g.n5.b }};background:{{ g.n5.bg }};box-shadow:{{ g.n5.sh }};color:{{ g.n5.c }}"><b>Person reviews</b><small style="color:{{ g.n5.sc }}">merges or replies</small></div><div class="eh" style="grid-column:2;grid-row:2;align-self:center"><span class="ln" style="background:{{ g.e0.bg }};animation:{{ g.e0.an }}"></span><span class="hd hr" style="color:{{ g.e0.c }}"></span></div><div style="grid-column:4;grid-row:2;align-self:center;display:flex;flex-direction:column;gap:8px"><div class="eh" style=""><span class="ln" style="background:{{ g.e1.bg }};animation:{{ g.e1.an }}"></span><span class="hd hr" style="color:{{ g.e1.c }}"></span></div><div class="eh" style=""><span class="hd hl" style="color:{{ g.e2.c }}"></span><span class="ln" style="background:{{ g.e2.bg }};animation:{{ g.e2.an }}"></span></div><span class="ml wide" style="text-align:center;color:{{ g.e2.lc }}">REVISE</span></div><div style="grid-column:5;grid-row:3;position:relative;display:flex;justify-content:center"><div class="ev" style=""><span class="ln" style="background:{{ g.e3.bg }};animation:{{ g.e3.an }}"></span><span class="hd hdn" style="color:{{ g.e3.c }}"></span></div><span class="ml" style="position:absolute;right:calc(50% + 12px);top:50%;transform:translateY(-50%);color:{{ g.e3.lc }}">PATCH ONLY</span></div><div style="grid-column:4;grid-row:4;align-self:center;position:relative"><div class="eh" style=""><span class="hd hl" style="color:{{ g.e4.c }}"></span><span class="ln" style="background:{{ g.e4.bg }};animation:{{ g.e4.an }}"></span></div><span class="ml wide" style="position:absolute;left:0;right:0;bottom:16px;text-align:center;color:{{ g.e4.lc }}">PASS</span></div><div class="eh" style="grid-column:2;grid-row:4;align-self:center"><span class="hd hl" style="color:{{ g.e5.c }}"></span><span class="ln" style="background:{{ g.e5.bg }};animation:{{ g.e5.an }}"></span></div><div aria-hidden="true" style="grid-column:1/4;grid-row:3;position:relative"><span style="position:absolute;left:calc((100% - var(--g)) * .25 - 1px);width:calc((100% - var(--g)) * .5 + var(--g) + 2px);top:50%;bottom:0;border-left:2px solid {{ g.e6.c }};border-top:2px solid {{ g.e6.c }};transition:border-color 320ms cubic-bezier(.45,0,.2,1)"></span><span style="position:absolute;left:calc((100% - var(--g)) * .75 + var(--g) - 1px);top:6px;height:calc(50% - 4px);border-left:2px solid {{ g.e6.c }};transition:border-color 320ms cubic-bezier(.45,0,.2,1)"></span><span class="hd hup" style="position:absolute;left:calc((100% - var(--g)) * .75 + var(--g) - 5px);top:0;color:{{ g.e6.c }}"></span><span class="ml" style="position:absolute;left:calc((100% - var(--g)) * .25 + 12px);bottom:calc(50% + 6px);color:{{ g.e6.lc }}">REPLY<span class="wide"> · SAME PR</span></span></div></div></div><p style="margin:0;font-size:15px;line-height:1.6;color:#E6ECEF">Every figure rests like this, with every step lit, and plays one step every 3 seconds. Forms in 05, timing in 04.</p></div></div><div style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px"><div style="display:flex;flex-direction:column;gap:12px"><div style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE">01 · WHY V2 FALLS SHORT</div><h2 style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600">It reads like a document about a product engineer.</h2></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(20,35,44,.18)"><div style="padding:24px 24px 24px 0;border-bottom:1px solid rgba(20,35,44,.18);"><b style="font-weight:600;font-size:17px">Every block weighs the same.</b><div style="font-size:15px;line-height:1.6;color:#3D4D56;margin-top:8px">Hero, records, rows and lists share one size and one rhythm, so nothing pulls the eye to the strongest work.</div></div><div style="padding:24px 0 24px 24px;border-bottom:1px solid rgba(20,35,44,.18);border-left:1px solid rgba(20,35,44,.18)"><b style="font-weight:600;font-size:17px">The diagrams sit still.</b><div style="font-size:15px;line-height:1.6;color:#3D4D56;margin-top:8px">Small grey figures for systems that are all about flow. You cannot see what happens first, or what gets sent back.</div></div><div style="padding:24px 24px 24px 0;border-bottom:1px solid rgba(20,35,44,.18);"><b style="font-weight:600;font-size:17px">No feedback when you touch it.</b><div style="font-size:15px;line-height:1.6;color:#3D4D56;margin-top:8px">No hover lift and no state change. A site about interactive systems feels like a printout.</div></div><div style="padding:24px 0 24px 24px;border-bottom:1px solid rgba(20,35,44,.18);border-left:1px solid rgba(20,35,44,.18)"><b style="font-weight:600;font-size:17px">The background is buried.</b><div style="font-size:15px;line-height:1.6;color:#3D4D56;margin-top:8px">Agents, search, computer vision and hardware projects show up as plain lists at the bottom of the page.</div></div></div></div><div style="display:flex;flex-direction:column;gap:24px"><div style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE">02 · THREE PRINCIPLES</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px"><div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px;gap:12px"><span style="font:400 12px 'Geist Mono',monospace;color:#56646C">P1</span><h3 style="margin:0;font-size:24px;line-height:1.25;letter-spacing:-.02em;font-weight:600">Show it running</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#3D4D56">Diagrams are drawn from the code. Each rests with every step lit, plays once when it comes into view, one step every 3 seconds, and has Play, previous, next and step bars. Only the hero figure loops, and it can be paused.</p></div><div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px;gap:12px"><span style="font:400 12px 'Geist Mono',monospace;color:#56646C">P2</span><h3 style="margin:0;font-size:24px;line-height:1.25;letter-spacing:-.02em;font-weight:600">Evidence at every step</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#3D4D56">Each claim carries an evidence chip: the pull request, the repository or the resume line. One click, no hunting.</p></div><div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px;gap:12px"><span style="font:400 12px 'Geist Mono',monospace;color:#56646C">P3</span><h3 style="margin:0;font-size:24px;line-height:1.25;letter-spacing:-.02em;font-weight:600">Depth, then background</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#3D4D56">Three systems first, in depth. Then the background: a timeline drawn to scale and six capability tiles, each lighting the years it covers.</p></div></div></div><div style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px"><div style="display:flex;flex-direction:column;gap:12px"><div style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE">03 · WHAT CHANGES</div><h2 style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600">Keep the identity, replace the mechanics.</h2><p style="margin:0;font-size:15px;line-height:1.6;color:#3D4D56">Cobalt, one left edge, mono labels and the proof model stay. Type, depth, motion and figures are new. Four AGENTS.md rules change with it.</p></div><div style="display:flex;flex-direction:column"><div style="display:grid;grid-template-columns:160px repeat(2,minmax(0,1fr));gap:16px;padding:12px 0;font:500 11px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#56646C;border-bottom:1px solid rgba(20,35,44,.28)"><span>AREA</span><span>V2 TODAY</span><span>V3</span></div><div style="display:grid;grid-template-columns:160px repeat(2,minmax(0,1fr));gap:16px;padding:16px 0;border-bottom:1px solid rgba(20,35,44,.18);font-size:15px;line-height:1.6"><b style="font-weight:500">Type</b><span style="color:#56646C">IBM Plex Sans 400 headings</span><span style="color:#3D4D56">Geist 600, tight tracking; Geist Mono for data. Eleven sizes.</span></div><div style="display:grid;grid-template-columns:160px repeat(2,minmax(0,1fr));gap:16px;padding:16px 0;border-bottom:1px solid rgba(20,35,44,.18);font-size:15px;line-height:1.6"><b style="font-weight:500">Surfaces</b><span style="color:#56646C">Pearl only, light only</span><span style="color:#3D4D56">Pearl for reading, ink panels for systems</span></div><div style="display:grid;grid-template-columns:160px repeat(2,minmax(0,1fr));gap:16px;padding:16px 0;border-bottom:1px solid rgba(20,35,44,.18);font-size:15px;line-height:1.6"><b style="font-weight:500">Corners, depth</b><span style="color:#56646C">Square, no shadows</span><span style="color:#3D4D56">Radii 2 to 12; one elevation, on hover</span></div><div style="display:grid;grid-template-columns:160px repeat(2,minmax(0,1fr));gap:16px;padding:16px 0;border-bottom:1px solid rgba(20,35,44,.18);font-size:15px;line-height:1.6"><b style="font-weight:500">Motion</b><span style="color:#56646C">Colour fades only</span><span style="color:#3D4D56">Hover lift, three card entrances, figures that play step by step; one autoplay, in the hero</span></div><div style="display:grid;grid-template-columns:160px repeat(2,minmax(0,1fr));gap:16px;padding:16px 0;border-bottom:1px solid rgba(20,35,44,.18);font-size:15px;line-height:1.6"><b style="font-weight:500">Layout</b><span style="color:#56646C">One 1080px column of rows</span><span style="color:#3D4D56">1200px, 12 columns; work cards that steer the hero figure, then records</span></div><div style="display:grid;grid-template-columns:160px repeat(2,minmax(0,1fr));gap:16px;padding:16px 0;border-bottom:1px solid rgba(20,35,44,.18);font-size:15px;line-height:1.6"><b style="font-weight:500">Pages</b><span style="color:#56646C">Home and resume</span><span style="color:#3D4D56">Home and resume; three case pages proposed</span></div></div></div><div style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px"><div style="display:flex;flex-direction:column;gap:12px"><div style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE">04 · AFTER THE REVIEW</div><h2 style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600">One system, used everywhere.</h2></div><div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.6;color:#3D4D56"><span>• One play model for every figure (04, M6). One autoplay, in the hero, with a Pause button.</span><span>• Only transform, opacity and colour animate, with two named exceptions.</span><span>• Every structure Home uses is defined: C13 record, C14 chart, C15 timeline, C16 identity, and all three diagram forms in 05.</span><span>• Contrast checked on ink; every control is a 44px target; figures carry text alternatives and live captions.</span><span>• Boards 06 to 09 are generated from the same parts, so the phone board is the Home markup at 390.</span></div></div><div style="display:flex;flex-direction:column;gap:24px"><div style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE">05 · ON THIS CANVAS</div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;font-size:15px"><a href="Workflow.dc.html" class="lift" style="display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid rgba(20,35,44,.12);border-radius:12px;background:#fff;color:#14232C"><span style="font:400 11px 'Geist Mono',monospace;color:#56646C">01</span>Workflow and IA <span class="arw">→</span></a><a href="Foundations.dc.html" class="lift" style="display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid rgba(20,35,44,.12);border-radius:12px;background:#fff;color:#14232C"><span style="font:400 11px 'Geist Mono',monospace;color:#56646C">02 TO 03</span>Tokens and components <span class="arw">→</span></a><a href="Motion.dc.html" class="lift" style="display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid rgba(20,35,44,.12);border-radius:12px;background:#fff;color:#14232C"><span style="font:400 11px 'Geist Mono',monospace;color:#56646C">04 TO 05</span>Motion and diagrams <span class="arw">→</span></a><a href="Home.dc.html" class="lift" style="display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid rgba(20,35,44,.12);border-radius:12px;background:#fff;color:#14232C"><span style="font:400 11px 'Geist Mono',monospace;color:#56646C">06 TO 08</span>Home, case, resume <span class="arw">→</span></a><a href="Mobile.dc.html" class="lift" style="display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid rgba(20,35,44,.12);border-radius:12px;background:#fff;color:#14232C"><span style="font:400 11px 'Geist Mono',monospace;color:#56646C">09</span>On a phone <span class="arw">→</span></a></div></div></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 2500}}'>
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  renderVals() {
+
+    const LIT = { b: '#3A4E59', bg: '#16252E', sh: 'none', c: '#C9D3D8', sc: '#8FA1AB' };
+    const ACT = { b: '#4C7DFF', bg: '#16254A', sh: '0 0 0 4px rgba(76,125,255,.18)', c: '#FFFFFF', sc: '#9DB6FF' };
+    const NEXT = { b: '#2B3D47', bg: '#111F27', sh: 'none', c: '#8FA1AB', sc: '#8FA1AB' };
+    const at = (i, k, n) => (k >= n || i < k ? LIT : i === k ? ACT : NEXT);
+    const ed = (j, k, n, d, on) => {
+      if (k < n && j === k) {
+        const h = d === 'r' || d === 'l';
+        return on
+          ? { c: '#4C7DFF', bg: 'repeating-linear-gradient(' + (h ? 90 : 180) + 'deg,#4C7DFF 0 6px,transparent 6px 12px)', an: 'd' + d + ' 1s linear infinite', lc: '#9DB6FF' }
+          : { c: '#4C7DFF', bg: '#4C7DFF', an: 'none', lc: '#9DB6FF' };
+      }
+      const lit = k >= n || j < k;
+      return { c: lit ? '#8FA1AB' : '#55697A', bg: lit ? '#8FA1AB' : '#55697A', an: 'none', lc: '#8FA1AB' };
+    };
+    const flow = (k, on) => {
+      const o = {};
+      for (let i = 0; i < 6; i++) o['n' + i] = at(i, k, 6);
+      o.e0 = ed(1, k, 6, 'r', on); o.e1 = ed(2, k, 6, 'r', on); o.e2 = ed(2, k, 6, 'l', on);
+      o.e3 = ed(3, k, 6, 'd', on); o.e4 = ed(4, k, 6, 'l', on); o.e5 = ed(5, k, 6, 'l', on); o.e6 = ed(5, k, 6, 'u', on);
+      return o;
+    };
+    const loop = (k, on) => {
+      const o = {};
+      for (let i = 0; i < 6; i++) o['s' + i] = at(i, k, 6);
+      o.e1 = ed(1, k, 6, 'r', on); o.e2 = ed(2, k, 6, 'r', on); o.e3 = ed(3, k, 6, 'd', on);
+      o.e4 = ed(4, k, 6, 'l', on); o.e5 = ed(5, k, 6, 'l', on); o.e0 = ed(0, k, 6, 'u', on); o.es = ed(4, k, 6, 'u', on);
+      o.side = k >= 6 || k >= 4 ? LIT : NEXT;
+      o.entry = k === 0 ? '#9DB6FF' : '#8FA1AB';
+      return o;
+    };
+    const ba = (k, on) => ({
+      bo: k === 0 ? 1 : 0.7, ao: k === 0 ? 0.7 : 1, ag: LIT,
+      sv: k === 0 ? '0 0 0 4px rgba(217,165,91,.18)' : 'none',
+      a1: k === 1 ? ACT : k >= 2 ? LIT : NEXT, a2: k === 2 ? ACT : k >= 3 ? LIT : NEXT,
+      e1: ed(1, k, 3, 'r', on), e2: ed(2, k, 3, 'r', on)
+    });
+    const bars = (k, n) => Array.from({ length: n }, (_, i) => (k >= n || i < k ? '#8FA1AB' : i === k ? '#4C7DFF' : '#55697A'));
+    const player = (key, n, names, caps, rest) => {
+      const st = this.state, k = st[key], on = st[key + 'p'];
+      return {
+        playLabel: on ? 'Pause' : 'Play',
+        toggle: () => (this.state[key + 'p'] ? this.stop(key) : this.play(key)),
+        prev: () => this.go(key, k >= n ? n - 1 : Math.max(0, k - 1)),
+        next: () => this.go(key, k >= n ? 0 : Math.min(n, k + 1)),
+        bars: bars(k, n).map((c, i) => ({ c, pick: () => this.go(key, i), aria: 'Step ' + (i + 1) + ' of ' + n + ': ' + names[i], cur: k === i ? 'step' : 'false' })),
+        stepLabel: k >= n ? 'AT REST · EVERY STEP SHOWN' : 'STEP ' + (k + 1) + ' OF ' + n,
+        caption: k >= n ? rest : caps[k],
+        live: on ? 'off' : 'polite',
+        status: on ? 'PLAYING' : k >= n ? 'AT REST' : 'PAUSED',
+        dot: on ? '#6FE3A1' : '#8FA1AB',
+        dotAn: on ? 'pulse 2s ease-in-out infinite' : 'none'
+      };
+    };
+    return { g: flow(6, false) };
+  }
 }
 </script>
 </body>

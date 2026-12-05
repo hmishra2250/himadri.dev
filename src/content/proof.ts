@@ -267,7 +267,7 @@ export const proofClaims = [
     claim:
       "Ran Qwen3.6-35B at 43 tokens per second with 128K context on an 8 GB laptop GPU and published the scripts, guide and benchmark.",
     sourcePath: "https://github.com/hmishra2250/qwen-3.6-35b-consumer-gpu",
-    sourceLocator: "README",
+    sourceLocator: "docs/RESULTS.md",
     sourceType: "public-profile",
     confidentialityLevel: "public",
     approvedForPublicUse: true,

@@ -10,96 +10,149 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <style>
-body{margin:0;background:#F6F7F8}
-a{text-decoration:none}
-@keyframes hmFlow{to{stroke-dashoffset:-20}}
-.lift{transition:transform 200ms cubic-bezier(.2,0,0,1),box-shadow 200ms cubic-bezier(.2,0,0,1)}
-.lift:hover{transform:translateY(-3px);box-shadow:0 16px 40px -16px rgba(14,26,33,.32)}
-.q:hover{background:#ECEEF0!important}
+body{margin:0;background:#F6F7F8}*,*::before,*::after{box-sizing:border-box}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.pg{container:page/inline-size;font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;position:relative}.fig{container:fig/inline-size}
+:focus-visible{outline:2px solid #2855D8;outline-offset:2px}.ink :focus-visible{outline-color:#4C7DFF}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes pulse{50%{opacity:.35}}@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dr{to{background-position:12px 0}}@keyframes dl{to{background-position:-12px 0}}@keyframes dd{to{background-position:0 12px}}@keyframes du{to{background-position:0 -12px}}
+.rise{animation:rise 560ms cubic-bezier(.16,1,.3,1) backwards}.lift{transition:transform 200ms cubic-bezier(.2,0,0,1),box-shadow 200ms cubic-bezier(.2,0,0,1)}.lift:hover{transform:translateY(-3px);box-shadow:0 12px 32px -12px rgba(14,26,33,.28)}
+.arw{display:inline-block;color:#56646C;transition:transform 200ms cubic-bezier(.2,0,0,1),color 120ms cubic-bezier(.45,0,.2,1)}.lift:hover .arw,.r8:hover .arw{transform:translateX(4px);color:#1F43AE}
+.btn{transition:background-color 120ms cubic-bezier(.45,0,.2,1),transform 80ms cubic-bezier(.2,0,0,1)}.btn:hover{background-color:#1F43AE!important}.btn:active{transform:translateY(1px) scale(.98)}.btnb:hover{background-color:#9DB6FF!important}
+.chip .cv{transition:background-color 120ms cubic-bezier(.45,0,.2,1),border-color 120ms cubic-bezier(.45,0,.2,1)}.chip:hover .cv{background:#E8EEFC!important;border-color:#2855D8!important}
+.r8,.q,.ql{transition:background-color 120ms cubic-bezier(.45,0,.2,1)}.r8:hover,.q:hover{background:#ECEEF0!important}.r8:hover .tt{color:#1F43AE}.ql:hover{background:#16252E!important}
+.ctl{transition:background-color 120ms cubic-bezier(.45,0,.2,1)}.ctl:hover{background:#2B3D47!important}.tl{text-decoration:underline;text-decoration-color:rgba(20,35,44,.35);text-underline-offset:4px}.tl:hover{color:#1F43AE}
+.nd{position:relative;z-index:1;border:1px solid;border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:64px;transition:background-color 320ms cubic-bezier(.45,0,.2,1),border-color 320ms cubic-bezier(.45,0,.2,1),color 320ms cubic-bezier(.45,0,.2,1),box-shadow 320ms cubic-bezier(.45,0,.2,1)}
+.nd b{font:600 15px/1.25 Geist,sans-serif}.nd small{font:400 11px/1.4 'Geist Mono',monospace;transition:color 320ms cubic-bezier(.45,0,.2,1)}.ml{font:500 11px/1.4 'Geist Mono',monospace;letter-spacing:.08em;white-space:nowrap}
+.eh{display:flex;align-items:center;height:10px;min-width:0}.ev{display:flex;flex-direction:column;align-items:center;height:100%}.eh .ln{flex:1;height:2px;background-size:12px 2px}.ev .ln{flex:1;width:2px;background-size:2px 12px}
+.hd{flex:none;width:0;height:0;border:5px solid transparent}.hr{border-right:0;border-left:7px solid currentColor}.hl{border-left:0;border-right:7px solid currentColor}.hdn{border-bottom:0;border-top:7px solid currentColor}.hup{border-top:0;border-bottom:7px solid currentColor}
+.ff,.fl{display:grid;grid-template-columns:minmax(0,1fr) var(--g) minmax(0,1fr) var(--g) minmax(0,1fr);--g:48px;--r:64px}.ff{grid-template-rows:28px auto var(--r) auto}.fl{grid-template-rows:24px auto var(--r) auto 32px auto}
+@container fig (max-width:479px){.ff,.fl{--g:24px;--r:48px}.nd{padding:8px;min-height:48px}.nd b{font-size:14px}.nd small:not(.k),.wide{display:none}}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@container page (max-width:899px){.two,.gets{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container page (max-width:599px){.facts{grid-template-columns:minmax(0,1fr)}.pnl{padding:16px!important}}
+.spec{position:absolute;z-index:5;top:-9px;left:12px;padding:2px 6px;border-radius:4px;background:#C2185B;color:#fff;font:500 11px/1.4 'Geist Mono',monospace;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
+.pbar{transform-origin:left;transform:scaleX(0)}@supports (animation-timeline:scroll()){.pbar{animation:prog linear both;animation-timeline:scroll(root)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:120ms!important}}
 </style>
 </helmet>
-<div style="font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;min-height:2300px">
-
-<header style="position:sticky;top:0;z-index:10;background:rgba(246,247,248,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(20,35,44,.08)">
-<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px">
-<div style="display:flex;align-items:center;gap:20px">
-<a href="Home.dc.html" aria-label="Home" style="width:32px;height:32px;border-radius:6px;background:#2855D8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px">HM</a>
-<a href="Home.dc.html" class="q" style="padding:10px 12px;border-radius:6px;font-size:14px;color:#56646C">← All work</a>
-</div>
-<span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">1 OF 3</span>
-</div>
-<div style="height:2px;position:relative"><div style="position:absolute;left:0;top:0;height:2px;width:20%;background:#2855D8"></div></div>
-</header>
-
-<main style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-
-<section style="padding-top:64px;display:flex;flex-direction:column;gap:28px">
-<span style="display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;color:#1F8A4C"><span style="width:7px;height:7px;border-radius:50%;background:#1F8A4C"></span>RUNNING · MUDITA STUDIOS · SINCE MAY 2026</span>
-<h1 style="margin:0;font-size:clamp(40px,5vw,64px);line-height:1.02;letter-spacing:-.04em;font-weight:600;max-width:20ch">A coding agent that answers Slack and Jira requests with pull requests</h1>
-<p style="margin:0;font-size:21px;line-height:1.5;color:#3D4D56;max-width:58ch">A ticket in, a draft pull request out. The agent never holds a credential, and nothing it writes reaches a person until checks it cannot touch have passed.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid #14232C;border-bottom:1px solid rgba(20,35,44,.18)">
-<div style="padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#56646C">INPUT</span><span>Slack thread or Jira ticket</span></div>
-<div style="padding:16px;display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(20,35,44,.18)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#56646C">OUTPUT</span><span>Draft pull request</span></div>
-<div style="padding:16px;display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(20,35,44,.18)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#56646C">WHO MERGES</span><span>A person, always</span></div>
-<div style="padding:16px;display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(20,35,44,.18)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#56646C">EVIDENCE</span><span>Work record</span></div>
-</div>
-</section>
-
-<section style="padding-top:48px">
-<div style="background:#0E1A21;border-radius:20px;padding:32px;color:#E6ECEF;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#8FA1AB"><span>FIG. 1 · INSIDE THE CODING AGENT</span><span>STEP 3 OF 6 ▸ SCROLL TO PLAY</span></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;font-size:15px">
-<div style="padding:18px;border-radius:8px;border:1px solid #3A4E59;background:#16252E;color:#C9D3D8"><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#8FA1AB">01</span><br><b style="font-weight:600">Request</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB">Slack · Jira</span></div>
-<div style="padding:18px;border-radius:8px;border:1px solid #3A4E59;background:#16252E;color:#C9D3D8"><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#8FA1AB">02</span><br><b style="font-weight:600">Coding agent</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB">sandbox, no keys</span></div>
-<div style="padding:18px;border-radius:8px;border:1px solid #4C7DFF;background:#16254A;box-shadow:0 0 0 4px rgba(76,125,255,.18);color:#fff"><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#9DB6FF">03</span><br><b style="font-weight:600">Second model</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9DB6FF">reviews, can revise</span></div>
-<div style="padding:18px;border-radius:8px;border:1px solid #22323B;background:#111F27;color:#5F717B"><span style="font-family:'Geist Mono',monospace;font-size:10px">04</span><br><b style="font-weight:600">Independent checks</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px">tests · browser</span></div>
-<div style="padding:18px;border-radius:8px;border:1px solid #22323B;background:#111F27;color:#5F717B"><span style="font-family:'Geist Mono',monospace;font-size:10px">05</span><br><b style="font-weight:600">Draft PR</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px">bot cannot merge</span></div>
-<div style="padding:18px;border-radius:8px;border:1px solid #22323B;background:#111F27;color:#5F717B"><span style="font-family:'Geist Mono',monospace;font-size:10px">06</span><br><b style="font-weight:600">Person</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px">merges or replies</span></div>
-</div>
-<div style="display:flex;gap:4px"><span style="flex:1;height:4px;border-radius:2px;background:#55697A"></span><span style="flex:1;height:4px;border-radius:2px;background:#55697A"></span><span style="flex:1;height:4px;border-radius:2px;background:#4C7DFF"></span><span style="flex:1;height:4px;border-radius:2px;background:#2B3D47"></span><span style="flex:1;height:4px;border-radius:2px;background:#2B3D47"></span><span style="flex:1;height:4px;border-radius:2px;background:#2B3D47"></span></div>
-<span style="font-size:17px;color:#E6ECEF">A second model that did not write the code reviews the diff and can send it back.</span>
-</div>
-</section>
-
-<section style="padding-top:96px;display:flex;flex-wrap:wrap;gap:48px">
-<div style="flex:4 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px;align-self:flex-start;position:sticky;top:96px">
-<span style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.04em;color:#1F43AE">THE DECISIONS</span>
-<h2 style="margin:0;font-size:36px;line-height:1.08;letter-spacing:-.03em;font-weight:600">Four rules the agent cannot break.</h2>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#56646C">Each one moves trust out of the model and into something it cannot change.</p>
-</div>
-<div style="flex:8 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
-<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px"><span style="font-family:'Geist Mono',monospace;font-size:28px;color:#2855D8">01</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;font-weight:600;letter-spacing:-.015em">No credentials in the sandbox</b><span style="font-size:16px;line-height:1.6;color:#3D4D56">Each request gets a fresh sandbox with no keys. The agent cannot commit or push; only a patch leaves.</span></div></div>
-<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px"><span style="font-family:'Geist Mono',monospace;font-size:28px;color:#2855D8">02</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;font-weight:600;letter-spacing:-.015em">A reviewer that did not write it</b><span style="font-size:16px;line-height:1.6;color:#3D4D56">A second model reads the diff and can send it back for another pass before anything leaves.</span></div></div>
-<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px"><span style="font-family:'Geist Mono',monospace;font-size:28px;color:#2855D8">03</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;font-weight:600;letter-spacing:-.015em">Checks outside its reach</b><span style="font-size:16px;line-height:1.6;color:#3D4D56">The project's tests run again outside the sandbox, pages are checked in a real browser, and a new test must fail on the old code first.</span></div></div>
-<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px"><span style="font-family:'Geist Mono',monospace;font-size:28px;color:#2855D8">04</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;font-weight:600;letter-spacing:-.015em">A person merges</b><span style="font-size:16px;line-height:1.6;color:#3D4D56">The bot opens a draft. A reply in the same thread updates the same pull request, so the conversation stays in one place.</span></div></div>
-</div>
-</section>
-
-<section style="padding-top:96px;display:flex;flex-wrap:wrap;gap:48px">
-<div style="flex:4 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px">
-<span style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.04em;color:#1F43AE">WHAT A TEAM GETS</span>
-<h2 style="margin:0;font-size:36px;line-height:1.08;letter-spacing:-.03em;font-weight:600">What changes for the team.</h2>
-</div>
-<div style="flex:8 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-<div style="padding:24px;border-radius:12px;background:#ECEEF0;display:flex;flex-direction:column;gap:8px"><b style="font-weight:600">Ask where you already work</b><span style="font-size:15px;line-height:1.55;color:#3D4D56">Requests start in Slack or Jira, not in a new tool.</span></div>
-<div style="padding:24px;border-radius:12px;background:#ECEEF0;display:flex;flex-direction:column;gap:8px"><b style="font-weight:600">Review, not rework</b><span style="font-size:15px;line-height:1.55;color:#3D4D56">A draft arrives with tests that failed before and pass now.</span></div>
-<div style="padding:24px;border-radius:12px;background:#ECEEF0;display:flex;flex-direction:column;gap:8px"><b style="font-weight:600">No new risk</b><span style="font-size:15px;line-height:1.55;color:#3D4D56">No keys in the sandbox, no merge rights for the bot.</span></div>
-</div>
-</section>
-
-<section style="padding:120px 0 72px">
-<a href="Home.dc.html" class="lift" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding:36px;border-radius:20px;background:#fff;border:1px solid rgba(20,35,44,.12);color:#14232C">
-<div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">NEXT · 2 OF 3 · FIRECRAWL</span><span style="font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.03em;font-weight:600">The hosted MCP server, rebuilt</span><span style="color:#3D4D56">Sign-in that works, and agents load half the tokens.</span></div>
-<span style="width:56px;height:56px;border-radius:50%;background:#2855D8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px">→</span>
-</a>
-</section>
-
-</main>
-</div>
+<div class="pg" style="min-height:2500px">
+<header style="position:sticky;top:0;z-index:20;background:#F6F7F8;border-bottom:1px solid rgba(20,35,44,.12)"><div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4cqi,48px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px"><div style="display:flex;align-items:center;gap:16px"><a href="Home.dc.html" aria-label="Home" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><span style="width:32px;height:32px;border-radius:6px;background:#14232C;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px">HM</span></a><a href="Home.dc.html" class="q" style="height:44px;padding:0 12px;display:flex;align-items:center;border-radius:6px;font-size:14px;color:#56646C">← All work</a></div><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#56646C">01 OF 03</span></div><div aria-hidden="true" style="height:2px;overflow:hidden"><div class="pbar" style="height:2px;background:#14232C"></div></div></header>
+<main style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4cqi,48px)">
+<section style="padding-top:64px;display:flex;flex-direction:column;gap:24px"><span style="display:inline-flex;align-items:center;gap:8px;font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#56646C">MUDITA STUDIOS · SINCE MAY 2026</span><h1 style="margin:0;font-size:clamp(34px,3.9cqi,56px);line-height:1.02;letter-spacing:-.04em;font-weight:600;max-width:20ch">A coding agent that answers Slack and Jira requests with pull requests</h1><p style="margin:0;font-size:clamp(17px,1.46cqi,21px);line-height:1.5;color:#3D4D56;max-width:58ch">A ticket in, a draft pull request out. The agent never holds a credential, and nothing it writes reaches a person until checks it cannot touch have passed.</p><div class="facts" style="border-top:1px solid rgba(20,35,44,.18);border-bottom:1px solid rgba(20,35,44,.18)"><div style="padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:4px;"><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#56646C">INPUT</span><span style="font-size:17px;line-height:1.6">Slack thread or Jira ticket</span></div><div style="padding:16px 16px;display:flex;flex-direction:column;gap:4px;border-left:1px solid rgba(20,35,44,.18)"><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#56646C">OUTPUT</span><span style="font-size:17px;line-height:1.6">Draft pull request</span></div><div style="padding:16px 16px;display:flex;flex-direction:column;gap:4px;border-left:1px solid rgba(20,35,44,.18)"><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#56646C">WHO MERGES</span><span style="font-size:17px;line-height:1.6">A person, always</span></div><div style="padding:16px 16px;display:flex;flex-direction:column;gap:4px;border-left:1px solid rgba(20,35,44,.18)"><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#56646C">EVIDENCE</span><span style="font-size:17px;line-height:1.6"><a href="Resume.dc.html" class="chip" style="display:inline-flex;align-items:center;height:44px"><span class="cv" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(20,35,44,.18);background:#fff;font:400 12px 'Geist Mono',monospace;color:#14232C;white-space:nowrap">Resume, Mudita Studios <span style="color:#56646C">↗</span></span></a></span></div></div></section>
+<section style="position:relative;padding-top:48px"><sc-if value="{{ specs }}" hint-placeholder-val="{{ false }}"><span class="spec" style="top:36px">FIG. 1 · THE SAME FLOW AND PLAYER AS HOME · PLAYS ONCE IN VIEW</span></sc-if><div class="ink pnl" style="position:relative;background:#0E1A21;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:24px;color:#E6ECEF"><div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#8FA1AB"><span>FIG. 1 · INSIDE THE CODING AGENT</span><span style="display:inline-flex;align-items:center;gap:8px;color:{{ f1.dot }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ f1.dot }};animation:{{ f1.dotAn }}"></span>{{ f1.status }}</span></div><div id="c07-f1" class="fig" role="img" aria-label="A request in Slack starts a coding agent in a sandbox with no credentials; a second model reviews its diff and can send it back; only the patch leaves; checks outside the agent's reach run before a draft pull request goes to a person, whose reply sends the work back."><div class="ff"><div aria-hidden="true" style="grid-column:3/6;grid-row:1/3;margin:0 -8px -8px;border:1px dashed #3A4E59;border-radius:12px"></div><span class="ml" style="grid-column:3/6;grid-row:1;align-self:center;padding-left:4px;color:#8FA1AB">SANDBOX · NO KEYS</span><div class="nd" style="grid-column:1;grid-row:2;border-color:{{ g1.n0.b }};background:{{ g1.n0.bg }};box-shadow:{{ g1.n0.sh }};color:{{ g1.n0.c }}"><b>Request</b><small style="color:{{ g1.n0.sc }}">Slack · Jira ticket</small></div><div class="nd" style="grid-column:3;grid-row:2;border-color:{{ g1.n1.b }};background:{{ g1.n1.bg }};box-shadow:{{ g1.n1.sh }};color:{{ g1.n1.c }}"><b>Coding agent</b><small style="color:{{ g1.n1.sc }}">explores, codes, tests</small></div><div class="nd" style="grid-column:5;grid-row:2;border-color:{{ g1.n2.b }};background:{{ g1.n2.bg }};box-shadow:{{ g1.n2.sh }};color:{{ g1.n2.c }}"><b>Second model</b><small style="color:{{ g1.n2.sc }}">reviews the diff</small></div><div class="nd" style="grid-column:5;grid-row:4;border-color:{{ g1.n3.b }};background:{{ g1.n3.bg }};box-shadow:{{ g1.n3.sh }};color:{{ g1.n3.c }}"><b>Independent checks</b><small style="color:{{ g1.n3.sc }}">tests · browser · proof</small></div><div class="nd" style="grid-column:3;grid-row:4;border-color:{{ g1.n4.b }};background:{{ g1.n4.bg }};box-shadow:{{ g1.n4.sh }};color:{{ g1.n4.c }}"><b>Draft pull request</b><small style="color:{{ g1.n4.sc }}">bot cannot merge</small></div><div class="nd" style="grid-column:1;grid-row:4;border-color:{{ g1.n5.b }};background:{{ g1.n5.bg }};box-shadow:{{ g1.n5.sh }};color:{{ g1.n5.c }}"><b>Person reviews</b><small style="color:{{ g1.n5.sc }}">merges or replies</small></div><div class="eh" style="grid-column:2;grid-row:2;align-self:center"><span class="ln" style="background:{{ g1.e0.bg }};animation:{{ g1.e0.an }}"></span><span class="hd hr" style="color:{{ g1.e0.c }}"></span></div><div style="grid-column:4;grid-row:2;align-self:center;display:flex;flex-direction:column;gap:8px"><div class="eh" style=""><span class="ln" style="background:{{ g1.e1.bg }};animation:{{ g1.e1.an }}"></span><span class="hd hr" style="color:{{ g1.e1.c }}"></span></div><div class="eh" style=""><span class="hd hl" style="color:{{ g1.e2.c }}"></span><span class="ln" style="background:{{ g1.e2.bg }};animation:{{ g1.e2.an }}"></span></div><span class="ml wide" style="text-align:center;color:{{ g1.e2.lc }}">REVISE</span></div><div style="grid-column:5;grid-row:3;position:relative;display:flex;justify-content:center"><div class="ev" style=""><span class="ln" style="background:{{ g1.e3.bg }};animation:{{ g1.e3.an }}"></span><span class="hd hdn" style="color:{{ g1.e3.c }}"></span></div><span class="ml" style="position:absolute;right:calc(50% + 12px);top:50%;transform:translateY(-50%);color:{{ g1.e3.lc }}">PATCH ONLY</span></div><div style="grid-column:4;grid-row:4;align-self:center;position:relative"><div class="eh" style=""><span class="hd hl" style="color:{{ g1.e4.c }}"></span><span class="ln" style="background:{{ g1.e4.bg }};animation:{{ g1.e4.an }}"></span></div><span class="ml wide" style="position:absolute;left:0;right:0;bottom:16px;text-align:center;color:{{ g1.e4.lc }}">PASS</span></div><div class="eh" style="grid-column:2;grid-row:4;align-self:center"><span class="hd hl" style="color:{{ g1.e5.c }}"></span><span class="ln" style="background:{{ g1.e5.bg }};animation:{{ g1.e5.an }}"></span></div><div aria-hidden="true" style="grid-column:1/4;grid-row:3;position:relative"><span style="position:absolute;left:calc((100% - var(--g)) * .25 - 1px);width:calc((100% - var(--g)) * .5 + var(--g) + 2px);top:50%;bottom:0;border-left:2px solid {{ g1.e6.c }};border-top:2px solid {{ g1.e6.c }};transition:border-color 320ms cubic-bezier(.45,0,.2,1)"></span><span style="position:absolute;left:calc((100% - var(--g)) * .75 + var(--g) - 1px);top:6px;height:calc(50% - 4px);border-left:2px solid {{ g1.e6.c }};transition:border-color 320ms cubic-bezier(.45,0,.2,1)"></span><span class="hd hup" style="position:absolute;left:calc((100% - var(--g)) * .75 + var(--g) - 5px);top:0;color:{{ g1.e6.c }}"></span><span class="ml" style="position:absolute;left:calc((100% - var(--g)) * .25 + 12px);bottom:calc(50% + 6px);color:{{ g1.e6.lc }}">REPLY<span class="wide"> · SAME PR</span></span></div></div></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border-top:1px solid #2B3D47;padding-top:16px"><div style="display:flex;gap:8px"><button type="button" class="ctl" onClick="{{ f1.toggle }}" style="height:44px;min-width:88px;padding:0 16px;border-radius:6px;border:1px solid #2B3D47;background:#16252E;color:#E6ECEF;font-size:14px;font-weight:500">{{ f1.playLabel }}</button><button type="button" class="ctl" onClick="{{ f1.prev }}" aria-label="Previous step" style="height:44px;width:44px;border-radius:6px;border:1px solid #2B3D47;background:#16252E;color:#E6ECEF;font-size:15px">←</button><button type="button" class="ctl" onClick="{{ f1.next }}" aria-label="Next step" style="height:44px;width:44px;border-radius:6px;border:1px solid #2B3D47;background:#16252E;color:#E6ECEF;font-size:15px">→</button></div><div style="flex:1 1 264px;display:flex;gap:4px"><sc-for list="{{ f1.bars }}" as="b" hint-placeholder-count="6"><button type="button" onClick="{{ b.pick }}" aria-label="{{ b.aria }}" aria-current="{{ b.cur }}" style="flex:1;min-width:44px;height:44px;border:0;background:transparent;padding:0;display:flex;align-items:center"><span style="display:block;width:100%;height:4px;border-radius:2px;background:{{ b.c }};transition:background-color 320ms cubic-bezier(.45,0,.2,1)"></span></button></sc-for></div></div><p aria-live="{{ f1.live }}" style="margin:0;min-height:54px;font-size:17px;line-height:1.6;color:#E6ECEF"><span style="font:500 11px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#8FA1AB;display:block;margin-bottom:4px">{{ f1.stepLabel }}</span>{{ f1.caption }}</p></div></section>
+<section class="two" style="padding-top:128px"><div style="display:flex;flex-direction:column;gap:12px"><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE">01 · THE DECISIONS</span><h2 style="margin:0;font-size:clamp(28px,2.78cqi,40px);line-height:1.08;letter-spacing:-.03em;font-weight:600">Four rules the agent cannot break.</h2><p style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">Each one moves trust out of the model and into something it cannot change.</p></div><div style="border-top:1px solid rgba(20,35,44,.18)"><div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid rgba(20,35,44,.18)"><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE;padding-top:4px">01</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600">No credentials in the sandbox</b><span style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">Each request gets a fresh sandbox with no keys. The agent cannot commit or push; only a patch leaves.</span></div></div><div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid rgba(20,35,44,.18)"><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE;padding-top:4px">02</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600">A reviewer that did not write it</b><span style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">A second model reads the diff and can send it back for another pass before anything leaves.</span></div></div><div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid rgba(20,35,44,.18)"><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE;padding-top:4px">03</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600">Checks outside its reach</b><span style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">The project's tests run again outside the sandbox, pages are checked in a real browser, and a new test must fail on the old code first.</span></div></div><div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid rgba(20,35,44,.18)"><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE;padding-top:4px">04</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600">A person merges</b><span style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">The bot opens a draft. A reply in the same thread updates the same pull request, so the conversation stays in one place.</span></div></div></div></section>
+<section style="padding-top:128px;display:flex;flex-direction:column;gap:48px"><div style="display:flex;flex-direction:column;gap:12px"><span style="font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#1F43AE">02 · WHAT A TEAM GETS</span><h2 style="margin:0;font-size:clamp(28px,2.78cqi,40px);line-height:1.08;letter-spacing:-.03em;font-weight:600">What changes for the team.</h2></div><div class="gets"><div style="padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600">Ask where you already work</b><span style="font-size:15px;line-height:1.6;color:#3D4D56">Requests start in Slack or Jira, not in a new tool.</span></div><div style="padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600">Review, not rework</b><span style="font-size:15px;line-height:1.6;color:#3D4D56">A draft arrives with tests that failed before and pass now.</span></div><div style="padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600">No keys, no merge rights</b><span style="font-size:15px;line-height:1.6;color:#3D4D56">The sandbox holds no credentials, and the bot cannot merge.</span></div></div></section>
+<section style="padding:128px 0 64px"><a href="Home.dc.html#hosted-mcp" class="lift" style="position:relative;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);color:#14232C"><sc-if value="{{ specs }}" hint-placeholder-val="{{ false }}"><span class="spec" style="">C6 WORK CARD · NEXT SYSTEM</span></sc-if><span style="display:flex;justify-content:space-between;gap:8px;font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#56646C"><span>NEXT · 02 · FIRECRAWL</span><span style="display:inline-flex;align-items:center;gap:8px;font:500 12px/1.4 'Geist Mono',monospace;letter-spacing:.08em;color:#14232C"><span style="width:8px;height:8px;border-radius:50%;background:#14232C"></span>SHIPPED</span></span><b style="font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600">The hosted MCP server, rebuilt</b><span style="font-size:15px;line-height:1.6;color:#3D4D56">Sign-in that works, and agents load half the tokens. <span class="arw">→</span></span></a></section>
+</main></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"showSpecs": {"editor": "boolean", "default": false, "section": "Review"}, "$preview": {"width": 1440, "height": 2500}}'>
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  constructor(props) {
+    super(props);
+    this.N = { f1: 6 };
+    this.t = {};
+    this.obs = [];
+    this.state = { f1: 6, f1p: false, f1d: false, rm: false };
+  }
+  componentDidMount() {
+    const rm = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.setState({ rm });
+    this.observe('c07-f1', 0.6, (r) => { if (r >= 0.6) this.autoOnce('f1'); });
+  }
+
+  play(k) {
+    const n = this.N[k], cur = this.state[k];
+    clearInterval(this.t[k]);
+    this.setState({ [k + 'p']: true, [k + 'd']: true, [k]: cur >= n ? 0 : cur });
+    this.t[k] = setInterval(() => this.adv(k), 3000);
+  }
+  stop(k) { clearInterval(this.t[k]); this.setState({ [k + 'p']: false }); }
+  adv(k) {
+    if (document.hidden) return;
+    const n = this.N[k], cur = this.state[k];
+    if (cur >= n - 1) { clearInterval(this.t[k]); this.setState({ [k]: n, [k + 'p']: false }); }
+    else this.setState({ [k]: cur + 1 });
+  }
+  go(k, i) { clearInterval(this.t[k]); this.setState({ [k]: i, [k + 'p']: false, [k + 'd']: true }); }
+  autoOnce(k) {
+    const s = this.state;
+    if (s.rm || s[k + 'd'] || s[k + 'p']) return;
+    this.play(k);
+  }
+  observe(id, th, cb) {
+    const el = typeof document !== 'undefined' && document.getElementById(id);
+    if (!el || typeof IntersectionObserver === 'undefined') return false;
+    const o = new IntersectionObserver((es) => es.forEach((e) => cb(e.intersectionRatio)), { threshold: [0, th, 1] });
+    o.observe(el);
+    this.obs.push(o);
+    return true;
+  }
+  componentWillUnmount() {
+    Object.keys(this.t).forEach((k) => clearInterval(this.t[k]));
+    this.obs.forEach((o) => o.disconnect());
+  }
+  renderVals() {
+    const s = this.state;
+
+    const LIT = { b: '#3A4E59', bg: '#16252E', sh: 'none', c: '#C9D3D8', sc: '#8FA1AB' };
+    const ACT = { b: '#4C7DFF', bg: '#16254A', sh: '0 0 0 4px rgba(76,125,255,.18)', c: '#FFFFFF', sc: '#9DB6FF' };
+    const NEXT = { b: '#2B3D47', bg: '#111F27', sh: 'none', c: '#8FA1AB', sc: '#8FA1AB' };
+    const at = (i, k, n) => (k >= n || i < k ? LIT : i === k ? ACT : NEXT);
+    const ed = (j, k, n, d, on) => {
+      if (k < n && j === k) {
+        const h = d === 'r' || d === 'l';
+        return on
+          ? { c: '#4C7DFF', bg: 'repeating-linear-gradient(' + (h ? 90 : 180) + 'deg,#4C7DFF 0 6px,transparent 6px 12px)', an: 'd' + d + ' 1s linear infinite', lc: '#9DB6FF' }
+          : { c: '#4C7DFF', bg: '#4C7DFF', an: 'none', lc: '#9DB6FF' };
+      }
+      const lit = k >= n || j < k;
+      return { c: lit ? '#8FA1AB' : '#55697A', bg: lit ? '#8FA1AB' : '#55697A', an: 'none', lc: '#8FA1AB' };
+    };
+    const flow = (k, on) => {
+      const o = {};
+      for (let i = 0; i < 6; i++) o['n' + i] = at(i, k, 6);
+      o.e0 = ed(1, k, 6, 'r', on); o.e1 = ed(2, k, 6, 'r', on); o.e2 = ed(2, k, 6, 'l', on);
+      o.e3 = ed(3, k, 6, 'd', on); o.e4 = ed(4, k, 6, 'l', on); o.e5 = ed(5, k, 6, 'l', on); o.e6 = ed(5, k, 6, 'u', on);
+      return o;
+    };
+    const loop = (k, on) => {
+      const o = {};
+      for (let i = 0; i < 6; i++) o['s' + i] = at(i, k, 6);
+      o.e1 = ed(1, k, 6, 'r', on); o.e2 = ed(2, k, 6, 'r', on); o.e3 = ed(3, k, 6, 'd', on);
+      o.e4 = ed(4, k, 6, 'l', on); o.e5 = ed(5, k, 6, 'l', on); o.e0 = ed(0, k, 6, 'u', on); o.es = ed(4, k, 6, 'u', on);
+      o.side = k >= 6 || k >= 4 ? LIT : NEXT;
+      o.entry = k === 0 ? '#9DB6FF' : '#8FA1AB';
+      return o;
+    };
+    const ba = (k, on) => ({
+      bo: k === 0 ? 1 : 0.7, ao: k === 0 ? 0.7 : 1, ag: LIT,
+      sv: k === 0 ? '0 0 0 4px rgba(217,165,91,.18)' : 'none',
+      a1: k === 1 ? ACT : k >= 2 ? LIT : NEXT, a2: k === 2 ? ACT : k >= 3 ? LIT : NEXT,
+      e1: ed(1, k, 3, 'r', on), e2: ed(2, k, 3, 'r', on)
+    });
+    const bars = (k, n) => Array.from({ length: n }, (_, i) => (k >= n || i < k ? '#8FA1AB' : i === k ? '#4C7DFF' : '#55697A'));
+    const player = (key, n, names, caps, rest) => {
+      const st = this.state, k = st[key], on = st[key + 'p'];
+      return {
+        playLabel: on ? 'Pause' : 'Play',
+        toggle: () => (this.state[key + 'p'] ? this.stop(key) : this.play(key)),
+        prev: () => this.go(key, k >= n ? n - 1 : Math.max(0, k - 1)),
+        next: () => this.go(key, k >= n ? 0 : Math.min(n, k + 1)),
+        bars: bars(k, n).map((c, i) => ({ c, pick: () => this.go(key, i), aria: 'Step ' + (i + 1) + ' of ' + n + ': ' + names[i], cur: k === i ? 'step' : 'false' })),
+        stepLabel: k >= n ? 'AT REST · EVERY STEP SHOWN' : 'STEP ' + (k + 1) + ' OF ' + n,
+        caption: k >= n ? rest : caps[k],
+        live: on ? 'off' : 'polite',
+        status: on ? 'PLAYING' : k >= n ? 'AT REST' : 'PAUSED',
+        dot: on ? '#6FE3A1' : '#8FA1AB',
+        dotAn: on ? 'pulse 2s ease-in-out infinite' : 'none'
+      };
+    };
+    return {
+      specs: this.props.showSpecs === true,
+      f1: player('f1', 6, ["Request", "Coding agent", "Second model", "Independent checks", "Draft pull request", "Person reviews"], ["A request arrives in Slack or Jira.", "The agent works in a fresh sandbox with no credentials, writing the change and its tests.", "A second model that did not write the code reviews the diff and can send it back.", "Only a patch leaves. The tests run again outside the sandbox, and pages load in a real browser.", "The checks pass and a draft pull request opens. The bot cannot merge.", "A person reviews. A reply in the same thread updates the same pull request."], "A ticket in, a draft pull request out, checked outside the sandbox."),
+      g1: flow(s.f1, s.f1p)
+    };
+  }
 }
 </script>
 </body>
