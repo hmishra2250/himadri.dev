@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Components and states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F7F8}
+a{color:#1F43AE;text-decoration:none}
+.lift{transition:transform 200ms cubic-bezier(.2,0,0,1),box-shadow 200ms cubic-bezier(.2,0,0,1),border-color 120ms}
+.lift:hover{transform:translateY(-3px);box-shadow:0 16px 40px -16px rgba(14,26,33,.32);border-color:rgba(20,35,44,.28)!important}
+.lift:hover .arw{transform:translateX(4px)}
+.arw{display:inline-block;transition:transform 200ms cubic-bezier(.2,0,0,1)}
+.chip:hover{background:#E8EEFC!important;border-color:#2855D8!important}
+@keyframes hmPulse{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width:1440px;min-height:2240px;box-sizing:border-box;padding:72px 120px 96px;font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;display:flex;flex-direction:column;gap:56px">
+
+<div style="display:flex;flex-direction:column;gap:16px;max-width:860px">
+<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">03 · COMPONENTS</div>
+<h1 style="margin:0;font-size:56px;line-height:1.02;letter-spacing:-.04em;font-weight:600">Twelve parts, each with its states.</h1>
+<p style="margin:0;font-size:19px;line-height:1.55;color:#3D4D56">Built on the v2 set (Button, ArrowLink, Label, Status, Section, SystemCard, Timeline, Evidence) and extended. Hover the cards and chips on this board: they respond.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">C1 · SITE HEADER · STICKY, 64PX, BLUR ON SCROLL</div>
+<div style="background:rgba(246,247,248,.86);border:1px solid rgba(20,35,44,.12);border-radius:12px;overflow:hidden">
+<div style="height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px">
+<div style="display:flex;align-items:center;gap:28px">
+<a href="#" style="width:32px;height:32px;border-radius:6px;background:#2855D8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px">HM</a>
+<nav style="display:flex;gap:4px;font-size:14px">
+<a href="#" style="padding:8px 12px;border-radius:6px;color:#14232C;background:#ECEEF0">Work</a>
+<a href="#" style="padding:8px 12px;border-radius:6px;color:#56646C">Range</a>
+<a href="#" style="padding:8px 12px;border-radius:6px;color:#56646C">Writing</a>
+</nav>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<a href="#" aria-label="Agent Experience" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:6px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;color:#14232C">AX</a>
+<a href="#" aria-label="GitHub" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#14232C"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path></svg></a>
+<a href="#" style="margin-left:8px;height:36px;padding:0 14px;display:flex;align-items:center;border-radius:6px;border:1px solid rgba(20,35,44,.22);color:#14232C;font-size:14px;font-weight:500">Resume</a>
+</div>
+</div>
+<div style="height:2px;background:#ECEEF0;position:relative"><div style="position:absolute;left:0;top:0;height:2px;width:34%;background:#2855D8"></div></div>
+</div>
+<span style="font-size:14px;color:#56646C">The 2px bar under the header fills with scroll depth (goal gradient). Three anchors and a quiet Resume button, so the hero keeps the only filled button on screen. The active section gets the pearl-warm pill.</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">C2 · BUTTON · REST, HOVER, PRESS, FOCUS</div>
+<div style="display:grid;grid-template-columns:90px repeat(4,minmax(0,1fr));gap:12px;align-items:center;font-size:14px">
+<span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">primary</span>
+<a href="#" style="height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;background:#2855D8;color:#fff;font-weight:500">See the work ↓</a>
+<a href="#" style="height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;background:#1F43AE;color:#fff;font-weight:500">See the work ↓</a>
+<a href="#" style="height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;background:#18368F;color:#fff;font-weight:500;transform:translateY(1px) scale(.98)">See the work ↓</a>
+<a href="#" style="height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;background:#2855D8;color:#fff;font-weight:500;box-shadow:0 0 0 2px #F6F7F8,0 0 0 4px #2855D8">See the work ↓</a>
+<span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">secondary</span>
+<a href="#" style="height:44px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(20,35,44,.28);color:#14232C;font-weight:500">Resume</a>
+<a href="#" style="height:44px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#14232C;color:#fff;font-weight:500">Resume</a>
+<a href="#" style="height:44px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#0E1A21;color:#fff;font-weight:500;transform:translateY(1px) scale(.98)">Resume</a>
+<a href="#" style="height:44px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid rgba(20,35,44,.28);color:#14232C;font-weight:500;box-shadow:0 0 0 2px #F6F7F8,0 0 0 4px #2855D8">Resume</a>
+<span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">arrow link</span>
+<a href="#" style="color:#1F43AE;font-weight:500">All 87 pull requests ↗</a>
+<a href="#" style="color:#2855D8;font-weight:500;text-decoration:underline;text-underline-offset:4px">All 87 pull requests ↗</a>
+<span></span><span></span>
+</div>
+<span style="font-size:14px;color:#56646C;line-height:1.5">Press scales to 0.98 in 80ms. Focus is a 2px ring with a 2px pearl gap. Arrows: → page, ↗ outside, ↓ download or in-page.</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">C3 · EVIDENCE CHIP · C4 · STATUS · C5 · FIGURE</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<a href="#" class="chip" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(20,35,44,.18);background:#fff;font-family:'Geist Mono',monospace;font-size:12px;color:#14232C;transition:all 120ms"><span style="color:#1F8A4C">●</span>firecrawl-mcp-server #308 <span style="color:#56646C">↗</span></a>
+<a href="#" class="chip" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(20,35,44,.18);background:#fff;font-family:'Geist Mono',monospace;font-size:12px;color:#14232C;transition:all 120ms"><span style="color:#1F8A4C">●</span>skills #10 <span style="color:#56646C">↗</span></a>
+<a href="#" class="chip" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(20,35,44,.18);background:#fff;font-family:'Geist Mono',monospace;font-size:12px;color:#14232C;transition:all 120ms"><span style="color:#56646C">▤</span>Resume, page 1</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em">
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#1F8A4C;animation:hmPulse 2s infinite"></span>RUNNING · SINCE MAY 2026</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#2855D8"></span>SHIPPED · JULY 2026</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#8FA1AB"></span>PREVIOUSLY</span>
+</div>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56;max-width:52ch">Agents load <span style="font-family:'Geist Mono',monospace;font-size:15px;color:#14232C;background:#E8EEFC;padding:2px 6px;border-radius:4px">half the tool-metadata tokens</span> with task success unchanged, in a paired A/B test.</p>
+<span style="font-size:14px;color:#56646C;line-height:1.5">Chips carry the proof id behind them. A figure stays at body size, set in mono on a cobalt wash: the eye finds it, nothing shouts.</span>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">C6 · WORK CARD (BENTO) · HOVER ME</div>
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:20px">
+<a href="#" class="lift" style="display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:240px;padding:28px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);color:#14232C">
+<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;color:#56646C"><span>01 · MUDITA STUDIOS</span><span style="display:inline-flex;align-items:center;gap:6px;color:#1F8A4C"><span style="width:7px;height:7px;border-radius:50%;background:#1F8A4C"></span>RUNNING</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:30px;line-height:1.1;letter-spacing:-.03em;font-weight:600">A coding agent for Slack and Jira requests</span><span style="color:#3D4D56;line-height:1.5">A ticket in, a draft pull request out, checked outside the sandbox.</span></div>
+<span style="font-weight:500;color:#1F43AE">Watch it run <span class="arw">→</span></span>
+</a>
+<a href="#" class="lift" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:240px;padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);color:#14232C">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;color:#56646C">02 · FIRECRAWL</span>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:600">The hosted MCP server, rebuilt</span><span style="color:#3D4D56;font-size:15px;line-height:1.5">Sign-in that works, and agents load half the tokens.</span></div>
+<span style="font-weight:500;color:#1F43AE">Before and after <span class="arw">→</span></span>
+</a>
+<a href="#" class="lift" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:240px;padding:24px;border-radius:12px;background:#0E1A21;border:1px solid #0E1A21;color:#E6ECEF">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;color:#8FA1AB">03 · FIRECRAWL</span>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:600">The Agent Experience harness</span><span style="color:#B8C5CC;font-size:15px;line-height:1.5">Real coding agents test every release before it ships.</span></div>
+<span style="font-weight:500;color:#9DB6FF">The loop <span class="arw">→</span></span>
+</a>
+</div>
+<span style="font-size:14px;color:#56646C">Hover: lift 3px, e1 shadow, border darkens, arrow nudges 4px, 200ms standard ease. The whole card is the target. An ink card is allowed once per row as the contrast piece.</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">C7 · CAPABILITY TILE</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<div class="lift" style="padding:20px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#1F43AE">AGENTS AND TOOLS</span><span style="font-size:15px;line-height:1.5;color:#3D4D56">Coding agents, MCP servers, CLIs, SDKs, agent evals.</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">2026 · 3 systems</span></div>
+<div class="lift" style="padding:20px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#1F43AE">COMPUTER VISION</span><span style="font-size:15px;line-height:1.5;color:#3D4D56">Worksheet recognition, AR feature detection.</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">2018 to 2023 · Osmo, Whodat</span></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">C8 · LIST ROW (LATEST, SIDE PROJECTS)</div>
+<div style="border-top:1px solid rgba(20,35,44,.18)">
+<a href="#" style="display:grid;grid-template-columns:100px minmax(0,1fr) 60px 24px;gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid rgba(20,35,44,.18);color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">12 Oct 2026</span><span style="font-weight:500">What does an AX engineer do?</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">GUIDE</span><span style="color:#56646C">↗</span></a>
+<a href="#" style="display:grid;grid-template-columns:100px minmax(0,1fr) 60px 24px;gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid rgba(20,35,44,.18);color:#1F43AE;background:#ECEEF0;border-radius:6px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">11 Oct 2026</span><span style="font-weight:500">Five meanings of agent experience</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">GUIDE</span><span>↗</span></a>
+</div>
+<span style="font-size:14px;color:#56646C">Second row shows hover: pearl-warm fill, title turns cobalt-dark, arrow nudges.</span>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">C9 · SECTION HEAD · C10 · CLOSING BLOCK</div>
+<div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px">
+<div style="display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:12px;border:1px dashed rgba(20,35,44,.28)">
+<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em"><span style="color:#1F43AE">01 · SELECTED WORK</span><a href="#" style="color:#56646C">All pull requests ↗</a></div>
+<span style="font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600">What I built.</span>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px;border-radius:12px;background:#0E1A21;color:#E6ECEF">
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;color:#8FA1AB">THE FULL RECORD</span><span style="font-size:24px;font-weight:600;letter-spacing:-.02em">Resume, and where I write.</span></div>
+<div style="display:flex;gap:8px"><a href="#" style="height:44px;padding:0 18px;display:flex;align-items:center;border-radius:6px;background:#4C7DFF;color:#0E1A21;font-weight:600">Resume ↓</a><a href="#" style="height:44px;padding:0 18px;display:flex;align-items:center;border-radius:6px;border:1px solid #2B3D47;color:#E6ECEF">GitHub ↗</a></div>
+</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">C11 · SEGMENTED TOGGLE · ON INK AND ON PEARL</div>
+<div style="display:flex;gap:16px;align-items:center">
+<div style="background:#0E1A21;border-radius:12px;padding:24px">
+<div role="group" aria-label="Before or after" style="position:relative;display:flex;padding:4px;border-radius:8px;background:#16252E;border:1px solid #2B3D47">
+<span aria-hidden="true" style="position:absolute;top:4px;bottom:4px;left:50%;width:calc(50% - 4px);border-radius:6px;background:#2B3D47"></span>
+<button type="button" aria-pressed="false" style="position:relative;height:36px;width:88px;border:0;background:transparent;color:#8FA1AB;font:500 14px Geist,sans-serif">Before</button>
+<button type="button" aria-pressed="true" style="position:relative;height:36px;width:88px;border:0;background:transparent;color:#FFFFFF;font:500 14px Geist,sans-serif">After</button>
+</div>
+</div>
+<div role="group" aria-label="Before or after" style="position:relative;display:flex;padding:4px;border-radius:8px;background:#ECEEF0">
+<span aria-hidden="true" style="position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(14,26,33,.18)"></span>
+<button type="button" aria-pressed="true" style="position:relative;height:36px;width:88px;border:0;background:transparent;color:#14232C;font:500 14px Geist,sans-serif">Before</button>
+<button type="button" aria-pressed="false" style="position:relative;height:36px;width:88px;border:0;background:transparent;color:#56646C;font:500 14px Geist,sans-serif">After</button>
+</div>
+</div>
+<span style="font-size:14px;color:#56646C;line-height:1.5">Two states only, buttons with aria-pressed. The thumb slides in 320ms (out curve). Drives a figure and its chart together; until someone presses it, it flips every 3 seconds.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">C12 · WORK CARD AS A TAB · PLAYING AND IDLE</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<a href="#" style="position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(40,85,216,.45);color:#14232C"><span style="position:absolute;left:0;top:0;height:2px;width:60%;background:#2855D8"></span><span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">01 · MUDITA STUDIOS</span><b style="font-size:18px;font-weight:600">A coding agent for Slack and Jira</b><span style="font-size:14px;color:#3D4D56">A ticket in, a draft PR out. <span style="color:#1F43AE">→</span></span></a>
+<a href="#" style="position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">02 · FIRECRAWL</span><b style="font-size:18px;font-weight:600">The hosted MCP server, rebuilt</b><span style="font-size:14px;color:#3D4D56">Sign-in that works. <span style="color:#1F43AE">→</span></span></a>
+</div>
+<span style="font-size:14px;color:#56646C;line-height:1.5">C6 plus one state. While its system plays in the figure above it, the card gets a cobalt border at 45% and a 2px bar that fills linearly. Hover or focus selects; click still scrolls to the record.</span>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

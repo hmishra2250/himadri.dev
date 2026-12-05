@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study: the coding agent</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F7F8}
+a{text-decoration:none}
+@keyframes hmFlow{to{stroke-dashoffset:-20}}
+.lift{transition:transform 200ms cubic-bezier(.2,0,0,1),box-shadow 200ms cubic-bezier(.2,0,0,1)}
+.lift:hover{transform:translateY(-3px);box-shadow:0 16px 40px -16px rgba(14,26,33,.32)}
+.q:hover{background:#ECEEF0!important}
+</style>
+</helmet>
+<div style="font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;min-height:2300px">
+
+<header style="position:sticky;top:0;z-index:10;background:rgba(246,247,248,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(20,35,44,.08)">
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<div style="display:flex;align-items:center;gap:20px">
+<a href="Home.dc.html" aria-label="Home" style="width:32px;height:32px;border-radius:6px;background:#2855D8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px">HM</a>
+<a href="Home.dc.html" class="q" style="padding:10px 12px;border-radius:6px;font-size:14px;color:#56646C">← All work</a>
+</div>
+<span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">1 OF 3</span>
+</div>
+<div style="height:2px;position:relative"><div style="position:absolute;left:0;top:0;height:2px;width:20%;background:#2855D8"></div></div>
+</header>
+
+<main style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
+
+<section style="padding-top:64px;display:flex;flex-direction:column;gap:28px">
+<span style="display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;color:#1F8A4C"><span style="width:7px;height:7px;border-radius:50%;background:#1F8A4C"></span>RUNNING · MUDITA STUDIOS · SINCE MAY 2026</span>
+<h1 style="margin:0;font-size:clamp(40px,5vw,64px);line-height:1.02;letter-spacing:-.04em;font-weight:600;max-width:20ch">A coding agent that answers Slack and Jira requests with pull requests</h1>
+<p style="margin:0;font-size:21px;line-height:1.5;color:#3D4D56;max-width:58ch">A ticket in, a draft pull request out. The agent never holds a credential, and nothing it writes reaches a person until checks it cannot touch have passed.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid #14232C;border-bottom:1px solid rgba(20,35,44,.18)">
+<div style="padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#56646C">INPUT</span><span>Slack thread or Jira ticket</span></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(20,35,44,.18)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#56646C">OUTPUT</span><span>Draft pull request</span></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(20,35,44,.18)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#56646C">WHO MERGES</span><span>A person, always</span></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(20,35,44,.18)"><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#56646C">EVIDENCE</span><span>Work record</span></div>
+</div>
+</section>
+
+<section style="padding-top:48px">
+<div style="background:#0E1A21;border-radius:20px;padding:32px;color:#E6ECEF;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#8FA1AB"><span>FIG. 1 · INSIDE THE CODING AGENT</span><span>STEP 3 OF 6 ▸ SCROLL TO PLAY</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;font-size:15px">
+<div style="padding:18px;border-radius:8px;border:1px solid #3A4E59;background:#16252E;color:#C9D3D8"><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#8FA1AB">01</span><br><b style="font-weight:600">Request</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB">Slack · Jira</span></div>
+<div style="padding:18px;border-radius:8px;border:1px solid #3A4E59;background:#16252E;color:#C9D3D8"><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#8FA1AB">02</span><br><b style="font-weight:600">Coding agent</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB">sandbox, no keys</span></div>
+<div style="padding:18px;border-radius:8px;border:1px solid #4C7DFF;background:#16254A;box-shadow:0 0 0 4px rgba(76,125,255,.18);color:#fff"><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#9DB6FF">03</span><br><b style="font-weight:600">Second model</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#9DB6FF">reviews, can revise</span></div>
+<div style="padding:18px;border-radius:8px;border:1px solid #22323B;background:#111F27;color:#5F717B"><span style="font-family:'Geist Mono',monospace;font-size:10px">04</span><br><b style="font-weight:600">Independent checks</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px">tests · browser</span></div>
+<div style="padding:18px;border-radius:8px;border:1px solid #22323B;background:#111F27;color:#5F717B"><span style="font-family:'Geist Mono',monospace;font-size:10px">05</span><br><b style="font-weight:600">Draft PR</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px">bot cannot merge</span></div>
+<div style="padding:18px;border-radius:8px;border:1px solid #22323B;background:#111F27;color:#5F717B"><span style="font-family:'Geist Mono',monospace;font-size:10px">06</span><br><b style="font-weight:600">Person</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px">merges or replies</span></div>
+</div>
+<div style="display:flex;gap:4px"><span style="flex:1;height:4px;border-radius:2px;background:#55697A"></span><span style="flex:1;height:4px;border-radius:2px;background:#55697A"></span><span style="flex:1;height:4px;border-radius:2px;background:#4C7DFF"></span><span style="flex:1;height:4px;border-radius:2px;background:#2B3D47"></span><span style="flex:1;height:4px;border-radius:2px;background:#2B3D47"></span><span style="flex:1;height:4px;border-radius:2px;background:#2B3D47"></span></div>
+<span style="font-size:17px;color:#E6ECEF">A second model that did not write the code reviews the diff and can send it back.</span>
+</div>
+</section>
+
+<section style="padding-top:96px;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:4 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px;align-self:flex-start;position:sticky;top:96px">
+<span style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.04em;color:#1F43AE">THE DECISIONS</span>
+<h2 style="margin:0;font-size:36px;line-height:1.08;letter-spacing:-.03em;font-weight:600">Four rules the agent cannot break.</h2>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#56646C">Each one moves trust out of the model and into something it cannot change.</p>
+</div>
+<div style="flex:8 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px"><span style="font-family:'Geist Mono',monospace;font-size:28px;color:#2855D8">01</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;font-weight:600;letter-spacing:-.015em">No credentials in the sandbox</b><span style="font-size:16px;line-height:1.6;color:#3D4D56">Each request gets a fresh sandbox with no keys. The agent cannot commit or push; only a patch leaves.</span></div></div>
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px"><span style="font-family:'Geist Mono',monospace;font-size:28px;color:#2855D8">02</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;font-weight:600;letter-spacing:-.015em">A reviewer that did not write it</b><span style="font-size:16px;line-height:1.6;color:#3D4D56">A second model reads the diff and can send it back for another pass before anything leaves.</span></div></div>
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px"><span style="font-family:'Geist Mono',monospace;font-size:28px;color:#2855D8">03</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;font-weight:600;letter-spacing:-.015em">Checks outside its reach</b><span style="font-size:16px;line-height:1.6;color:#3D4D56">The project's tests run again outside the sandbox, pages are checked in a real browser, and a new test must fail on the old code first.</span></div></div>
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px"><span style="font-family:'Geist Mono',monospace;font-size:28px;color:#2855D8">04</span><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:20px;font-weight:600;letter-spacing:-.015em">A person merges</b><span style="font-size:16px;line-height:1.6;color:#3D4D56">The bot opens a draft. A reply in the same thread updates the same pull request, so the conversation stays in one place.</span></div></div>
+</div>
+</section>
+
+<section style="padding-top:96px;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:4 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.04em;color:#1F43AE">WHAT A TEAM GETS</span>
+<h2 style="margin:0;font-size:36px;line-height:1.08;letter-spacing:-.03em;font-weight:600">What changes for the team.</h2>
+</div>
+<div style="flex:8 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<div style="padding:24px;border-radius:12px;background:#ECEEF0;display:flex;flex-direction:column;gap:8px"><b style="font-weight:600">Ask where you already work</b><span style="font-size:15px;line-height:1.55;color:#3D4D56">Requests start in Slack or Jira, not in a new tool.</span></div>
+<div style="padding:24px;border-radius:12px;background:#ECEEF0;display:flex;flex-direction:column;gap:8px"><b style="font-weight:600">Review, not rework</b><span style="font-size:15px;line-height:1.55;color:#3D4D56">A draft arrives with tests that failed before and pass now.</span></div>
+<div style="padding:24px;border-radius:12px;background:#ECEEF0;display:flex;flex-direction:column;gap:8px"><b style="font-weight:600">No new risk</b><span style="font-size:15px;line-height:1.55;color:#3D4D56">No keys in the sandbox, no merge rights for the bot.</span></div>
+</div>
+</section>
+
+<section style="padding:120px 0 72px">
+<a href="Home.dc.html" class="lift" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding:36px;border-radius:20px;background:#fff;border:1px solid rgba(20,35,44,.12);color:#14232C">
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">NEXT · 2 OF 3 · FIRECRAWL</span><span style="font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.03em;font-weight:600">The hosted MCP server, rebuilt</span><span style="color:#3D4D56">Sign-in that works, and agents load half the tokens.</span></div>
+<span style="width:56px;height:56px;border-radius:50%;background:#2855D8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px">→</span>
+</a>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

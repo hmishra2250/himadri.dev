@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F7F8}
+@keyframes riseA{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes riseB{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes headA{from{left:0}to{left:100%}}
+@keyframes headB{from{left:0}to{left:100%}}
+@keyframes hmFlow{to{stroke-dashoffset:-20}}
+@keyframes hmPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.rp{transition:background 120ms,color 120ms}.rp:hover{background:#14232C!important;color:#fff!important}
+.lift{transition:transform 200ms cubic-bezier(.2,0,0,1),box-shadow 200ms cubic-bezier(.2,0,0,1)}
+.lift:hover{transform:translateY(-3px);box-shadow:0 12px 32px -12px rgba(14,26,33,.28)}
+.nd{transition:background 320ms cubic-bezier(.16,1,.3,1),border-color 320ms cubic-bezier(.16,1,.3,1),box-shadow 320ms,color 320ms}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1900px;box-sizing:border-box;padding:72px 120px 96px;font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;display:flex;flex-direction:column;gap:48px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:860px">
+<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">04 · MOTION</div>
+<h1 style="margin:0;font-size:56px;line-height:1.02;letter-spacing:-.04em;font-weight:600">Motion explains order. It never decorates.</h1>
+<p style="margin:0;font-size:19px;line-height:1.55;color:#3D4D56">Five durations, three curves, five patterns. Each one below is what Home uses, live; press Replay to run the entrances again.</p>
+</div>
+<button type="button" class="rp" onClick="{{ replay }}" style="flex:none;height:44px;padding:0 20px;border-radius:6px;border:1px solid rgba(20,35,44,.28);background:#fff;color:#14232C;font:500 15px Geist,sans-serif;cursor:pointer">Replay ↻</button>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">--dur-instant</span><b style="font-size:24px;font-weight:600;letter-spacing:-.02em">80ms</b><span style="font-size:15px;color:#3D4D56">Press</span></div>
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">--dur-fast</span><b style="font-size:24px;font-weight:600;letter-spacing:-.02em">120ms</b><span style="font-size:15px;color:#3D4D56">Colour, fills</span></div>
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">--dur-base</span><b style="font-size:24px;font-weight:600;letter-spacing:-.02em">200ms</b><span style="font-size:15px;color:#3D4D56">Hover lift, arrows</span></div>
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">--dur-slow</span><b style="font-size:24px;font-weight:600;letter-spacing:-.02em">320ms</b><span style="font-size:15px;color:#3D4D56">Node states, toggles, pages</span></div>
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">--dur-figure</span><b style="font-size:24px;font-weight:600;letter-spacing:-.02em">560ms</b><span style="font-size:15px;color:#3D4D56">Reveal, bars</span></div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px">
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C"><span>M1 · FIRST SCREEN, 0 TO 2000MS</span><span>RISE 16PX · 560MS · OUT</span></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:8px;font-size:14px">
+<div style="position:absolute;top:-4px;bottom:20px;width:2px;background:#C2185B;z-index:2;animation:{{ head }}"></div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center"><span>Header, h1, lead, button</span><div style="position:relative;height:12px;background:#ECEEF0;border-radius:2px"><span style="position:absolute;left:0;width:2%;height:12px;border-radius:2px;background:#14232C"></span></div></div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center"><span>Work card 1</span><div style="position:relative;height:12px;background:#ECEEF0;border-radius:2px"><span style="position:absolute;left:0;width:28%;height:12px;border-radius:2px;background:#2855D8"></span></div></div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center"><span>Work card 2</span><div style="position:relative;height:12px;background:#ECEEF0;border-radius:2px"><span style="position:absolute;left:4%;width:28%;height:12px;border-radius:2px;background:#2855D8"></span></div></div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center"><span>Work card 3</span><div style="position:relative;height:12px;background:#ECEEF0;border-radius:2px"><span style="position:absolute;left:8%;width:28%;height:12px;border-radius:2px;background:#2855D8"></span></div></div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center"><span>Fig. 0, step 1</span><div style="position:relative;height:12px;background:#ECEEF0;border-radius:2px"><span style="position:absolute;left:0;width:50%;height:12px;border-radius:2px;background:#4C7DFF"></span></div></div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center"><span>Fig. 0, step 2</span><div style="position:relative;height:12px;background:#ECEEF0;border-radius:2px"><span style="position:absolute;left:50%;width:50%;height:12px;border-radius:2px;background:#4C7DFF"></span></div></div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;font-family:'Geist Mono',monospace;font-size:11px;color:#56646C"><span></span><div style="display:flex;justify-content:space-between"><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000MS</span></div></div>
+</div>
+<span style="font-size:15px;line-height:1.6;color:#3D4D56">Text is there on first paint: nothing a visitor reads waits for motion. Only the three work cards rise, 80ms apart. The figure holds each step for a second.</span>
+</div>
+<div style="background:#F6F7F8;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">M1 · LIVE</span>
+<span style="font-size:28px;line-height:1.05;letter-spacing:-.035em;font-weight:600">I build agents, and the MCP servers they run on.</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="height:72px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);animation:{{ r1 }}"></div>
+<div style="height:72px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);animation:{{ r2 }}"></div>
+<div style="height:72px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);animation:{{ r3 }}"></div>
+</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">M2 · DIAGRAM STEP · STATES FROM 05</span>
+<div style="background:#0E1A21;border-radius:12px;padding:24px;display:flex;align-items:center;gap:8px;color:#E6ECEF;font-size:14px">
+<div class="nd" style="flex:1;padding:12px;border-radius:8px;border:1px solid {{ m2.n0.b }};background:{{ m2.n0.bg }};box-shadow:{{ m2.n0.sh }};color:{{ m2.n0.c }}"><b style="font-weight:600">Request</b></div>
+<svg aria-hidden="true" width="32" height="8" style="overflow:visible;flex:none"><line x1="0" y1="4" x2="32" y2="4" stroke="{{ m2.e1 }}" stroke-width="2" stroke-dasharray="{{ m2.d1 }}" style="animation:{{ m2.a1 }}"></line></svg>
+<div class="nd" style="flex:1;padding:12px;border-radius:8px;border:1px solid {{ m2.n1.b }};background:{{ m2.n1.bg }};box-shadow:{{ m2.n1.sh }};color:{{ m2.n1.c }}"><b style="font-weight:600">Agent</b></div>
+<svg aria-hidden="true" width="32" height="8" style="overflow:visible;flex:none"><line x1="0" y1="4" x2="32" y2="4" stroke="{{ m2.e2 }}" stroke-width="2" stroke-dasharray="{{ m2.d2 }}" style="animation:{{ m2.a2 }}"></line></svg>
+<div class="nd" style="flex:1;padding:12px;border-radius:8px;border:1px solid {{ m2.n2.b }};background:{{ m2.n2.bg }};box-shadow:{{ m2.n2.sh }};color:{{ m2.n2.c }}"><b style="font-weight:600">Checks</b></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">
+<span style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:3px;border:1px solid #22323B;background:#111F27"></span>UPCOMING · DIM</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:3px;border:1px solid #4C7DFF;background:#16254A"></span>ACTIVE · COBALT</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:3px;border:1px solid #3A4E59;background:#16252E"></span>DONE · QUIET</span>
+</div>
+<span style="font-size:15px;line-height:1.6;color:#3D4D56">The edge into a step lights first and flows (the one allowed loop on an edge), then the node turns cobalt in 320ms. One active node at a time.</span>
+</div>
+
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">M3 · WORK CARD AS A TAB (C12)</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="position:relative;overflow:hidden;padding:16px;border-radius:12px;background:#fff;border:1px solid {{ m3.b0 }}"><span style="position:absolute;left:0;top:0;height:2px;width:{{ m3.w0 }};background:#2855D8;transition:width 1000ms linear"></span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">01</span><div style="font-size:14px;font-weight:600;margin-top:4px">Coding agent</div></div>
+<div style="position:relative;overflow:hidden;padding:16px;border-radius:12px;background:#fff;border:1px solid {{ m3.b1 }}"><span style="position:absolute;left:0;top:0;height:2px;width:{{ m3.w1 }};background:#2855D8;transition:width 1000ms linear"></span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">02</span><div style="font-size:14px;font-weight:600;margin-top:4px">MCP server</div></div>
+<div style="position:relative;overflow:hidden;padding:16px;border-radius:12px;background:#fff;border:1px solid {{ m3.b2 }}"><span style="position:absolute;left:0;top:0;height:2px;width:{{ m3.w2 }};background:#2855D8;transition:width 1000ms linear"></span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">03</span><div style="font-size:14px;font-weight:600;margin-top:4px">Harness</div></div>
+</div>
+<span style="font-size:15px;line-height:1.6;color:#3D4D56">The card whose system is playing carries a 2px cobalt bar that fills, linear, over that system's steps, so a visitor can see how long is left. Hovering or focusing a card switches the figure to it; hovering the figure pauses it.</span>
+</div>
+
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">M4 · BEFORE AND AFTER (C11, LIVE)</span>
+<div style="position:relative;display:flex;align-self:flex-start;padding:4px;border-radius:8px;background:#16252E;border:1px solid #2B3D47">
+<span aria-hidden="true" style="position:absolute;top:4px;bottom:4px;left:{{ thumbLeft }};width:calc(50% - 4px);border-radius:6px;background:#2B3D47;transition:left 320ms cubic-bezier(.16,1,.3,1)"></span>
+<button type="button" onClick="{{ showBefore }}" style="position:relative;height:36px;width:88px;border:0;background:transparent;color:{{ beforeC }};font:500 14px Geist,sans-serif;cursor:pointer">Before</button>
+<button type="button" onClick="{{ showAfter }}" style="position:relative;height:36px;width:88px;border:0;background:transparent;color:{{ afterC }};font:500 14px Geist,sans-serif;cursor:pointer">After</button>
+</div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:14px"><span>Tool-metadata tokens</span><div style="height:12px;border-radius:2px;background:#ECEEF0"><div style="height:12px;border-radius:2px;width:{{ tokW }};background:{{ tokC }};transition:width 560ms cubic-bezier(.16,1,.3,1),background 320ms"></div></div><span style="font-family:'Geist Mono',monospace;font-size:13px">{{ tokL }}</span></div>
+<span style="font-size:15px;line-height:1.6;color:#3D4D56">The thumb slides in 320ms, the figure swaps with a 16px rise, and the chart re-measures in 560ms. Before is always #D9A55B, after always cobalt.</span>
+</div>
+
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">M5 · HOVER AND PRESS (LIVE)</span>
+<div style="display:flex;gap:16px;align-items:center">
+<div class="lift" style="flex:1;padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12)"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">HOVER ME</span><div style="font-size:16px;font-weight:600;margin-top:4px">The hosted MCP server, rebuilt</div></div>
+<button type="button" style="height:44px;padding:0 20px;border-radius:6px;border:0;background:#2855D8;color:#fff;font:500 15px Geist,sans-serif;cursor:pointer">Press me</button>
+</div>
+<span style="font-size:15px;line-height:1.6;color:#3D4D56">Lift 3px with e1 in 200ms, standard curve; arrows nudge 4px. Press: 1px down and 0.98 scale in 80ms. Pointer devices only.</span>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px">
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">EASING · THREE CURVES</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px"><svg role="img" aria-label="Standard curve" viewBox="-6 -6 132 132" width="100%" height="128" style="background:#F6F7F8;border-radius:8px"><path d="M0 120 L120 0" stroke="#DDE2E5" stroke-width="1" fill="none"></path><path d="M0 120 C24 120 0 0 120 0" stroke="#2855D8" stroke-width="2.5" fill="none"></path></svg><b style="font-weight:600;font-size:15px">Standard</b><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">(.2, 0, 0, 1) · hover, press</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><svg role="img" aria-label="Out curve" viewBox="-6 -6 132 132" width="100%" height="128" style="background:#F6F7F8;border-radius:8px"><path d="M0 120 L120 0" stroke="#DDE2E5" stroke-width="1" fill="none"></path><path d="M0 120 C19 0 36 0 120 0" stroke="#2855D8" stroke-width="2.5" fill="none"></path></svg><b style="font-weight:600;font-size:15px">Out</b><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">(.16, 1, .3, 1) · reveal, nodes, bars</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><svg role="img" aria-label="In-out curve" viewBox="-6 -6 132 132" width="100%" height="128" style="background:#F6F7F8;border-radius:8px"><path d="M0 120 L120 0" stroke="#DDE2E5" stroke-width="1" fill="none"></path><path d="M0 120 C54 120 24 0 120 0" stroke="#2855D8" stroke-width="2.5" fill="none"></path></svg><b style="font-weight:600;font-size:15px">In-out</b><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">(.45, 0, .2, 1) · colour</span></div>
+</div>
+</div>
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">RULES</span>
+<div style="font-size:15px;line-height:1.5;color:#3D4D56;display:flex;flex-direction:column;gap:8px">
+<span>• Only transform, opacity and colour animate. No blur, no layout shift: space for results is reserved.</span>
+<span>• One autoplay per screen. It pauses on hover, on focus and off-screen, and every figure has controls.</span>
+<span>• Loops: the live dot, the active edge, the playing figure. Nothing else.</span>
+<span>• No parallax, scroll-jacking, typing effects or count-ups.</span>
+<span>• Reduced motion: each figure shows its last step, reveals become 120ms fades, controls stay.</span>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { k: 0, t: 0, after: false, manual: false }; }
+  componentDidMount() {
+    this.iv = setInterval(() => {
+      const t = this.state.t + 1, n = { t };
+      if (!this.state.manual && t % 3 === 0) n.after = !this.state.after;
+      this.setState(n);
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const s = this.state, v = s.k % 2 === 0 ? 'A' : 'B', e = 'cubic-bezier(.16,1,.3,1)';
+    const ACT = { b: '#4C7DFF', bg: '#16254A', sh: '0 0 0 4px rgba(76,125,255,.18)', c: '#FFFFFF' };
+    const DONE = { b: '#3A4E59', bg: '#16252E', sh: 'none', c: '#C9D3D8' };
+    const NEXT = { b: '#22323B', bg: '#111F27', sh: 'none', c: '#5F717B' };
+    const k = s.t % 3, at = (i) => (i === k ? ACT : i < k ? DONE : NEXT);
+    const edge = (i) => (k === i ? '#4C7DFF' : k > i ? '#55697A' : '#2B3D47');
+    const m3s = Math.floor(s.t / 3) % 3, m3p = (s.t % 3 + 1) / 3 * 100 + '%';
+    return {
+      replay: () => this.setState({ k: s.k + 1 }),
+      head: `head${v} 2000ms linear both`,
+      r1: `rise${v} 560ms ${e} 0ms backwards`, r2: `rise${v} 560ms ${e} 80ms backwards`, r3: `rise${v} 560ms ${e} 160ms backwards`,
+      m2: {
+        n0: at(0), n1: at(1), n2: at(2),
+        e1: edge(1), d1: k === 1 ? '6 6' : 'none', a1: k === 1 ? 'hmFlow 1s linear infinite' : 'none',
+        e2: edge(2), d2: k === 2 ? '6 6' : 'none', a2: k === 2 ? 'hmFlow 1s linear infinite' : 'none'
+      },
+      m3: {
+        b0: m3s === 0 ? 'rgba(40,85,216,.45)' : 'rgba(20,35,44,.12)', w0: m3s === 0 ? m3p : '0%',
+        b1: m3s === 1 ? 'rgba(40,85,216,.45)' : 'rgba(20,35,44,.12)', w1: m3s === 1 ? m3p : '0%',
+        b2: m3s === 2 ? 'rgba(40,85,216,.45)' : 'rgba(20,35,44,.12)', w2: m3s === 2 ? m3p : '0%'
+      },
+      thumbLeft: s.after ? '50%' : '4px',
+      beforeC: s.after ? '#8FA1AB' : '#FFFFFF', afterC: s.after ? '#FFFFFF' : '#8FA1AB',
+      showBefore: () => this.setState({ after: false, manual: true }),
+      showAfter: () => this.setState({ after: true, manual: true }),
+      tokW: s.after ? '50%' : '100%', tokC: s.after ? '#2855D8' : '#D9A55B', tokL: s.after ? 'half' : 'full'
+    };
+  }
+}
+</script>
+</body>
+</html>

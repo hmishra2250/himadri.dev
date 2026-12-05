@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept: Systems, shown running</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F7F8}
+a{color:#1F43AE;text-decoration:none}a:hover{color:#2855D8}
+@keyframes hmFlow{to{stroke-dashoffset:-24}}
+@keyframes hmPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes hmTravel{0%{left:0%}100%{left:100%}}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1960px;box-sizing:border-box;padding:72px 120px 96px;font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;display:flex;flex-direction:column;gap:72px">
+
+<div style="display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#56646C">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:28px;height:28px;border-radius:6px;background:#2855D8;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Geist;font-weight:600;font-size:12px;letter-spacing:0">HM</span><span>himadri.dev · design system v3 · concept</span></div>
+<div style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#1F8A4C;animation:hmPulse 2s ease-in-out infinite"></span><span>Draft · 5 Dec 2026</span></div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end">
+<div style="display:flex;flex-direction:column;gap:28px">
+<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">00 · THE IDEA</div>
+<h1 style="margin:0;font-size:96px;line-height:.98;letter-spacing:-.045em;font-weight:600">Systems,<br>shown running.</h1>
+<p style="margin:0;font-size:22px;line-height:1.5;color:#3D4D56;max-width:40ch">The site should work like the things Himadri builds. A visitor sees how each system is wired, watches a request go through it step by step, and opens the pull request behind any step.</p>
+</div>
+<div style="background:#0E1A21;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:20px;color:#E6ECEF">
+<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#8FA1AB"><span>FIG. 0 · A REQUEST, LIVE</span><span style="color:#6FE3A1">● RUNNING</span></div>
+<div style="position:relative;height:120px">
+<svg aria-hidden="true" width="100%" height="120" style="position:absolute;inset:0"><line x1="40" y1="60" x2="380" y2="60" stroke="#4C7DFF" stroke-width="2" stroke-dasharray="6 6" style="animation:hmFlow 1.2s linear infinite"></line></svg>
+<div style="position:absolute;left:0;top:36px;width:96px;height:48px;border-radius:8px;border:1px solid #2B3D47;background:#16252E;display:flex;align-items:center;justify-content:center;font-size:13px">Ticket</div>
+<div style="position:absolute;left:140px;top:36px;width:110px;height:48px;border-radius:8px;border:1px solid #4C7DFF;background:#16254A;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 0 0 4px rgba(76,125,255,.15)">Agent</div>
+<div style="position:absolute;right:0;top:36px;width:110px;height:48px;border-radius:8px;border:1px solid #2B3D47;background:#16252E;display:flex;align-items:center;justify-content:center;font-size:13px">Draft PR</div>
+</div>
+<div style="font-family:'Geist Mono',monospace;font-size:12px;color:#8FA1AB;line-height:1.6">Every figure on the site plays like this one: real steps, in order, each with its evidence.</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">01 · WHY V2 FALLS SHORT</div>
+<h2 style="margin:0;font-size:36px;line-height:1.1;letter-spacing:-.03em;font-weight:600">It reads like a document about a product engineer.</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid rgba(20,35,44,.18)">
+<div style="padding:20px 24px 20px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:600">Every block weighs the same.</b><div style="color:#3D4D56;margin-top:6px;line-height:1.55">Hero, records, rows and lists share one size and one rhythm, so nothing pulls the eye to the strongest work.</div></div>
+<div style="padding:20px 0 20px 24px;border-bottom:1px solid rgba(20,35,44,.18);border-left:1px solid rgba(20,35,44,.18)"><b style="font-weight:600">The diagrams sit still.</b><div style="color:#3D4D56;margin-top:6px;line-height:1.55">Small grey figures for systems that are all about flow. You cannot see what happens first, or what gets sent back.</div></div>
+<div style="padding:20px 24px 20px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:600">No feedback when you touch it.</b><div style="color:#3D4D56;margin-top:6px;line-height:1.55">No hover lift, no reveal, no state change. A site about interactive systems feels like a printout.</div></div>
+<div style="padding:20px 0 20px 24px;border-bottom:1px solid rgba(20,35,44,.18);border-left:1px solid rgba(20,35,44,.18)"><b style="font-weight:600">The range is buried.</b><div style="color:#3D4D56;margin-top:6px;line-height:1.55">Agents, ML search, computer vision, infra and hardware projects show up as plain lists at the bottom of the page.</div></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:28px">
+<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">02 · THREE PRINCIPLES</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<div style="background:#FFFFFF;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">P1</div>
+<h3 style="margin:0;font-size:24px;letter-spacing:-.02em;font-weight:600">Show it running</h3>
+<p style="margin:0;color:#3D4D56;line-height:1.55">Diagrams are drawn from the code and play the real flow on scroll, one step at a time, with a scrubber to go back.</p>
+</div>
+<div style="background:#FFFFFF;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">P2</div>
+<h3 style="margin:0;font-size:24px;letter-spacing:-.02em;font-weight:600">Evidence at every step</h3>
+<p style="margin:0;color:#3D4D56;line-height:1.55">Each claim carries an evidence chip: the PR, the repo or the resume line. One click, opens in place, no hunting.</p>
+</div>
+<div style="background:#FFFFFF;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">P3</div>
+<h3 style="margin:0;font-size:24px;letter-spacing:-.02em;font-weight:600">Range, in order</h3>
+<p style="margin:0;color:#3D4D56;line-height:1.55">Depth first (three systems), then breadth as a capability map: agents, ML, vision, infra, hardware, each tied to work.</p>
+</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">03 · WHAT CHANGES</div>
+<h2 style="margin:0;font-size:36px;line-height:1.1;letter-spacing:-.03em;font-weight:600">Keep the identity, replace the mechanics.</h2>
+<p style="margin:0;color:#3D4D56;line-height:1.55">Cobalt, one left edge, mono labels and the proof model stay. Type, depth, motion and figures are new. Four AGENTS.md rules change with it.</p>
+</div>
+<div style="display:flex;flex-direction:column;font-size:15px">
+<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:10px 0;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#56646C;border-bottom:1px solid #14232C"><span>AREA</span><span>V2 TODAY</span><span>V3</span></div>
+<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Type</b><span style="color:#56646C">IBM Plex Sans 400 headings</span><span>Geist 600, tight tracking; Geist Mono for data</span></div>
+<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Surfaces</b><span style="color:#56646C">Pearl only, light only</span><span>Pearl for reading, ink panels for systems</span></div>
+<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Corners, depth</b><span style="color:#56646C">Square, no shadows</span><span>6 and 12px radii; two soft elevations on hover</span></div>
+<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Motion</b><span style="color:#56646C">Colour fades only</span><span>Reveal on scroll, diagram playback, hover lift, view transitions</span></div>
+<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Layout</b><span style="color:#56646C">One 1080px column of rows</span><span>1200px, 12 columns; bento for selected work</span></div>
+<div style="display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,35,44,.18)"><b style="font-weight:500">Pages</b><span style="color:#56646C">Home and resume</span><span>Home, three case pages, resume</span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">04 · ON THIS CANVAS</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;font-size:15px">
+<a href="Workflow.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(20,35,44,.18);border-radius:8px;background:#fff;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">01</span>Workflow and IA →</a>
+<a href="Foundations.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(20,35,44,.18);border-radius:8px;background:#fff;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">02 to 03</span>Tokens and components →</a>
+<a href="Motion.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(20,35,44,.18);border-radius:8px;background:#fff;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">04 to 05</span>Motion and diagrams →</a>
+<a href="Home.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(20,35,44,.18);border-radius:8px;background:#fff;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">06 to 08</span>Home, case, resume →</a>
+<a href="Mobile.dc.html" style="display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid rgba(20,35,44,.18);border-radius:8px;background:#fff;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">09</span>On a phone →</a>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
