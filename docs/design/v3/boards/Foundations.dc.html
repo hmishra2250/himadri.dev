@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foundations: tokens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F7F8}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1600px;box-sizing:border-box;padding:72px 120px 96px;font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;display:flex;flex-direction:column;gap:64px">
+
+<div style="display:flex;flex-direction:column;gap:16px;max-width:860px">
+<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">02 · FOUNDATIONS</div>
+<h1 style="margin:0;font-size:56px;line-height:1.02;letter-spacing:-.04em;font-weight:600">Two surfaces, one accent, one type family.</h1>
+<p style="margin:0;font-size:19px;line-height:1.55;color:#3D4D56">Pearl is for reading. Ink is for systems: every diagram and the closing block sit on it, so a dark panel always means "this is how it works".</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">COLOUR · READING SURFACE</div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:96px;border-radius:12px;background:#F6F7F8;border:1px solid rgba(20,35,44,.18)"></div><b style="font-weight:500;font-size:14px">pearl</b><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">#F6F7F8 · page</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:96px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(20,35,44,.12)"></div><b style="font-weight:500;font-size:14px">paper</b><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">#FFFFFF · cards</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:96px;border-radius:12px;background:#ECEEF0"></div><b style="font-weight:500;font-size:14px">pearl-warm</b><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">#ECEEF0 · fills</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:96px;border-radius:12px;background:#14232C"></div><b style="font-weight:500;font-size:14px">graphite</b><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">#14232C · text</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:96px;border-radius:12px;background:#3D4D56"></div><b style="font-weight:500;font-size:14px">graphite-soft</b><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">#3D4D56 · body</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:96px;border-radius:12px;background:#56646C"></div><b style="font-weight:500;font-size:14px">muted</b><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">#56646C · meta, 5.7:1</span></div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px">
+<div style="background:#0E1A21;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#8FA1AB">COLOUR · SYSTEM SURFACE (INK)</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:8px;background:#0E1A21;border:1px solid #2B3D47"></div><span style="font-size:13px;color:#E6ECEF">ink</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB">#0E1A21</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:8px;background:#16252E"></div><span style="font-size:13px;color:#E6ECEF">ink-2 · nodes</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB">#16252E</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:8px;background:#2B3D47"></div><span style="font-size:13px;color:#E6ECEF">ink-line</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB">#2B3D47</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:8px;background:#E6ECEF"></div><span style="font-size:13px;color:#E6ECEF">ink-text</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB">#E6ECEF</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:8px;background:#8FA1AB"></div><span style="font-size:13px;color:#E6ECEF">ink-muted</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB">#8FA1AB · 6.6:1</span></div>
+</div>
+</div>
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">ACCENT AND SIGNAL</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:8px;background:#2855D8"></div><span style="font-size:13px">cobalt</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">#2855D8</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:8px;background:#1F43AE"></div><span style="font-size:13px">cobalt-dark</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">#1F43AE · text</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:8px;background:#4C7DFF"></div><span style="font-size:13px">cobalt-bright</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">#4C7DFF · on ink</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:8px;background:#1F8A4C"></div><span style="font-size:13px">live</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">#1F8A4C · #6FE3A1</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:8px;background:#D9A55B"></div><span style="font-size:13px">before</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">#D9A55B · charts</span></div>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#56646C">Cobalt marks one focal thing per view. Live green is only ever an 8px dot for "running". In charts, amber is the old state and cobalt the new one: blue against orange stays apart for colour-blind readers.</p>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C;margin-bottom:12px">TYPE · GEIST AND GEIST MONO</div>
+<div style="display:grid;grid-template-columns:140px minmax(0,1fr);align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid rgba(20,35,44,.12)"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">display · 88/0.98<br>600 · -4.5%</span><span style="font-size:88px;line-height:.98;letter-spacing:-.045em;font-weight:600">Agents, shipped.</span></div>
+<div style="display:grid;grid-template-columns:140px minmax(0,1fr);align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid rgba(20,35,44,.12)"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">h1 · 56/1.02<br>600 · -4%</span><span style="font-size:56px;line-height:1.02;letter-spacing:-.04em;font-weight:600">What I built.</span></div>
+<div style="display:grid;grid-template-columns:140px minmax(0,1fr);align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid rgba(20,35,44,.12)"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">h2 · 40/1.08<br>600 · -3%</span><span style="font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600">The hosted MCP server, rebuilt</span></div>
+<div style="display:grid;grid-template-columns:140px minmax(0,1fr);align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid rgba(20,35,44,.12)"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">h3 · 24/1.25<br>600 · -2%</span><span style="font-size:24px;line-height:1.25;letter-spacing:-.02em;font-weight:600">Errors an agent can act on</span></div>
+<div style="display:grid;grid-template-columns:140px minmax(0,1fr);align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid rgba(20,35,44,.12)"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">lead · 21/1.5<br>400</span><span style="font-size:21px;line-height:1.5;color:#3D4D56">I build AI products at Mudita Studios and write Agent Experience.</span></div>
+<div style="display:grid;grid-template-columns:140px minmax(0,1fr);align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid rgba(20,35,44,.12)"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">body · 17/1.6<br>400 · 64ch</span><span style="font-size:17px;line-height:1.6;color:#3D4D56">The old server took the API key in the URL, and its OAuth flow was wired wrong, so sign-in failed a lot.</span></div>
+<div style="display:grid;grid-template-columns:140px minmax(0,1fr);align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px solid rgba(20,35,44,.12)"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">label · 12<br>mono 500 · +8%</span><span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;font-weight:500">FIRECRAWL · JULY 2026</span></div>
+<div style="display:grid;grid-template-columns:140px minmax(0,1fr);align-items:baseline;gap:20px;padding:12px 0"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">figure · 13<br>mono, tabular</span><span style="font-family:'Geist Mono',monospace;font-size:13px">50% fewer tool-metadata tokens · 48 of 48 runs · 2-3 days to under an hour</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">SPACE · 4PX BASE</div>
+<div style="display:flex;align-items:flex-end;gap:8px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:16px;height:4px;background:#2855D8"></div><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#56646C">4</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:16px;height:8px;background:#2855D8"></div><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#56646C">8</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:16px;height:16px;background:#2855D8"></div><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#56646C">16</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:16px;height:24px;background:#2855D8"></div><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#56646C">24</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:16px;height:32px;background:#2855D8"></div><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#56646C">32</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:16px;height:48px;background:#2855D8"></div><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#56646C">48</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:16px;height:64px;background:#2855D8"></div><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#56646C">64</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:16px;height:96px;background:#2855D8"></div><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#56646C">96</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:16px;height:128px;background:#2855D8"></div><span style="font-family:'Geist Mono',monospace;font-size:10px;color:#56646C">128</span></div>
+</div>
+<p style="margin:0;font-size:14px;color:#56646C;line-height:1.5">Section gap 128 on desktop, 80 on phones. Card padding 28.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">RADIUS</div>
+<div style="display:flex;gap:12px">
+<div style="width:56px;height:56px;border:1.5px solid #14232C;border-radius:0"></div>
+<div style="width:56px;height:56px;border:1.5px solid #14232C;border-radius:6px"></div>
+<div style="width:56px;height:56px;border:1.5px solid #14232C;border-radius:8px"></div>
+<div style="width:56px;height:56px;border:1.5px solid #14232C;border-radius:12px"></div>
+</div>
+<span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">0 rules · 6 controls · 8 nodes · 12 cards</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">ELEVATION</div>
+<div style="display:flex;gap:16px">
+<div style="flex:1;height:72px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);display:flex;align-items:flex-end;padding:10px;box-sizing:border-box;font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">e0 rest</div>
+<div style="flex:1;height:72px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);box-shadow:0 12px 32px -12px rgba(14,26,33,.28);transform:translateY(-2px);display:flex;align-items:flex-end;padding:10px;box-sizing:border-box;font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">e1 hover</div>
+<div style="flex:1;height:72px;border-radius:12px;background:#fff;border:1px solid #2855D8;box-shadow:0 0 0 3px rgba(40,85,216,.25);display:flex;align-items:flex-end;padding:10px;box-sizing:border-box;font-family:'Geist Mono',monospace;font-size:11px;color:#1F43AE">focus</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#56646C">GRID</div>
+<span style="font-size:15px;line-height:1.55;color:#3D4D56">1200 max, 12 columns, 24 gutter, margins clamp(20, 4vw, 48). Breakpoints 600, 900, 1200. One left edge at every width.</span>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

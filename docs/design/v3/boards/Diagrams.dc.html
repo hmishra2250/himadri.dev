@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diagram language</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F7F8}
+@keyframes hmFlow{to{stroke-dashoffset:-20}}
+.nd{transition:background 320ms cubic-bezier(.16,1,.3,1),border-color 320ms cubic-bezier(.16,1,.3,1),box-shadow 320ms cubic-bezier(.16,1,.3,1),color 320ms}
+.ctl:hover{background:#2B3D47!important}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1500px;box-sizing:border-box;padding:72px 120px 96px;font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;display:flex;flex-direction:column;gap:48px">
+
+<div style="display:flex;flex-direction:column;gap:16px;max-width:860px">
+<div style="font-family:'Geist Mono',monospace;font-size:13px;color:#1F43AE;letter-spacing:.04em">05 · DIAGRAMS</div>
+<h1 style="margin:0;font-size:56px;line-height:1.02;letter-spacing:-.04em;font-weight:600">Every figure is a system you can step through.</h1>
+<p style="margin:0;font-size:19px;line-height:1.55;color:#3D4D56">Drawn from the code, set on ink, played one step at a time. Press Play, or pick a step. This is the coding agent from Selected work.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;font-size:15px;line-height:1.5;color:#3D4D56">
+<div style="display:flex;flex-direction:column;gap:6px;border-top:2px solid #14232C;padding-top:14px"><b style="color:#14232C;font-weight:600">From the code</b>Every node and arrow matches how the system works. Every word lives in site.ts.</div>
+<div style="display:flex;flex-direction:column;gap:6px;border-top:2px solid #14232C;padding-top:14px"><b style="color:#14232C;font-weight:600">One focal step</b>Cobalt marks the active step only. Done steps go quiet grey, upcoming ones stay dim.</div>
+<div style="display:flex;flex-direction:column;gap:6px;border-top:2px solid #14232C;padding-top:14px"><b style="color:#14232C;font-weight:600">Orthogonal, on a grid</b>Straight segments, 8px node radius, labels in mono capitals beside their edge.</div>
+<div style="display:flex;flex-direction:column;gap:6px;border-top:2px solid #14232C;padding-top:14px"><b style="color:#14232C;font-weight:600">Three forms</b>Flow (coding agent), before and after (MCP server), loop (harness). Nothing else.</div>
+</div>
+
+<div style="background:#0E1A21;border-radius:16px;padding:32px 32px 28px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:#8FA1AB">
+<span>FIG. 1 · INSIDE THE CODING AGENT</span>
+<span style="display:inline-flex;align-items:center;gap:8px;color:{{ liveColor }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ liveColor }}"></span>{{ liveText }}</span>
+</div>
+
+<div style="position:relative;width:1112px;height:472px;margin:0 auto">
+<div style="position:absolute;left:288px;top:128px;width:504px;height:144px;border:1px dashed #3A4E59;border-radius:12px;background:rgba(255,255,255,.02)"></div>
+<svg role="img" aria-label="From Request to Coding agent" width="95" height="8" viewBox="0 0 95 8" preserveAspectRatio="none" style="position:absolute;left:208px;top:196px;width:95px;height:8px;overflow:visible;fill:none;stroke:{{ e1 }};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4C7DFF" stroke="none" style="stroke:none;fill:#4C7DFF;fill:context-stroke"></path></marker></defs><path d="M 0 4 L 91 4" marker-end="url(#dc-arrow-head-filled-1)" style="stroke-dasharray:{{ e1d }};animation:{{ e1a }}"></path></svg>
+<svg role="img" aria-label="From Coding agent to Second model, the diff" width="119" height="8" viewBox="0 0 119 8" preserveAspectRatio="none" style="position:absolute;left:480px;top:184px;width:119px;height:8px;overflow:visible;fill:none;stroke:{{ e2 }};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4C7DFF" stroke="none" style="stroke:none;fill:#4C7DFF;fill:context-stroke"></path></marker></defs><path d="M 0 4 L 115 4" marker-end="url(#dc-arrow-head-filled-2)" style="stroke-dasharray:{{ e2d }};animation:{{ e2a }}"></path></svg>
+<svg role="img" aria-label="From Second model back to Coding agent, to revise" width="119" height="8" viewBox="0 0 119 8" preserveAspectRatio="none" style="position:absolute;left:481px;top:208px;width:119px;height:8px;overflow:visible;fill:none;stroke:{{ e3 }};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4C7DFF" stroke="none" style="stroke:none;fill:#4C7DFF;fill:context-stroke"></path></marker></defs><path d="M 119 4 L 4 4" marker-end="url(#dc-arrow-head-filled-3)" style="stroke-dasharray:{{ e3d }};animation:{{ e3a }}"></path></svg>
+<svg role="img" aria-label="From Second model to Independent checks, the patch only" width="127" height="8" viewBox="0 0 127 8" preserveAspectRatio="none" style="position:absolute;left:776px;top:196px;width:127px;height:8px;overflow:visible;fill:none;stroke:{{ e4 }};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4C7DFF" stroke="none" style="stroke:none;fill:#4C7DFF;fill:context-stroke"></path></marker></defs><path d="M 0 4 L 123 4" marker-end="url(#dc-arrow-head-filled-4)" style="stroke-dasharray:{{ e4d }};animation:{{ e4a }}"></path></svg>
+<svg role="img" aria-label="From Independent checks to Draft pull request, on pass" width="8" height="123" viewBox="0 0 8 123" preserveAspectRatio="none" style="position:absolute;left:988px;top:236px;width:8px;height:123px;overflow:visible;fill:none;stroke:{{ e5 }};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4C7DFF" stroke="none" style="stroke:none;fill:#4C7DFF;fill:context-stroke"></path></marker></defs><path d="M 4 0 L 4 119" marker-end="url(#dc-arrow-head-filled-5)" style="stroke-dasharray:{{ e5d }};animation:{{ e5a }}"></path></svg>
+<svg role="img" aria-label="From Draft pull request to Person reviews" width="127" height="8" viewBox="0 0 127 8" preserveAspectRatio="none" style="position:absolute;left:777px;top:392px;width:127px;height:8px;overflow:visible;fill:none;stroke:{{ e6 }};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4C7DFF" stroke="none" style="stroke:none;fill:#4C7DFF;fill:context-stroke"></path></marker></defs><path d="M 127 4 L 4 4" marker-end="url(#dc-arrow-head-filled-6)" style="stroke-dasharray:{{ e6d }};animation:{{ e6a }}"></path></svg>
+<svg aria-hidden="true" width="208" height="8" viewBox="0 0 208 8" preserveAspectRatio="none" style="position:absolute;left:392px;top:392px;width:208px;height:8px;overflow:visible;fill:none;stroke:{{ e7 }};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M 208 4 L 0 4" style="stroke-dasharray:{{ e7d }};animation:{{ e7a }}"></path></svg>
+<svg role="img" aria-label="From Person reviews back to Coding agent, a reply updates the same pull request" width="8" height="159" viewBox="0 0 8 159" preserveAspectRatio="none" style="position:absolute;left:388px;top:237px;width:8px;height:159px;overflow:visible;fill:none;stroke:{{ e7 }};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4C7DFF" stroke="none" style="stroke:none;fill:#4C7DFF;fill:context-stroke"></path></marker></defs><path d="M 4 159 L 4 4" marker-end="url(#dc-arrow-head-filled-7)" style="stroke-dasharray:{{ e7d }};animation:{{ e7a }}"></path></svg>
+
+<div class="nd" style="position:absolute;left:32px;top:164px;width:176px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;border:1px solid {{ n1b }};background:{{ n1bg }};box-shadow:{{ n1s }};color:{{ n1c }};font-size:15px;line-height:20px"><span><b style="font-weight:600">Request</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">Slack · Jira ticket</span></span></div>
+<div class="nd" style="position:absolute;left:304px;top:164px;width:176px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;border:1px solid {{ n2b }};background:{{ n2bg }};box-shadow:{{ n2s }};color:{{ n2c }};font-size:15px;line-height:20px"><span><b style="font-weight:600">Coding agent</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">explores, codes, tests</span></span></div>
+<div class="nd" style="position:absolute;left:600px;top:164px;width:176px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;border:1px solid {{ n3b }};background:{{ n3bg }};box-shadow:{{ n3s }};color:{{ n3c }};font-size:15px;line-height:20px"><span><b style="font-weight:600">Second model</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">reviews the diff</span></span></div>
+<div class="nd" style="position:absolute;left:904px;top:164px;width:176px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;border:1px solid {{ n4b }};background:{{ n4bg }};box-shadow:{{ n4s }};color:{{ n4c }};font-size:15px;line-height:20px"><span><b style="font-weight:600">Independent checks</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">tests · browser · proof</span></span></div>
+<div class="nd" style="position:absolute;left:904px;top:360px;width:176px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;border:1px solid {{ n5b }};background:{{ n5bg }};box-shadow:{{ n5s }};color:{{ n5c }};font-size:15px;line-height:20px"><span><b style="font-weight:600">Draft pull request</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">bot cannot merge</span></span></div>
+<div class="nd" style="position:absolute;left:600px;top:360px;width:176px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;border:1px solid {{ n6b }};background:{{ n6bg }};box-shadow:{{ n6s }};color:{{ n6c }};font-size:15px;line-height:20px"><span><b style="font-weight:600">Person reviews</b><br><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">merges or replies</span></span></div>
+
+<div style="position:absolute;left:300px;top:138px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#8FA1AB">SANDBOX · NO KEYS</div>
+<div style="position:absolute;left:510px;top:224px;width:60px;text-align:center;font-family:'Geist Mono',monospace;font-size:11px;line-height:16px;color:#8FA1AB">REVISE</div>
+<div style="position:absolute;left:800px;top:212px;width:96px;text-align:center;font-family:'Geist Mono',monospace;font-size:11px;line-height:16px;color:#8FA1AB">PATCH ONLY</div>
+<div style="position:absolute;left:1004px;top:289px;width:40px;font-family:'Geist Mono',monospace;font-size:11px;line-height:16px;color:#8FA1AB">PASS</div>
+<div style="position:absolute;left:426px;top:408px;width:140px;text-align:center;font-family:'Geist Mono',monospace;font-size:11px;line-height:16px;color:#8FA1AB">REPLY · SAME PR</div>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid #2B3D47;padding-top:20px">
+<div style="display:flex;align-items:center;gap:8px">
+<button type="button" class="ctl" onClick="{{ toggle }}" style="height:44px;min-width:96px;padding:0 16px;border-radius:6px;border:1px solid #2B3D47;background:#16252E;color:#E6ECEF;font:500 14px Geist,sans-serif;cursor:pointer">{{ playLabel }}</button>
+<button type="button" class="ctl" onClick="{{ prev }}" aria-label="Previous step" style="height:44px;width:44px;border-radius:6px;border:1px solid #2B3D47;background:#16252E;color:#E6ECEF;font:500 16px Geist,sans-serif;cursor:pointer">←</button>
+<button type="button" class="ctl" onClick="{{ next }}" aria-label="Next step" style="height:44px;width:44px;border-radius:6px;border:1px solid #2B3D47;background:#16252E;color:#E6ECEF;font:500 16px Geist,sans-serif;cursor:pointer">→</button>
+<div style="display:flex;gap:4px;margin-left:12px">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="6">
+<button type="button" onClick="{{ st.pick }}" aria-label="{{ st.aria }}" style="height:44px;width:44px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><span style="display:block;width:32px;height:4px;border-radius:2px;background:{{ st.bar }}"></span></button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right">
+<span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#8FA1AB">{{ stepLabel }}</span>
+<span style="font-size:17px;color:#E6ECEF">{{ caption }}</span>
+</div>
+</div>
+</div>
+
+<div style="display:flex;justify-content:space-between;gap:48px;font-size:15px;line-height:1.55;color:#3D4D56">
+<span style="max-width:62ch">On the site the figure advances one step per scroll stop while it is pinned in view, then releases. The scrubber stays, so a reader can go back. Under reduced motion all six steps show at once.</span>
+<span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">Evidence: mudita-coding-agent (work-record)</span>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 6, playing: false }; }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (!this.state.playing) return;
+      this.setState({ step: this.state.step >= 6 ? 1 : this.state.step + 1 });
+    }, 1600);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const s = this.state.step;
+    const captions = [
+      'A request arrives in Slack or Jira.',
+      'The agent works in a fresh sandbox with no credentials, writing the change and its tests.',
+      'A second model that did not write the code reviews the diff and can send it back.',
+      'Only a patch leaves the sandbox. Tests run again outside it, pages are checked in a browser.',
+      'Checks pass and a draft pull request opens. The bot cannot merge.',
+      'A person reviews. A reply in the same thread updates the same pull request.'
+    ];
+    const node = (at) => {
+      if (at === s) return { b: '#4C7DFF', bg: '#16254A', s: '0 0 0 4px rgba(76,125,255,.18)', c: '#FFFFFF' };
+      if (at < s) return { b: '#3A4E59', bg: '#16252E', s: 'none', c: '#C9D3D8' };
+      return { b: '#22323B', bg: '#111F27', s: 'none', c: '#5F717B' };
+    };
+    const edge = (at) => {
+      if (at === s) return { c: '#4C7DFF', d: '6 6', a: 'hmFlow .8s linear infinite' };
+      if (at < s) return { c: '#55697A', d: 'none', a: 'none' };
+      return { c: '#22323B', d: 'none', a: 'none' };
+    };
+    const v = {};
+    [1, 2, 3, 4, 5, 6].forEach((i) => {
+      const n = node(i);
+      v['n' + i + 'b'] = n.b; v['n' + i + 'bg'] = n.bg; v['n' + i + 's'] = n.s; v['n' + i + 'c'] = n.c;
+    });
+    const edgeStep = { 1: 2, 2: 3, 3: 3, 4: 4, 5: 5, 6: 6, 7: 6 };
+    Object.keys(edgeStep).forEach((k) => {
+      const e = edge(edgeStep[k]);
+      v['e' + k] = e.c; v['e' + k + 'd'] = e.d; v['e' + k + 'a'] = e.a;
+    });
+    const go = (n) => this.setState({ step: n, playing: false });
+    return Object.assign(v, {
+      caption: captions[s - 1],
+      stepLabel: 'STEP ' + s + ' OF 6',
+      playLabel: this.state.playing ? 'Pause' : 'Play ▸',
+      liveText: this.state.playing ? 'PLAYING' : 'PAUSED',
+      liveColor: this.state.playing ? '#6FE3A1' : '#8FA1AB',
+      toggle: () => this.setState({ playing: !this.state.playing, step: this.state.playing ? s : (s >= 6 ? 1 : s) }),
+      prev: () => go(Math.max(1, s - 1)),
+      next: () => go(Math.min(6, s + 1)),
+      steps: [1, 2, 3, 4, 5, 6].map((i) => ({ pick: () => go(i), aria: 'Step ' + i, bar: i === s ? '#4C7DFF' : (i < s ? '#55697A' : '#2B3D47') }))
+    });
+  }
+}
+</script>
+</body>
+</html>

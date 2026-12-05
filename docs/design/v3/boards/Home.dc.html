@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F7F8}
+a{text-decoration:none}button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes hmPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes hmFlow{to{stroke-dashoffset:-20}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rise{animation:rise 560ms cubic-bezier(.16,1,.3,1) backwards}
+.bar{transform-origin:left;animation:grow 560ms cubic-bezier(.16,1,.3,1) backwards}
+.lift{transition:transform 200ms cubic-bezier(.2,0,0,1),box-shadow 200ms cubic-bezier(.2,0,0,1),border-color 120ms}
+.lift:hover{transform:translateY(-3px);box-shadow:0 12px 32px -12px rgba(14,26,33,.28);border-color:rgba(20,35,44,.28)!important}
+.lift:hover .arw{transform:translateX(4px)}.arw{display:inline-block;transition:transform 200ms cubic-bezier(.2,0,0,1)}
+.btn{transition:background 120ms,transform 80ms}.btn:hover{background:#1F43AE!important}.btn:active{transform:translateY(1px) scale(.98)}
+.chip{transition:background 120ms,border-color 120ms}.chip:hover{background:#E8EEFC!important;border-color:#2855D8!important}
+.row{transition:background 120ms,color 120ms}.row:hover{background:#ECEEF0!important;color:#1F43AE!important}
+.nav{transition:background 120ms,color 120ms}.nav:hover{background:#ECEEF0!important;color:#14232C!important}
+.ctl{transition:background 120ms}.ctl:hover{background:#2B3D47!important}
+.nd{transition:background 320ms cubic-bezier(.16,1,.3,1),border-color 320ms cubic-bezier(.16,1,.3,1),box-shadow 320ms,color 320ms,opacity 320ms}
+.spec{position:absolute;z-index:5;top:-9px;left:12px;padding:2px 6px;border-radius:4px;background:#C2185B;color:#fff;font:500 10px 'Geist Mono',monospace;letter-spacing:.06em;white-space:nowrap;pointer-events:none}
+</style>
+</helmet>
+<div style="font-family:Geist,system-ui,sans-serif;color:#14232C;background:#F6F7F8;min-height:4700px;position:relative">
+
+<div aria-hidden="true" style="position:absolute;left:0;right:0;top:790px;z-index:30;display:flex;align-items:center;gap:12px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;color:#C2185B;pointer-events:none"><span style="flex:1;border-top:1px dashed #C2185B"></span>FOLD · 1440 × 790<span style="width:48px;border-top:1px dashed #C2185B"></span></div>
+
+<header style="position:sticky;top:0;z-index:20;background:rgba(246,247,248,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(20,35,44,.08)">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec" style="top:4px;left:auto;right:8px">C1 SITE HEADER</span></sc-if>
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<div style="display:flex;align-items:center;gap:32px">
+<a href="#top" aria-label="Home" style="width:32px;height:32px;border-radius:6px;background:#2855D8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px">HM</a>
+<nav style="display:flex;gap:4px;font-size:14px">
+<a href="#work" class="nav" style="padding:12px;border-radius:6px;color:#14232C;background:#ECEEF0">Work</a>
+<a href="#range" class="nav" style="padding:12px;border-radius:6px;color:#56646C">Range</a>
+<a href="#writing" class="nav" style="padding:12px;border-radius:6px;color:#56646C">Writing</a>
+</nav>
+</div>
+<a href="Resume.dc.html" class="nav" style="height:36px;padding:0 16px;display:flex;align-items:center;border-radius:6px;border:1px solid rgba(20,35,44,.22);color:#14232C;font-size:14px;font-weight:500">Resume</a>
+</div>
+<div style="height:2px;position:relative"><div style="position:absolute;left:0;top:0;height:2px;width:8%;background:#2855D8"></div></div>
+</header>
+
+<main id="top" style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
+
+<section style="padding-top:48px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:stretch">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:24px">
+<div style="display:flex;align-items:center;gap:12px">
+<img src="/_blob/2e70a4fc5c7a4072d5dafbc2f9396814" alt="Himadri Mishra" style="width:48px;height:48px;border-radius:12px;object-fit:cover">
+<div style="display:flex;flex-direction:column;gap:4px"><b style="font-weight:600;font-size:15px">Himadri Mishra</b><span style="display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C"><span style="width:8px;height:8px;border-radius:50%;background:#1F8A4C;animation:hmPulse 2s ease-in-out infinite"></span>AI ENGINEER · REMOTE, INDIA</span></div>
+</div>
+<h1 style="margin:0;font-size:clamp(40px,4.4vw,56px);line-height:1.02;letter-spacing:-.04em;font-weight:600;max-width:20ch">I build agents, and the MCP servers, CLIs and SDKs they run on.</h1>
+<p style="margin:0;font-size:21px;line-height:1.5;color:#3D4D56;max-width:52ch">I build AI products at <a href="#coding-agent" style="color:#1F43AE;text-decoration:underline;text-decoration-color:rgba(31,67,174,.3);text-underline-offset:4px">Mudita Studios</a> and write <a href="#writing" style="color:#1F43AE;text-decoration:underline;text-decoration-color:rgba(31,67,174,.3);text-underline-offset:4px">Agent Experience</a>, a guide to how agents use software. Before that, Firecrawl (YC S22); before agents, production ML since 2018.</p>
+<div style="position:relative;display:flex;align-items:center;gap:16px">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec" style="left:0">C2 PRIMARY · THE ONLY FILLED BUTTON ON SCREEN</span></sc-if>
+<a href="#work" class="btn" style="height:48px;padding:0 24px;display:flex;align-items:center;gap:8px;border-radius:6px;background:#2855D8;color:#fff;font-weight:500;font-size:16px">See the three systems <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+
+<div onMouseEnter="{{ pauseHero }}" onMouseLeave="{{ playHero }}" style="flex:5 1 380px;min-width:0;position:relative;background:#0E1A21;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px;color:#E6ECEF">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">FIG. 0 · DIAGRAM LANGUAGE 05 · THE ONE AUTOPLAY</span></sc-if>
+<div style="display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#8FA1AB"><span>FIG. 0 · {{ sysLabel }}</span><span style="display:inline-flex;align-items:center;gap:8px;color:{{ liveC }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ liveC }};animation:hmPulse 2s ease-in-out infinite"></span>{{ liveText }}</span></div>
+
+<div style="min-height:236px;display:flex;flex-direction:column;justify-content:center">
+<sc-if value="{{ isSys0 }}" hint-placeholder-val="{{ true }}">
+<div class="rise" style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+<div style="display:flex;align-items:center;gap:8px">
+<div class="nd" style="flex:1;padding:12px;border-radius:8px;border:1px solid {{ hf.n0.b }};background:{{ hf.n0.bg }};box-shadow:{{ hf.n0.sh }};color:{{ hf.n0.c }}"><b style="font-weight:600">Request</b><div style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75;margin-top:4px">Slack · Jira</div></div>
+<span style="color:#5F717B">→</span>
+<div style="flex:2.3;padding:8px;border-radius:12px;border:1px dashed #3A4E59;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;color:#8FA1AB">SANDBOX · NO KEYS</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="nd" style="flex:1;padding:12px;border-radius:8px;border:1px solid {{ hf.n1.b }};background:{{ hf.n1.bg }};box-shadow:{{ hf.n1.sh }};color:{{ hf.n1.c }}"><b style="font-weight:600">Coding agent</b></div>
+<span style="color:#5F717B">⇄</span>
+<div class="nd" style="flex:1;padding:12px;border-radius:8px;border:1px solid {{ hf.n2.b }};background:{{ hf.n2.bg }};box-shadow:{{ hf.n2.sh }};color:{{ hf.n2.c }}"><b style="font-weight:600">Second model</b></div>
+</div>
+</div>
+</div>
+<span style="align-self:flex-end;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;color:#8FA1AB">ONLY THE PATCH LEAVES ↓</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="nd" style="flex:1;padding:12px;border-radius:8px;border:1px solid {{ hf.n3.b }};background:{{ hf.n3.bg }};box-shadow:{{ hf.n3.sh }};color:{{ hf.n3.c }}"><b style="font-weight:600">Independent checks</b></div>
+<span style="color:#5F717B">→</span>
+<div class="nd" style="flex:1;padding:12px;border-radius:8px;border:1px solid {{ hf.n4.b }};background:{{ hf.n4.bg }};box-shadow:{{ hf.n4.sh }};color:{{ hf.n4.c }}"><b style="font-weight:600">Draft PR</b></div>
+<span style="color:#5F717B">→</span>
+<div class="nd" style="flex:1;padding:12px;border-radius:8px;border:1px solid {{ hf.n5.b }};background:{{ hf.n5.bg }};box-shadow:{{ hf.n5.sh }};color:{{ hf.n5.c }}"><b style="font-weight:600">Person</b></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isSys1 }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display:flex;flex-direction:column;gap:16px;font-size:13px">
+<div class="nd" style="display:flex;align-items:center;gap:8px;opacity:{{ hm.beforeOp }}">
+<span style="width:56px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;color:#D9A55B">BEFORE</span>
+<div style="padding:12px;border-radius:8px;border:1px solid #3A4E59;background:#16252E"><b style="font-weight:600">Agent</b></div>
+<span style="color:#5F717B">→</span>
+<div style="flex:1;padding:12px;border-radius:8px;border:1px solid #D9A55B;background:#16252E"><b style="font-weight:600">One server</b><div style="font-family:'Geist Mono',monospace;font-size:11px;margin-top:4px;color:{{ hm.k1 }}">✕ key in the URL</div><div style="font-family:'Geist Mono',monospace;font-size:11px;color:{{ hm.k2 }}">✕ OAuth mis-wired</div></div>
+</div>
+<div class="nd" style="display:flex;align-items:center;gap:8px;opacity:{{ hm.afterOp }}">
+<span style="width:56px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;color:#9DB6FF">AFTER</span>
+<div style="padding:12px;border-radius:8px;border:1px solid #3A4E59;background:#16252E"><b style="font-weight:600">Agent</b></div>
+<span style="color:#5F717B">→</span>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<div class="nd" style="padding:8px 12px;border-radius:8px;border:1px solid {{ hm.a1b }};background:{{ hm.a1bg }};box-shadow:{{ hm.a1sh }}"><b style="font-weight:600">Account endpoint</b> <span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">OAuth</span></div>
+<div class="nd" style="padding:8px 12px;border-radius:8px;border:1px solid {{ hm.a2b }};background:{{ hm.a2bg }};box-shadow:{{ hm.a2sh }}"><b style="font-weight:600">Keyless endpoint</b> <span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">no account</span></div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:132px minmax(0,1fr) 40px;gap:12px;align-items:center"><span style="color:#8FA1AB">Tool-metadata tokens</span><div style="height:8px;border-radius:2px;background:#16252E"><div style="height:8px;border-radius:2px;width:{{ hm.tokW }};background:{{ hm.tokC }};transition:width 560ms cubic-bezier(.16,1,.3,1),background 320ms"></div></div><span style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ hm.tokC }}">{{ hm.tokL }}</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ isSys2 }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div class="nd" style="padding:12px;border-radius:8px;border:1px solid {{ hl.s0.b }};background:{{ hl.s0.bg }};box-shadow:{{ hl.s0.sh }};color:{{ hl.s0.c }}"><span style="font-family:'Geist Mono',monospace;font-size:10px;opacity:.75">1 →</span><br><b style="font-weight:600">Pin the builds</b></div>
+<div class="nd" style="padding:12px;border-radius:8px;border:1px solid {{ hl.s1.b }};background:{{ hl.s1.bg }};box-shadow:{{ hl.s1.sh }};color:{{ hl.s1.c }}"><span style="font-family:'Geist Mono',monospace;font-size:10px;opacity:.75">2 →</span><br><b style="font-weight:600">Run real agents</b></div>
+<div class="nd" style="padding:12px;border-radius:8px;border:1px solid {{ hl.s2.b }};background:{{ hl.s2.bg }};box-shadow:{{ hl.s2.sh }};color:{{ hl.s2.c }}"><span style="font-family:'Geist Mono',monospace;font-size:10px;opacity:.75">3 ↓</span><br><b style="font-weight:600">Keep every trace</b></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;color:#8FA1AB"><span>↑ RE-TEST</span><span>CLAUDE CODE · CODEX · CURSOR · OPENCODE</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div class="nd" style="padding:12px;border-radius:8px;border:1px solid {{ hl.s5.b }};background:{{ hl.s5.bg }};box-shadow:{{ hl.s5.sh }};color:{{ hl.s5.c }}"><span style="font-family:'Geist Mono',monospace;font-size:10px;opacity:.75">6 ↑</span><br><b style="font-weight:600">Fix the product</b></div>
+<div class="nd" style="padding:12px;border-radius:8px;border:1px solid {{ hl.s4.b }};background:{{ hl.s4.bg }};box-shadow:{{ hl.s4.sh }};color:{{ hl.s4.c }}"><span style="font-family:'Geist Mono',monospace;font-size:10px;opacity:.75">← 5</span><br><b style="font-weight:600">Report findings</b></div>
+<div class="nd" style="padding:12px;border-radius:8px;border:1px solid {{ hl.s3.b }};background:{{ hl.s3.bg }};box-shadow:{{ hl.s3.sh }};color:{{ hl.s3.c }}"><span style="font-family:'Geist Mono',monospace;font-size:10px;opacity:.75">← 4</span><br><b style="font-weight:600">Check, then judge</b></div>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="display:flex;gap:4px"><sc-for list="{{ heroBars }}" as="b" hint-placeholder-count="6"><span style="flex:1;height:4px;border-radius:2px;background:{{ b.c }};transition:background 320ms"></span></sc-for></div>
+<span style="min-height:48px;font-size:15px;line-height:1.6;color:#E6ECEF">{{ heroCaption }}</span>
+</div>
+</div>
+
+<nav aria-label="Selected work" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">C6 WORK CARDS · ALSO THE FIGURE'S TABS · RISE 16PX, 80MS STAGGER</span></sc-if>
+<a href="#coding-agent" class="lift rise" onMouseEnter="{{ pick0 }}" onFocus="{{ pick0 }}" style="position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;background:#fff;border:1px solid {{ card0.b }};color:#14232C;animation-delay:0ms">
+<span aria-hidden="true" style="position:absolute;left:0;top:0;height:2px;width:{{ card0.w }};background:#2855D8;transition:width 1000ms linear"></span>
+<span style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C"><span>01 · MUDITA STUDIOS</span><span style="display:inline-flex;align-items:center;gap:8px;color:#1F8A4C"><span style="width:7px;height:7px;border-radius:50%;background:#1F8A4C"></span>RUNNING</span></span>
+<b style="font-size:20px;font-weight:600;letter-spacing:-.015em">A coding agent for Slack and Jira</b>
+<span style="font-size:15px;color:#3D4D56">A ticket in, a draft pull request out. <span class="arw" style="color:#1F43AE">→</span></span>
+</a>
+<a href="#hosted-mcp" class="lift rise" onMouseEnter="{{ pick1 }}" onFocus="{{ pick1 }}" style="position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;background:#fff;border:1px solid {{ card1.b }};color:#14232C;animation-delay:80ms">
+<span aria-hidden="true" style="position:absolute;left:0;top:0;height:2px;width:{{ card1.w }};background:#2855D8;transition:width 1000ms linear"></span>
+<span style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C"><span>02 · FIRECRAWL</span><span style="display:inline-flex;align-items:center;gap:8px;color:#1F43AE"><span style="width:7px;height:7px;border-radius:50%;background:#2855D8"></span>SHIPPED</span></span>
+<b style="font-size:20px;font-weight:600;letter-spacing:-.015em">The hosted MCP server, rebuilt</b>
+<span style="font-size:15px;color:#3D4D56">Sign-in that works, half the tokens. <span class="arw" style="color:#1F43AE">→</span></span>
+</a>
+<a href="#harness" class="lift rise" onMouseEnter="{{ pick2 }}" onFocus="{{ pick2 }}" style="position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:12px;background:#fff;border:1px solid {{ card2.b }};color:#14232C;animation-delay:160ms">
+<span aria-hidden="true" style="position:absolute;left:0;top:0;height:2px;width:{{ card2.w }};background:#2855D8;transition:width 1000ms linear"></span>
+<span style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C"><span>03 · FIRECRAWL</span><span style="display:inline-flex;align-items:center;gap:8px;color:#56646C"><span style="width:7px;height:7px;border-radius:50%;background:#8FA1AB"></span>PREVIOUSLY</span></span>
+<b style="font-size:20px;font-weight:600;letter-spacing:-.015em">The Agent Experience harness</b>
+<span style="font-size:15px;color:#3D4D56">Real coding agents test every release. <span class="arw" style="color:#1F43AE">→</span></span>
+</a>
+</nav>
+</section>
+
+<section id="work" style="padding-top:128px;display:flex;flex-direction:column;gap:64px">
+<div style="position:relative;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec" style="left:auto;right:0">C9 SECTION HEAD</span></sc-if>
+<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em"><span style="color:#1F43AE">01 · SELECTED WORK</span><a href="https://github.com/pulls?q=is%3Apr+author%3Ahmishra2250+org%3Afirecrawl+is%3Amerged" style="color:#56646C">ALL MERGED PULL REQUESTS ↗</a></div>
+<h2 style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600">Three systems, each shown running.</h2>
+</div>
+
+<article id="coding-agent" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:5 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<span style="display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#1F8A4C"><span style="width:8px;height:8px;border-radius:50%;background:#1F8A4C;animation:hmPulse 2s ease-in-out infinite"></span>RUNNING · MUDITA STUDIOS · SINCE MAY 2026</span>
+<h3 style="margin:0;font-size:24px;line-height:1.25;letter-spacing:-.02em;font-weight:600">A coding agent that answers Slack and Jira requests with pull requests</h3>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">Someone asks for a change in Slack or Jira. The agent reads the ticket, works in a fresh sandbox with no credentials, writes the change and its tests, and runs them. A second model that did not write the code reviews the diff and can send it back. Only a patch leaves the sandbox.</p>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">Then come the checks the agent cannot touch: the tests run again outside the sandbox, pages are checked in a real browser, and a new test must fail on the old code first. The bot cannot merge; a person reviews the draft.</p>
+</div>
+<div style="flex:7 1 520px;min-width:0;position:relative;background:#0E1A21;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px;color:#E6ECEF">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">FIG. 1 · FLOW · STEP PLAYER FROM 05</span></sc-if>
+<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#8FA1AB"><span>FIG. 1 · INSIDE THE CODING AGENT</span><span>STEP {{ f1Label }} OF 6</span></div>
+<div style="display:flex;align-items:center;gap:8px;font-size:15px">
+<div class="nd" style="flex:1;padding:16px;border-radius:8px;border:1px solid {{ ff.n0.b }};background:{{ ff.n0.bg }};box-shadow:{{ ff.n0.sh }};color:{{ ff.n0.c }}"><b style="font-weight:600">Request</b><div style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75;margin-top:4px">Slack · Jira ticket</div></div>
+<span style="color:{{ ff.e0 }}">→</span>
+<div style="flex:2.4;padding:12px;border-radius:12px;border:1px dashed #3A4E59;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;color:#8FA1AB">SANDBOX · NO KEYS</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="nd" style="flex:1;padding:16px;border-radius:8px;border:1px solid {{ ff.n1.b }};background:{{ ff.n1.bg }};box-shadow:{{ ff.n1.sh }};color:{{ ff.n1.c }}"><b style="font-weight:600">Coding agent</b><div style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75;margin-top:4px">explores, codes, tests</div></div>
+<span style="font-family:'Geist Mono',monospace;font-size:12px;line-height:1.1;text-align:center;color:{{ ff.e1 }}">⇄<br><span style="font-size:9px;letter-spacing:.08em">REVISE</span></span>
+<div class="nd" style="flex:1;padding:16px;border-radius:8px;border:1px solid {{ ff.n2.b }};background:{{ ff.n2.bg }};box-shadow:{{ ff.n2.sh }};color:{{ ff.n2.c }}"><b style="font-weight:600">Second model</b><div style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75;margin-top:4px">reviews the diff</div></div>
+</div>
+</div>
+</div>
+<div style="position:relative;height:24px"><svg aria-hidden="true" width="100%" height="8" style="position:absolute;left:0;top:8px;overflow:visible"><line x1="0" y1="4" x2="100%" y2="4" stroke="{{ ff.e2 }}" stroke-width="2" stroke-dasharray="{{ ff.dash }}" style="animation:{{ ff.flow }}"></line></svg><span style="position:absolute;right:0;top:-4px;padding:0 8px;background:#0E1A21;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;color:{{ ff.e2 }}">PATCH ONLY ↓</span></div>
+<div style="display:flex;align-items:center;gap:8px;font-size:15px">
+<div class="nd" style="flex:1;padding:16px;border-radius:8px;border:1px solid {{ ff.n3.b }};background:{{ ff.n3.bg }};box-shadow:{{ ff.n3.sh }};color:{{ ff.n3.c }}"><b style="font-weight:600">Independent checks</b><div style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75;margin-top:4px">tests · browser · proof</div></div>
+<span style="color:{{ ff.e3 }}">→</span>
+<div class="nd" style="flex:1;padding:16px;border-radius:8px;border:1px solid {{ ff.n4.b }};background:{{ ff.n4.bg }};box-shadow:{{ ff.n4.sh }};color:{{ ff.n4.c }}"><b style="font-weight:600">Draft pull request</b><div style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75;margin-top:4px">bot cannot merge</div></div>
+<span style="color:{{ ff.e4 }}">→</span>
+<div class="nd" style="flex:1;padding:16px;border-radius:8px;border:1px solid {{ ff.n5.b }};background:{{ ff.n5.bg }};box-shadow:{{ ff.n5.sh }};color:{{ ff.n5.c }}"><b style="font-weight:600">Person reviews</b><div style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75;margin-top:4px">merges or replies ↺</div></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #2B3D47;padding-top:16px">
+<div style="display:flex;align-items:center;gap:8px">
+<button type="button" class="ctl" onClick="{{ f1Toggle }}" style="height:44px;min-width:88px;padding:0 16px;border-radius:6px;border:1px solid #2B3D47;background:#16252E;color:#E6ECEF;font-size:14px;font-weight:500;cursor:pointer">{{ f1PlayLabel }}</button>
+<button type="button" class="ctl" onClick="{{ f1Prev }}" aria-label="Previous step" style="height:44px;width:44px;border-radius:6px;border:1px solid #2B3D47;background:#16252E;color:#E6ECEF;cursor:pointer">←</button>
+<button type="button" class="ctl" onClick="{{ f1Next }}" aria-label="Next step" style="height:44px;width:44px;border-radius:6px;border:1px solid #2B3D47;background:#16252E;color:#E6ECEF;cursor:pointer">→</button>
+</div>
+<div style="display:flex;gap:4px;flex:1;max-width:240px"><sc-for list="{{ f1Bars }}" as="b" hint-placeholder-count="6"><button type="button" onClick="{{ b.pick }}" aria-label="{{ b.aria }}" style="flex:1;height:44px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center"><span style="display:block;width:100%;height:4px;border-radius:2px;background:{{ b.c }};transition:background 320ms"></span></button></sc-for></div>
+</div>
+<span style="min-height:52px;font-size:17px;line-height:1.6;color:#E6ECEF">{{ f1Caption }}</span>
+</div>
+</article>
+
+<article id="hosted-mcp" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:5 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<span style="display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#1F43AE"><span style="width:8px;height:8px;border-radius:50%;background:#2855D8"></span>SHIPPED · FIRECRAWL · JULY 2026</span>
+<h3 style="margin:0;font-size:24px;line-height:1.25;letter-spacing:-.02em;font-weight:600">Firecrawl's hosted MCP server, rebuilt</h3>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">The old server took the API key in the URL, and its OAuth flow was wired wrong, so sign-in failed a lot. I rebuilt it on Firecrawl's OAuth with two endpoints: one for accounts and one that needs none, so an agent can start without signing up.</p>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">Agents now load <span style="font-family:'Geist Mono',monospace;font-size:15px;color:#14232C;background:#E8EEFC;padding:2px 6px;border-radius:4px">half the tool-metadata tokens</span>, and task success stayed the same in a paired A/B test. Firecrawl's Claude and Codex connectors run on it.</p>
+<div style="position:relative;display:flex;flex-wrap:wrap;gap:8px">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">C3 EVIDENCE CHIPS</span></sc-if>
+<a href="https://github.com/firecrawl/firecrawl-mcp-server/pull/308" class="chip" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(20,35,44,.18);background:#fff;font-family:'Geist Mono',monospace;font-size:12px;color:#14232C"><span style="color:#1F8A4C">●</span>firecrawl-mcp-server #308 <span style="color:#56646C">↗</span></a>
+<a href="https://github.com/firecrawl/firecrawl-mcp-server/pull/340" class="chip" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(20,35,44,.18);background:#fff;font-family:'Geist Mono',monospace;font-size:12px;color:#14232C"><span style="color:#1F8A4C">●</span>firecrawl-mcp-server #340 <span style="color:#56646C">↗</span></a>
+<a href="https://github.com/firecrawl/firecrawl-docs/pull/1158" class="chip" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(20,35,44,.18);background:#fff;font-family:'Geist Mono',monospace;font-size:12px;color:#14232C"><span style="color:#1F8A4C">●</span>firecrawl-docs #1158 <span style="color:#56646C">↗</span></a>
+</div>
+</div>
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="position:relative;background:#0E1A21;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:24px;color:#E6ECEF">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">FIG. 2 · BEFORE AND AFTER · C11 TOGGLE</span></sc-if>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#8FA1AB">FIG. 2 · THE HOSTED SERVER</span>
+<div role="group" aria-label="Show the server before or after the rebuild" style="position:relative;display:flex;padding:4px;border-radius:8px;background:#16252E;border:1px solid #2B3D47">
+<span aria-hidden="true" style="position:absolute;top:4px;bottom:4px;left:{{ thumbLeft }};width:calc(50% - 4px);border-radius:6px;background:#2B3D47;transition:left 320ms cubic-bezier(.16,1,.3,1)"></span>
+<button type="button" onClick="{{ showBefore }}" aria-pressed="{{ beforePressed }}" style="position:relative;height:36px;width:88px;border:0;background:transparent;font-size:14px;font-weight:500;color:{{ beforeC }};cursor:pointer">Before</button>
+<button type="button" onClick="{{ showAfter }}" aria-pressed="{{ afterPressed }}" style="position:relative;height:36px;width:88px;border:0;background:transparent;font-size:14px;font-weight:500;color:{{ afterC }};cursor:pointer">After</button>
+</div>
+</div>
+<div style="min-height:136px;display:flex;align-items:center;font-size:15px">
+<sc-if value="{{ isBefore }}" hint-placeholder-val="{{ true }}">
+<div class="rise" style="width:100%;display:flex;align-items:center;gap:16px">
+<div style="padding:16px;border-radius:8px;border:1px solid #3A4E59;background:#16252E"><b style="font-weight:600">Agent</b><div style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB;margin-top:4px">any client</div></div>
+<div style="flex:1;position:relative;border-top:2px dashed #D9A55B"><span style="position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;color:#D9A55B;white-space:nowrap">API KEY IN THE URL</span></div>
+<div style="padding:16px;border-radius:8px;border:1px solid #D9A55B;background:#16252E;display:flex;flex-direction:column;gap:4px"><b style="font-weight:600">One server</b><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#D9A55B">✕ key in the URL</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#D9A55B">✕ OAuth mis-wired</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ isAfter }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="width:100%;display:flex;align-items:center;gap:16px">
+<div style="padding:16px;border-radius:8px;border:1px solid #3A4E59;background:#16252E"><b style="font-weight:600">Agent</b><div style="font-family:'Geist Mono',monospace;font-size:11px;color:#8FA1AB;margin-top:4px">any client</div></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:48px"><svg aria-hidden="true" width="100%" height="4" style="overflow:visible"><line x1="0" y1="2" x2="100%" y2="2" stroke="#4C7DFF" stroke-width="2" stroke-dasharray="6 6" style="animation:hmFlow 1s linear infinite"></line></svg><svg aria-hidden="true" width="100%" height="4" style="overflow:visible"><line x1="0" y1="2" x2="100%" y2="2" stroke="#4C7DFF" stroke-width="2" stroke-dasharray="6 6" style="animation:hmFlow 1s linear infinite"></line></svg></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="padding:12px 16px;border-radius:8px;border:1px solid #4C7DFF;background:#16254A;box-shadow:0 0 0 4px rgba(76,125,255,.18)"><b style="font-weight:600">Account endpoint</b><div style="font-family:'Geist Mono',monospace;font-size:11px;color:#9DB6FF;margin-top:4px">Firecrawl OAuth</div></div>
+<div style="padding:12px 16px;border-radius:8px;border:1px solid #4C7DFF;background:#16254A"><b style="font-weight:600">Keyless endpoint</b><div style="font-family:'Geist Mono',monospace;font-size:11px;color:#9DB6FF;margin-top:4px">no account needed</div></div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+<div style="position:relative;background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">CHART · BEFORE #D9A55B, AFTER #2855D8 · FOLLOWS THE TOGGLE</span></sc-if>
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">PAIRED A/B TEST · PUBLISHED BUILD AGAINST THE REBUILD</span>
+<div style="display:grid;grid-template-columns:168px minmax(0,1fr) 56px;gap:16px;align-items:center;font-size:15px"><span>Tool-metadata tokens</span><div style="height:12px;border-radius:2px;background:#ECEEF0"><div style="height:12px;border-radius:2px;width:{{ tokW }};background:{{ tokC }};transition:width 560ms cubic-bezier(.16,1,.3,1),background 320ms"></div></div><span style="font-family:'Geist Mono',monospace;font-size:13px;color:{{ tokT }}">{{ tokL }}</span></div>
+<div style="display:grid;grid-template-columns:168px minmax(0,1fr) 56px;gap:16px;align-items:center;font-size:15px"><span>Task success</span><div style="height:12px;border-radius:2px;background:#ECEEF0"><div style="height:12px;border-radius:2px;width:100%;background:{{ tokC }};transition:background 320ms"></div></div><span style="font-family:'Geist Mono',monospace;font-size:13px;color:#56646C">same</span></div>
+</div>
+</div>
+</article>
+
+<article id="harness" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:5 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<span style="display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C"><span style="width:8px;height:8px;border-radius:50%;background:#8FA1AB"></span>PREVIOUSLY · FIRECRAWL · MAY TO SEPTEMBER 2026</span>
+<h3 style="margin:0;font-size:24px;line-height:1.25;letter-spacing:-.02em;font-weight:600">The Agent Experience harness</h3>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">How Firecrawl found out whether agents could use its tools. Before a release shipped, real coding agents ran the candidate build against the published one, in sandboxes set up like a user's, in a paired A/B test.</p>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">Every tool call, page read and answer was kept raw, and every quote in a weekly report was checked against its run. What the runs found went into the docs, API, MCP server and website, and the next run tested it.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<a href="https://github.com/firecrawl/skills/pull/10" class="chip" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(20,35,44,.18);background:#fff;font-family:'Geist Mono',monospace;font-size:12px;color:#14232C"><span style="color:#1F8A4C">●</span>skills #10 <span style="color:#56646C">↗</span></a>
+<a href="https://github.com/firecrawl/firecrawl-mcp-server/pull/240" class="chip" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(20,35,44,.18);background:#fff;font-family:'Geist Mono',monospace;font-size:12px;color:#14232C"><span style="color:#1F8A4C">●</span>firecrawl-mcp-server #240 <span style="color:#56646C">↗</span></a>
+</div>
+</div>
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="position:relative;background:#0E1A21;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:12px;color:#E6ECEF;font-size:15px">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">FIG. 3 · LOOP</span></sc-if>
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#8FA1AB">FIG. 3 · INSIDE THE HARNESS · NEW RELEASES ENTER AT 1</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<div class="nd" style="padding:16px;border-radius:8px;border:1px solid {{ fl.s0.b }};background:{{ fl.s0.bg }};box-shadow:{{ fl.s0.sh }};color:{{ fl.s0.c }}"><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">1 →</span><br><b style="font-weight:600">Pin the builds</b></div>
+<div class="nd" style="padding:16px;border-radius:8px;border:1px solid {{ fl.s1.b }};background:{{ fl.s1.bg }};box-shadow:{{ fl.s1.sh }};color:{{ fl.s1.c }}"><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">2 →</span><br><b style="font-weight:600">Run real agents</b></div>
+<div class="nd" style="padding:16px;border-radius:8px;border:1px solid {{ fl.s2.b }};background:{{ fl.s2.bg }};box-shadow:{{ fl.s2.sh }};color:{{ fl.s2.c }}"><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">3 ↓</span><br><b style="font-weight:600">Keep every trace</b></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;color:#8FA1AB"><span style="color:{{ fl.re }}">↑ RE-TEST</span><span>CLAUDE CODE · CODEX · CURSOR · OPENCODE</span><span>SEARCH CHECKS, NO AGENTS →</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<div class="nd" style="padding:16px;border-radius:8px;border:1px solid {{ fl.s5.b }};background:{{ fl.s5.bg }};box-shadow:{{ fl.s5.sh }};color:{{ fl.s5.c }}"><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">6 ↑</span><br><b style="font-weight:600">Fix the product</b></div>
+<div class="nd" style="padding:16px;border-radius:8px;border:1px solid {{ fl.s4.b }};background:{{ fl.s4.bg }};box-shadow:{{ fl.s4.sh }};color:{{ fl.s4.c }}"><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">← 5</span><br><b style="font-weight:600">Report findings</b></div>
+<div class="nd" style="padding:16px;border-radius:8px;border:1px solid {{ fl.s3.b }};background:{{ fl.s3.bg }};box-shadow:{{ fl.s3.sh }};color:{{ fl.s3.c }}"><span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:.75">← 4</span><br><b style="font-weight:600">Check, then judge</b></div>
+</div>
+</div>
+<div style="background:#fff;border:1px solid rgba(20,35,44,.12);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">WHAT THE RUNS MEASURED</span>
+<div style="display:grid;grid-template-columns:200px minmax(0,1fr) 56px;gap:16px;align-items:center;font-size:15px"><span>Paper index, with the skill</span><div style="height:12px;border-radius:2px;background:#ECEEF0;overflow:hidden"><div class="bar" style="height:12px;width:100%;background:#2855D8"></div></div><span style="font-family:'Geist Mono',monospace;font-size:13px">48/48</span></div>
+<div style="display:grid;grid-template-columns:200px minmax(0,1fr) 56px;gap:16px;align-items:center;font-size:15px"><span>Paper index, without it</span><div style="height:12px;border-radius:2px;background:#ECEEF0"></div><span style="font-family:'Geist Mono',monospace;font-size:13px;color:#9B6A11">0/48</span></div>
+<div style="display:grid;grid-template-columns:200px minmax(0,1fr) 56px;gap:16px;align-items:center;font-size:15px;padding-top:16px;border-top:1px solid rgba(20,35,44,.12)"><span>Firecrawl search, Claude Code</span><div style="height:12px;border-radius:2px;background:#ECEEF0;overflow:hidden"><div class="bar" style="height:12px;width:100%;background:#2855D8;animation-delay:80ms"></div></div><span style="font-family:'Geist Mono',monospace;font-size:13px">15/15</span></div>
+<div style="display:grid;grid-template-columns:200px minmax(0,1fr) 56px;gap:16px;align-items:center;font-size:15px"><span>Firecrawl search, Codex</span><div style="height:12px;border-radius:2px;background:#ECEEF0;overflow:hidden"><div class="bar" style="height:12px;width:66.7%;background:#2855D8;animation-delay:160ms"></div></div><span style="font-family:'Geist Mono',monospace;font-size:13px">10/15</span></div>
+</div>
+</div>
+</article>
+
+<div style="position:relative;display:flex;flex-direction:column">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">C8 LIST ROWS</span></sc-if>
+<div style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C;padding-bottom:12px;border-bottom:1px solid #14232C">ALSO</div>
+<div style="display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:24px;align-items:center;padding:16px 8px;border-bottom:1px solid rgba(20,35,44,.18)"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">MUDITA STUDIOS</span><span><b style="font-weight:600">The research product.</b> <span style="color:#3D4D56">Main engineer on a product whose answers cite their sources: data connectors, the test harness and release gates.</span></span><span></span></div>
+<div style="display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:24px;align-items:center;padding:16px 8px;border-bottom:1px solid rgba(20,35,44,.18)"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">FIRECRAWL · RECOVERY</span><span><b style="font-weight:600">Errors an agent can act on.</b> <span style="color:#3D4D56">A spent limit or a wrong key now returns what to do next instead of ending the task.</span></span><a href="https://github.com/firecrawl/firecrawl-mcp-server/pull/365" class="chip" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(20,35,44,.18);background:#fff;font-family:'Geist Mono',monospace;font-size:12px;color:#14232C;white-space:nowrap"><span style="color:#1F8A4C">●</span>#365 ↗</a></div>
+</div>
+</section>
+
+<section id="range" style="padding-top:128px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#1F43AE">02 · RANGE</span>
+<h2 style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600">Production ML since 2018, before agents.</h2>
+</div>
+<div style="position:relative;display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">TIMELINE · LINKED TO THE TILE UNDER THE POINTER</span></sc-if>
+<div style="display:flex;height:32px;border-radius:6px;overflow:hidden;gap:2px;font-size:12px;font-weight:500">
+<sc-for list="{{ segs }}" as="g" hint-placeholder-count="7"><span style="flex:{{ g.span }};background:{{ g.bg }};color:{{ g.c }};display:flex;align-items:center;padding-left:8px;white-space:nowrap;overflow:hidden;transition:background 200ms,color 200ms">{{ g.name }}</span></sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;color:#56646C"><span>2013</span><span>2018</span><span>2023</span><span>2026</span></div>
+</div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">C7 CAPABILITY TILES</span></sc-if>
+<sc-for list="{{ caps }}" as="k" hint-placeholder-count="6">
+<a href="{{ k.href }}" class="lift" onMouseEnter="{{ k.pick }}" onFocus="{{ k.pick }}" style="padding:24px;border-radius:12px;background:#fff;border:1px solid {{ k.border }};display:flex;flex-direction:column;gap:8px;color:#14232C">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#1F43AE">{{ k.label }}</span>
+<span style="font-size:15px;line-height:1.6;color:#3D4D56">{{ k.text }}</span>
+<span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">{{ k.meta }}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="writing" style="padding-top:128px;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:5 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#1F43AE">03 · WRITING</span>
+<h2 style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600">Agent Experience.</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3D4D56">My guide to how agents find, choose and use software, with an open readiness rubric, an evidence register of 40 public findings, 50 checks and a public MCP server.</p>
+<a href="https://agentexperience.tech/" style="color:#1F43AE;font-weight:500">agentexperience.tech ↗</a>
+</div>
+<div style="flex:7 1 480px;min-width:0;border-top:1px solid #14232C">
+<a href="https://agentexperience.tech/insights/what-does-an-ax-engineer-do/" class="row" style="display:grid;grid-template-columns:120px minmax(0,1fr) 64px 24px;gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid rgba(20,35,44,.18);color:#14232C;border-radius:6px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">12 Oct 2026</span><span style="font-weight:500">What does an AX engineer do?</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">GUIDE</span><span style="color:#56646C">↗</span></a>
+<a href="https://agentexperience.tech/insights/agent-readiness-scores-compared/" class="row" style="display:grid;grid-template-columns:120px minmax(0,1fr) 64px 24px;gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid rgba(20,35,44,.18);color:#14232C;border-radius:6px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">09 Oct 2026</span><span style="font-weight:500">Agent readiness scores compared</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">GUIDE</span><span style="color:#56646C">↗</span></a>
+<a href="https://agentexperience.tech/insights/large-api-surfaces-for-agents/" class="row" style="display:grid;grid-template-columns:120px minmax(0,1fr) 64px 24px;gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid rgba(20,35,44,.18);color:#14232C;border-radius:6px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#56646C">30 Sep 2026</span><span style="font-weight:500">How to expose a 3,000-operation API to agents</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#56646C">GUIDE</span><span style="color:#56646C">↗</span></a>
+</div>
+</section>
+
+<section id="side" style="padding-top:128px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em"><span style="color:#1F43AE">04 · ON THE SIDE</span><a href="https://github.com/hmishra2250" style="color:#56646C">EVERYTHING ON GITHUB ↗</a></div>
+<h2 style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600">Built on the side.</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+<a href="https://github.com/hmishra2250/qwen-3.6-35b-consumer-gpu" class="lift" style="padding:28px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);display:flex;flex-direction:column;gap:12px;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">LOCAL INFERENCE · 2026</span><b style="font-weight:600;font-size:20px;letter-spacing:-.015em">Qwen3.6-35B on an 8 GB laptop GPU</b><span style="font-size:15px;line-height:1.6;color:#3D4D56">A 35B model at <span style="font-family:'Geist Mono',monospace;font-size:13px;color:#14232C;background:#E8EEFC;padding:2px 6px;border-radius:4px">43 tokens per second</span> with 128K context, with launch scripts and a tuning guide.</span></a>
+<a href="https://github.com/hmishra2250/talkies" class="lift" style="padding:28px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);display:flex;flex-direction:column;gap:12px;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">LINUX · SPEECH · 2026</span><b style="font-weight:600;font-size:20px;letter-spacing:-.015em">Talkies</b><span style="font-size:15px;line-height:1.6;color:#3D4D56">Dictation for Linux: hold a key, speak, and the text is pasted at your cursor. Transcribed on your own machine.</span></a>
+<a href="https://github.com/hmishra2250/cctv-edge" class="lift" style="padding:28px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);display:flex;flex-direction:column;gap:12px;color:#14232C"><span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#56646C">HARDWARE · VISION · 2026</span><b style="font-weight:600;font-size:20px;letter-spacing:-.015em">cctv-edge</b><span style="font-size:15px;line-height:1.6;color:#3D4D56">A local web console for an NVR: live view, detection and archive backfill, nothing exposed to the internet.</span></a>
+</div>
+</section>
+
+<section style="padding:128px 0 64px">
+<div style="position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px;padding:48px;border-radius:12px;background:#0E1A21;color:#E6ECEF">
+<sc-if value="{{ specs }}" hint-placeholder-val="{{ true }}"><span class="spec">C10 CLOSING BLOCK · THE END OF THE JOURNEY</span></sc-if>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;color:#8FA1AB">THE FULL RECORD</span><span style="font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600;max-width:18ch">Resume, and where I write.</span></div>
+<div style="display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+<a href="Resume.dc.html" style="height:48px;padding:0 24px;display:flex;align-items:center;gap:8px;border-radius:6px;background:#4C7DFF;color:#0E1A21;font-weight:600;font-size:16px">Read the resume →</a>
+<div style="display:flex;gap:8px;font-size:14px"><a href="https://github.com/hmishra2250" style="height:44px;padding:0 12px;display:flex;align-items:center;border-radius:6px;border:1px solid #2B3D47;color:#E6ECEF">GitHub ↗</a><a href="https://www.linkedin.com/in/hmishra2250/" style="height:44px;padding:0 12px;display:flex;align-items:center;border-radius:6px;border:1px solid #2B3D47;color:#E6ECEF">LinkedIn ↗</a><a href="https://x.com/hmishra2250" style="height:44px;padding:0 12px;display:flex;align-items:center;border-radius:6px;border:1px solid #2B3D47;color:#E6ECEF">X ↗</a></div>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showSpecs":{"editor":"boolean","default":true,"section":"Review"},"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sys: 0, step: 0, paused: false, f1: 0, f1Play: true, tick: 0, after: false, afterManual: false, loop: 0, cap: 0 };
+  }
+  componentDidMount() {
+    const lens = [6, 4, 6];
+    this.iv = setInterval(() => {
+      const s = this.state, n = { tick: s.tick + 1 };
+      if (!s.paused) {
+        if (s.step + 1 >= lens[s.sys]) { n.sys = (s.sys + 1) % 3; n.step = 0; } else n.step = s.step + 1;
+      }
+      if (s.f1Play && n.tick % 2 === 0) n.f1 = (s.f1 + 1) % 6;
+      if (!s.afterManual && n.tick % 3 === 0) n.after = !s.after;
+      if (n.tick % 2 === 1) n.loop = (s.loop + 1) % 6;
+      this.setState(n);
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const s = this.state;
+    const ACT = { b: '#4C7DFF', bg: '#16254A', sh: '0 0 0 4px rgba(76,125,255,.18)', c: '#FFFFFF' };
+    const DONE = { b: '#3A4E59', bg: '#16252E', sh: 'none', c: '#C9D3D8' };
+    const NEXT = { b: '#22323B', bg: '#111F27', sh: 'none', c: '#5F717B' };
+    const at = (i, k) => (i === k ? ACT : i < k ? DONE : NEXT);
+    const nodes = (k) => { const o = {}; for (let i = 0; i < 6; i++) o['n' + i] = at(i, k); return o; };
+    const ring = (k) => { const o = {}; for (let i = 0; i < 6; i++) o['s' + i] = at(i, k); return o; };
+    const lens = [6, 4, 6];
+    const caps0 = [
+      'A request arrives in Slack or Jira.',
+      'The agent works in a fresh sandbox with no credentials, writing the change and its tests.',
+      'A second model that did not write the code reviews the diff and can send it back.',
+      'Only a patch leaves. The tests run again outside the sandbox, and pages load in a real browser.',
+      'A draft pull request opens. The bot cannot merge.',
+      'A person reviews. A reply in the same thread updates the same pull request.'
+    ];
+    const caps1 = [
+      'Before: the API key sat in the URL.',
+      'Before: the OAuth flow was wired wrong, so sign-in failed a lot.',
+      'After: one endpoint for accounts, signed in with Firecrawl OAuth.',
+      'After: one that needs no account. Agents load half the tool-metadata tokens.'
+    ];
+    const caps2 = [
+      'Pin the candidate build and the published one.',
+      'Run Claude Code, Codex, Cursor and OpenCode in sandboxes set up like a user’s.',
+      'Keep every tool call, page read and answer, raw.',
+      'Check the facts first, then judge.',
+      'Report findings, with every quote checked against its run.',
+      'Fix the docs, API, MCP server or website, then test it again.'
+    ];
+    const st = s.step, sy = s.sys;
+    const cardOf = (i) => ({ b: i === sy ? 'rgba(40,85,216,.45)' : 'rgba(20,35,44,.12)', w: i === sy ? ((st + 1) / lens[sy] * 100) + '%' : '0%' });
+    const pick = (i) => () => { if (this.state.sys !== i) this.setState({ sys: i, step: 0, paused: false }); };
+    const after1 = st >= 2;
+    const f1 = s.f1;
+    const ff = nodes(f1);
+    const edge = (k) => (f1 === k ? '#4C7DFF' : f1 > k ? '#55697A' : '#2B3D47');
+    ff.e0 = edge(1); ff.e1 = edge(2); ff.e2 = edge(3); ff.e3 = edge(4); ff.e4 = edge(5);
+    ff.dash = f1 === 3 ? '6 6' : 'none'; ff.flow = f1 === 3 ? 'hmFlow 1s linear infinite' : 'none';
+    const fl = ring(s.loop); fl.re = s.loop === 0 ? '#9DB6FF' : '#8FA1AB';
+    const caps = [
+      ['AGENTS AND TOOLS', 'Coding agents, MCP servers, CLIs, SDKs and the harnesses that test them.', '2026 · Mudita Studios, Firecrawl', '#work', [5, 6]],
+      ['LLM PIPELINES', 'Designed the AI pipeline of Knit’s research platform; reports that took 2-3 days now take under an hour.', '2025 to 2026 · Knit', 'Resume.dc.html', [4]],
+      ['SEARCH AND RECOMMENDATIONS', 'Machine learning pipelines for discovery, recommendations and search in a children’s reading app.', '2023 to 2024 · Epic! for Kids', 'Resume.dc.html', [3]],
+      ['COMPUTER VISION', 'Worksheet recognition across India and US teams, and a C++ feature detector for augmented reality.', '2018 to 2023 · Osmo, Whodat', 'Resume.dc.html', [1, 2]],
+      ['RESEARCH', 'Computer Science at IIT (BHU), SN Bose Scholar, with a research internship at UC Berkeley under Professor Dawn Song.', '2013 to 2018 · IIT (BHU)', 'Resume.dc.html', [0]],
+      ['LOCAL AI AND HARDWARE', 'A 35B model on an 8 GB laptop GPU, a local NVR console, dictation for Linux.', '2026 · on the side', '#side', []]
+    ];
+    const lit = caps[s.cap][4];
+    const segs = [['IIT (BHU)', 5], ['Whodat', 1.1], ['Osmo', 3.4], ['Epic!', 1.3], ['Knit', 1], ['', 0.45], ['', 0.6]];
+    return {
+      specs: this.props.showSpecs ?? true,
+      sysLabel: ['THE CODING AGENT', 'THE HOSTED MCP SERVER', 'THE HARNESS'][sy],
+      liveText: s.paused ? 'PAUSED' : 'PLAYING', liveC: s.paused ? '#8FA1AB' : '#6FE3A1',
+      pauseHero: () => this.setState({ paused: true }), playHero: () => this.setState({ paused: false }),
+      isSys0: sy === 0, isSys1: sy === 1, isSys2: sy === 2,
+      hf: nodes(sy === 0 ? st : -1),
+      hl: ring(sy === 2 ? st : -1),
+      hm: {
+        beforeOp: after1 ? 0.4 : 1, afterOp: after1 ? 1 : 0.4,
+        k1: st === 0 ? '#D9A55B' : '#5F717B', k2: st === 1 ? '#D9A55B' : '#5F717B',
+        a1b: st === 2 ? '#4C7DFF' : '#3A4E59', a1bg: st === 2 ? '#16254A' : '#16252E', a1sh: st === 2 ? '0 0 0 4px rgba(76,125,255,.18)' : 'none',
+        a2b: st === 3 ? '#4C7DFF' : '#3A4E59', a2bg: st === 3 ? '#16254A' : '#16252E', a2sh: st === 3 ? '0 0 0 4px rgba(76,125,255,.18)' : 'none',
+        tokW: after1 ? '50%' : '100%', tokC: after1 ? '#4C7DFF' : '#D9A55B', tokL: after1 ? 'half' : 'full'
+      },
+      heroBars: Array.from({ length: lens[sy] }, (_, i) => ({ c: i === st ? '#4C7DFF' : i < st ? '#55697A' : '#2B3D47' })),
+      heroCaption: [caps0, caps1, caps2][sy][st],
+      card0: cardOf(0), card1: cardOf(1), card2: cardOf(2),
+      pick0: pick(0), pick1: pick(1), pick2: pick(2),
+      ff, fl,
+      f1Label: String(f1 + 1), f1Caption: caps0[f1],
+      f1PlayLabel: s.f1Play ? 'Pause' : 'Play ▸',
+      f1Toggle: () => this.setState({ f1Play: !s.f1Play }),
+      f1Prev: () => this.setState({ f1: Math.max(0, f1 - 1), f1Play: false }),
+      f1Next: () => this.setState({ f1: Math.min(5, f1 + 1), f1Play: false }),
+      f1Bars: [0, 1, 2, 3, 4, 5].map((i) => ({ c: i === f1 ? '#4C7DFF' : i < f1 ? '#55697A' : '#2B3D47', aria: 'Step ' + (i + 1), pick: () => this.setState({ f1: i, f1Play: false }) })),
+      isBefore: !s.after, isAfter: s.after,
+      thumbLeft: s.after ? '50%' : '4px',
+      beforeC: s.after ? '#8FA1AB' : '#FFFFFF', afterC: s.after ? '#FFFFFF' : '#8FA1AB',
+      beforePressed: s.after ? 'false' : 'true', afterPressed: s.after ? 'true' : 'false',
+      showBefore: () => this.setState({ after: false, afterManual: true }),
+      showAfter: () => this.setState({ after: true, afterManual: true }),
+      tokW: s.after ? '50%' : '100%', tokC: s.after ? '#2855D8' : '#D9A55B', tokT: s.after ? '#1F43AE' : '#9B6A11', tokL: s.after ? 'half' : 'full',
+      caps: caps.map((k, i) => ({ label: k[0], text: k[1], meta: k[2], href: k[3], pick: () => this.setState({ cap: i }), border: i === s.cap ? '#2855D8' : 'rgba(20,35,44,.12)' })),
+      segs: segs.map((g, i) => ({ name: g[0], span: g[1], bg: lit.indexOf(i) >= 0 ? '#2855D8' : '#ECEEF0', c: lit.indexOf(i) >= 0 ? '#FFFFFF' : '#56646C' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
