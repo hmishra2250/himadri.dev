@@ -178,3 +178,34 @@ export function EvidenceRow({
     </div>
   );
 }
+
+/** C18: the map in miniature, with one record's part lit; the tests box the whole path */
+export function PathMark({ part }: { part: 0 | 1 | 2 }) {
+  const box = (on: boolean) => (
+    <span className="hm-zoom-box" data-on={on ? "" : undefined} />
+  );
+  const line = <span className="hm-zoom-line" />;
+  return (
+    <span className="hm-zoom" aria-hidden="true">
+      {box(false)}
+      {line}
+      {part === 2 ? (
+        <span className="hm-zoom-zone">
+          {box(false)}
+          {line}
+          {box(false)}
+          {line}
+          {box(false)}
+        </span>
+      ) : (
+        <>
+          {box(part === 0)}
+          {line}
+          {box(part === 1)}
+          {line}
+          {box(false)}
+        </>
+      )}
+    </span>
+  );
+}

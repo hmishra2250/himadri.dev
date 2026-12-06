@@ -1,7 +1,7 @@
 /*
  * himadri.dev Design System v3: components.
  * Source: the v3 canvas, boards 03 to 05. Each block names its component
- * (C1 to C16) or diagram part. The React components in src/components/ds
+ * (C1 to C18) or diagram part. The React components in src/components/ds
  * emit only these classes.
  *
  * Motion rule: only transform, opacity and colour animate. Two named
@@ -438,45 +438,18 @@ button {
 
 .hm-hero {
   padding-top: var(--s-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
 }
-.hm-hero-grid {
+.hm-hero-row {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto;
   align-items: center;
   gap: var(--s-12);
 }
-.hm-hero-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--s-4);
-}
-.hm-hero-text .hm-h1 {
-  max-width: 20ch;
-}
-.hm-hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-4);
-}
-.hm-proof-line {
-  margin: 0;
-  max-width: 64ch;
-  font-size: var(--fs-caption);
-  line-height: 1.6;
-  color: var(--muted);
-}
-.hm-proof-line a {
-  color: var(--graphite);
-}
-.hm-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-6);
-  margin-top: var(--s-6);
-}
 
-/* ------------------------------------------------------------ C6 work card, C12 its tab state */
+/* ------------------------------------------------------------ C6 card (resume page) */
 
 .hm-card {
   position: relative;
@@ -490,28 +463,7 @@ button {
   border: 1px solid var(--hair);
   transition:
     transform var(--dur-base) var(--ease-standard),
-    box-shadow var(--dur-base) var(--ease-standard),
-    border-color var(--dur-slow) var(--ease-in-out);
-}
-.hm-card[data-selected] {
-  border-color: rgba(40, 85, 216, 0.45);
-}
-.hm-card-bar {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: var(--cobalt);
-  transform-origin: left;
-  transform: scaleX(var(--p, 0));
-}
-.hm-card-bar[data-run] {
-  transition: transform var(--dur-step) linear;
-}
-.hm-card-top {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--s-2);
-  color: var(--muted);
+    box-shadow var(--dur-base) var(--ease-standard);
 }
 .hm-card-line {
   font-size: var(--fs-caption);
@@ -552,12 +504,22 @@ button {
   flex-direction: column;
   gap: var(--s-24);
 }
-.hm-record,
-.hm-split {
+.hm-record {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: var(--s-12);
   align-items: start;
+}
+.hm-record--flip {
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+}
+.hm-record--flip .hm-record-text {
+  grid-column: 2;
+  grid-row: 1;
+}
+.hm-record--flip .hm-record-figure {
+  grid-column: 1;
+  grid-row: 1;
 }
 .hm-record-text,
 .hm-stack {
@@ -571,6 +533,39 @@ button {
   gap: var(--s-6);
 }
 
+/* ------------------------------------------------------------ C18 chapter mark */
+
+.hm-chapter {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.hm-zoom {
+  display: inline-flex;
+  align-items: center;
+}
+.hm-zoom-box {
+  width: 24px;
+  height: 12px;
+  border-radius: var(--r-bar);
+  background: var(--rule);
+}
+.hm-zoom-box[data-on] {
+  background: var(--cobalt);
+}
+.hm-zoom-line {
+  width: 8px;
+  height: 2px;
+  background: var(--line-strong);
+}
+.hm-zoom-zone {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--s-1);
+  border: 1px dashed var(--cobalt);
+  border-radius: var(--r-figure);
+}
+
 /* ------------------------------------------------------------ figure panel and player */
 
 .hm-panel {
@@ -582,9 +577,6 @@ button {
   border-radius: var(--r-card);
   background: var(--ink);
   color: var(--ink-text);
-}
-.hm-panel--hero {
-  gap: var(--s-4);
 }
 .hm-panel-head {
   display: flex;
@@ -601,12 +593,6 @@ button {
 }
 .hm-fig {
   container: fig / inline-size;
-}
-.hm-fig--hero {
-  min-height: 200px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 .hm-live {
   display: inline-flex;
@@ -680,8 +666,7 @@ button {
   display: flex;
   align-items: center;
 }
-.hm-step span,
-.hm-bars span {
+.hm-step span {
   display: block;
   width: 100%;
   height: 4px;
@@ -689,20 +674,11 @@ button {
   background: var(--ink-rail);
   transition: background-color var(--dur-slow) var(--ease-in-out);
 }
-.hm-step[data-state="lit"] span,
-.hm-bars span[data-state="lit"] {
+.hm-step[data-state="lit"] span {
   background: var(--ink-muted);
 }
-.hm-step[data-state="act"] span,
-.hm-bars span[data-state="act"] {
+.hm-step[data-state="act"] span {
   background: var(--cobalt-bright);
-}
-.hm-bars {
-  display: flex;
-  gap: var(--s-1);
-}
-.hm-bars span {
-  flex: 1;
 }
 .hm-caption {
   margin: 0;
@@ -710,10 +686,6 @@ button {
   font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--ink-text);
-}
-.hm-caption--hero {
-  min-height: 24px;
-  font-size: var(--fs-caption);
 }
 .hm-caption-step {
   display: block;
@@ -969,6 +941,226 @@ button {
   }
 }
 
+/* ------------------------------------------------------------ C17 path map (FIG. 0) */
+
+.hm-map {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 112px minmax(0, 1fr) 112px minmax(0, 1fr) 112px
+    minmax(0, 1fr);
+  grid-template-rows: 40px auto 56px;
+  grid-template-areas:
+    ". . pin1 . pin2 . ."
+    "person e1 agent e2 tools e3 product"
+    ". . tests tests tests tests tests";
+}
+.hm-map-zone {
+  grid-column: 3 / 8;
+  grid-row: 2 / 4;
+  margin: -20px -16px 0;
+  border: 1px dashed var(--ink-edge);
+  border-radius: var(--r-card);
+  transition: border-color var(--dur-slow) var(--ease-in-out);
+}
+.hm-map-zone[data-state="act"] {
+  border-color: var(--cobalt-bright);
+}
+.hm-pin {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--ink-rail);
+  background: var(--ink);
+  color: var(--ink-soft);
+  font: 500 var(--fs-label) / 1 var(--font-mono);
+  transition:
+    background-color var(--dur-slow) var(--ease-in-out),
+    border-color var(--dur-slow) var(--ease-in-out),
+    color var(--dur-slow) var(--ease-in-out),
+    box-shadow var(--dur-slow) var(--ease-in-out);
+}
+.hm-pin[data-on] {
+  border-color: var(--cobalt-bright);
+  background: var(--cobalt);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(76, 125, 255, 0.18);
+}
+.hm-map > .hm-pin {
+  justify-self: center;
+  align-self: start;
+  margin-top: var(--s-1);
+}
+.hm-map-edge {
+  position: relative;
+  align-self: center;
+  padding: 0 var(--s-1);
+}
+.hm-map-edge .hm-ml {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--s-4);
+  text-align: center;
+}
+.hm-map-line {
+  display: flex;
+  align-items: center;
+  height: 10px;
+}
+.hm-map-line .hm-ln {
+  height: 2px;
+}
+.hm-map-line .hm-hd {
+  border-right: 0;
+  border-left: 7px solid currentColor;
+}
+.hm-map-edge[data-flow] .hm-ln {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--e) 0 6px,
+    transparent 6px 12px
+  );
+  animation: hm-dash-r 1s linear infinite;
+}
+.hm-map-tests {
+  grid-area: tests;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+}
+.hm-map-tests .hm-ml {
+  white-space: normal;
+}
+@container fig (max-width: 759px) {
+  .hm-map {
+    column-gap: var(--s-3);
+    grid-template-columns: 32px minmax(0, 1fr);
+    grid-template-rows: auto 48px auto 48px auto 48px auto auto;
+    grid-template-areas:
+      ". person"
+      ". e1"
+      "pin1 agent"
+      ". e2"
+      "pin2 tools"
+      ". e3"
+      ". product"
+      "tests tests";
+  }
+  .hm-map-zone {
+    grid-column: 1 / 3;
+    grid-row: 3 / 9;
+    margin: calc(-1 * var(--s-3));
+  }
+  .hm-map > .hm-pin {
+    align-self: center;
+    margin-top: 0;
+  }
+  .hm-map-edge {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-1) 0 var(--s-1) var(--s-6);
+  }
+  .hm-map-edge .hm-ml {
+    position: static;
+  }
+  .hm-map-line {
+    flex-direction: column;
+    width: 10px;
+    height: 100%;
+  }
+  .hm-map-line .hm-ln {
+    width: 2px;
+    height: auto;
+  }
+  .hm-map-line .hm-hd {
+    border: 5px solid transparent;
+    border-bottom: 0;
+    border-top: 7px solid currentColor;
+  }
+  .hm-map-edge[data-flow] .hm-ln {
+    background: repeating-linear-gradient(
+      180deg,
+      var(--e) 0 6px,
+      transparent 6px 12px
+    );
+    animation-name: hm-dash-d;
+  }
+  .hm-map-tests {
+    padding-top: var(--s-3);
+  }
+}
+
+/* ------------------------------------------------------------ C12 map marks */
+
+.hm-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-8);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--ink-line);
+}
+.hm-legend-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-top: var(--s-4);
+  color: var(--ink-soft);
+}
+.hm-legend-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  border-radius: var(--r-bar);
+  background: var(--ink-line);
+}
+.hm-legend-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 2px;
+  border-radius: var(--r-bar);
+  background: var(--cobalt-bright);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.hm-legend-item[data-selected] .hm-legend-bar {
+  transform: scaleX(1);
+}
+.hm-legend-bar[data-run] {
+  animation: hm-progress var(--dur-step) linear both;
+}
+.hm-legend-kick,
+.hm-legend-meta,
+.hm-legend-arrow {
+  color: var(--ink-muted);
+  transition: color var(--dur-fast) var(--ease-in-out);
+}
+.hm-legend-item[data-selected] .hm-legend-kick {
+  color: var(--cobalt-light);
+}
+.hm-legend-title {
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease-in-out);
+}
+.hm-legend-item[data-selected] .hm-legend-title,
+.hm-legend-item:hover .hm-legend-title {
+  color: #fff;
+}
+
 /* ------------------------------------------------------------ C11 segmented toggle */
 
 .hm-toggle {
@@ -1181,7 +1373,7 @@ button {
 
 .hm-tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s-4);
 }
 .hm-tile {
@@ -1202,9 +1394,6 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--s-12);
-}
-.hm-background + .hm-arrow-link {
-  margin-top: var(--s-4);
 }
 .hm-background-areas {
   display: flex;
@@ -1273,21 +1462,6 @@ button {
 .hm-sublist {
   margin-top: var(--s-12);
 }
-.hm-link-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.hm-link-list .hm-arrow-link {
-  display: inline-block;
-  min-height: 0;
-  padding-block: 10px;
-  line-height: 1.5;
-}
-.hm-link-list .hm-arrow-link > span {
-  margin-left: var(--s-2);
-}
-
 /* ------------------------------------------------------------ C10 closing block */
 
 .hm-closing-wrap {
@@ -1442,12 +1616,23 @@ button {
 /* ------------------------------------------------------------ breakpoints */
 
 @media (max-width: 899px) {
-  .hm-hero-grid,
-  .hm-cards,
   .hm-record,
-  .hm-split,
+  .hm-legend,
   .hm-resume-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .hm-hero-row {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--s-4);
+  }
+  .hm-legend {
+    gap: var(--s-4);
+  }
+  .hm-record--flip .hm-record-text,
+  .hm-record--flip .hm-record-figure {
+    grid-column: auto;
+    grid-row: auto;
   }
   .hm-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));

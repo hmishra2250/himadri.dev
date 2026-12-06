@@ -88,7 +88,7 @@ for (const [text, reason] of mustFail) {
   );
 }
 const mustPass = [
-  "I build agents, and the MCP servers, CLIs and SDKs they run on.",
+  "I build agents, the tools they call, and the tests that check both.",
   "Agent discovery rate, 158-run experiment",
   "cut report turnaround from 2-3 days to under an hour.",
 ];

@@ -26,7 +26,8 @@ export function Background({
   roles: readonly Role[];
   areas: readonly Area[];
   timelineDesc: string;
-  areasLabel: string;
+  /** A label over the tiles, when the section needs one */
+  areasLabel?: string;
 }) {
   const [selected, setSelected] = useState(0);
   const lit = new Set(areas[selected]?.roles ?? []);
@@ -111,7 +112,9 @@ export function Background({
         </div>
       </div>
       <div className="hm-background-areas">
-        <span className="hm-label hm-muted">{areasLabel}</span>
+        {areasLabel ? (
+          <span className="hm-label hm-muted">{areasLabel}</span>
+        ) : null}
         <div className="hm-tiles">
           {areas.map((area, i) => (
             <button

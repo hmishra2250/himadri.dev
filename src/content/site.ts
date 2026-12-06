@@ -2,8 +2,8 @@ import type { ProofClaimId } from "./proof";
 
 /**
  * Everything the site says, in reading order: the introduction and its
- * figure, selected work, background, writing, side projects, the closing
- * block, and the resume page.
+ * map, the work, background, writing, side projects, the closing block, and
+ * the resume page.
  *
  * To add a side project, put a new entry at the top of `projects.side`: one
  * line, and a link once the repository is public. Company-specific statements
@@ -137,102 +137,94 @@ export const links = {
 export const pullRequestUrl = (pr: PullRequest) =>
   `https://github.com/firecrawl/${pr.repo}/pull/${pr.number}`;
 
-const prLink = (repo: string, number: number) =>
-  pullRequestUrl({ repo, number, summary: "" });
+/** A node of the path map: a short name and one subline */
+export type MapNode = { name: string; sub: string };
 
-/** The three systems, as the work cards and the tabs of the hero figure */
-export type IndexItem = {
+/** C12: one system's mark under the map, and the record it opens */
+export type MapMark = {
+  /** The pin's number on the map */
+  pin: string;
   label: string;
-  status: Status;
   title: string;
-  line: string;
+  meta: string;
   href: string;
-  /** The hero figure's label for this system */
-  figure: string;
-  /** About six words a step: the hero is a teaser */
-  teaser: string[];
+};
+
+/** C17: FIG. 0, a generic agent path with each system pinned where it sits */
+export type PathMapWords = {
+  label: string;
+  /** One sentence for screen readers */
+  desc: string;
+  nodes: { person: MapNode; agent: MapNode; tools: MapNode; product: MapNode };
+  edges: { request: string; call: string; api: string };
+  tests: string;
+  marks: [MapMark, MapMark, MapMark];
+  marksLabel: string;
+  play: string;
+  pause: string;
+  playing: string;
+  paused: string;
 };
 
 export const hero = {
   name: "Himadri Mishra",
   role: "AI engineer",
   location: "Remote, India",
-  punchline: "I build agents, and the MCP servers, CLIs and SDKs they run on.",
-  /** One positioning paragraph: now, in the open, before */
+  punchline:
+    "I build agents, the tools they call, and the tests that check both.",
+  /** One line of context: since when, now, in the open, before */
   lead: [
-    "I build AI products at ",
+    "AI engineer since 2018. I build AI products at ",
     { text: "Mudita Studios", href: "/#coding-agent" },
     " and write ",
     { text: "Agent Experience", href: links.agentExperience },
-    ", a guide to how agents use software. Before that, Firecrawl (YC S22); before agents, production ML since 2018.",
+    "; before that, Firecrawl (YC S22).",
   ] satisfies Segment[],
-  /** One proof line with its evidence */
-  latest: [
-    "Last shipped: ",
-    { text: "Firecrawl's hosted MCP server", href: "/#hosted-mcp" },
-    ", rebuilt so agents load half the tool-metadata tokens with no drop in task success, in a ",
-    { text: "paired A/B test", href: prLink("firecrawl-mcp-server", 340) },
-    ".",
-  ] satisfies Segment[],
-  action: "See the three systems",
-  figure: {
-    pause: "Pause",
+  action: "See each part",
+  map: {
+    label: "Fig. 0 · Where each system sits on an agent's path",
+    desc: "A person asks an agent for a change; the agent calls tools, such as an MCP server, a CLI or an SDK, and the tools call the product's API. Mark 01, the coding agent, sits at the agent; mark 02, the hosted MCP server, sits at the tools; mark 03, the harness, runs real agents down the whole path for each release.",
+    nodes: {
+      person: { name: "Person", sub: "asks for a change" },
+      agent: { name: "Agent", sub: "plans, calls tools" },
+      tools: { name: "Tools", sub: "MCP server · CLI · SDK" },
+      product: { name: "Product", sub: "API, docs, site" },
+    },
+    edges: { request: "Request", call: "Tool call", api: "API call" },
+    tests: "A harness runs real agents down this path for each release",
+    marks: [
+      {
+        pin: "01",
+        label: "01 · The agent",
+        title: "A coding agent for Slack and Jira",
+        meta: "Mudita Studios · now",
+        href: "/#coding-agent",
+      },
+      {
+        pin: "02",
+        label: "02 · The tools",
+        title: "The hosted MCP server, rebuilt",
+        meta: "Firecrawl · shipped July 2026",
+        href: "/#hosted-mcp",
+      },
+      {
+        pin: "03",
+        label: "03 · The tests",
+        title: "The Agent Experience harness",
+        meta: "Firecrawl · previously",
+        href: "/#harness",
+      },
+    ],
+    marksLabel: "The three systems",
     play: "Play",
-    cards: "The three systems",
-  },
-  /** The selected work, as cards at the foot of the first screen */
-  index: [
-    {
-      label: "01 · Mudita Studios",
-      status: { kind: "date", text: "Since May 2026" },
-      title: "A coding agent for Slack and Jira",
-      line: "A ticket in, a draft pull request out.",
-      href: "/#coding-agent",
-      figure: "01 · The coding agent",
-      teaser: [
-        "A request arrives in Slack.",
-        "The agent codes in a sandbox.",
-        "A second model reviews the diff.",
-        "Checks run outside the sandbox.",
-        "A draft pull request opens.",
-        "A person reviews it.",
-      ],
-    },
-    {
-      label: "02 · Firecrawl",
-      status: { kind: "shipped", text: "Shipped" },
-      title: "The hosted MCP server, rebuilt",
-      line: "Sign-in that works, half the tokens.",
-      href: "/#hosted-mcp",
-      figure: "02 · The hosted MCP server",
-      teaser: [
-        "Before: the key sat in the URL.",
-        "After: sign in with Firecrawl OAuth.",
-        "Or start with no account.",
-      ],
-    },
-    {
-      label: "03 · Firecrawl",
-      status: { kind: "previously", text: "Previously" },
-      title: "The Agent Experience harness",
-      line: "Real agents test every release.",
-      href: "/#harness",
-      figure: "03 · The harness",
-      teaser: [
-        "Pin both builds.",
-        "Run four real coding agents.",
-        "Keep every trace.",
-        "Check, then judge.",
-        "Report the findings.",
-        "Fix the product, then re-test.",
-      ],
-    },
-  ] satisfies IndexItem[],
+    pause: "Pause",
+    playing: "Playing",
+    paused: "Paused",
+  } satisfies PathMapWords,
   proof: [
     "resume-summary",
     "firecrawl-yc",
     "firecrawl-hosted-mcp",
-    "firecrawl-neutral-metadata",
     "mudita-coding-agent",
     "firecrawl-programme",
   ] satisfies ProofClaimId[],
@@ -262,18 +254,9 @@ export type WorkRecord = {
   proof: ProofClaimId[];
 };
 
-/** A compact row of supporting work with its own links */
-export type WorkRow = {
-  meta: string;
-  title: string;
-  text: string;
-  links: ExternalLink[];
-  proof: ProofClaimId[];
-};
-
 export const work = {
-  label: "Selected work",
-  title: "Three systems, each shown running.",
+  label: "Work",
+  title: "Each part, up close.",
   allLink: "All merged pull requests",
   featured: {
     id: "coding-agent",
@@ -281,17 +264,15 @@ export const work = {
       kind: "date",
       text: "Mudita Studios · since May 2026",
     } satisfies Status,
-    title:
-      "A coding agent that answers Slack and Jira requests with pull requests",
+    title: "A coding agent that answers Slack and Jira with pull requests",
     story:
-      "Someone asks for a change in Slack or Jira. The agent reads the ticket, works in a fresh sandbox with no credentials, writes the change and its tests, and runs them. A second model that did not write the code reviews the diff and can send it back. Only a patch leaves the sandbox.",
+      "Someone asks for a change. The agent writes it in a sandbox with no credentials, a second model reviews the diff, and only a patch leaves.",
     points: [
-      "Then the checks the agent cannot touch: the project's tests run again outside the sandbox, pages are checked in a real browser, and a new test must fail on the old code first.",
-      "The bot cannot merge. A person reviews the draft, and a reply in the same thread updates the same pull request.",
+      "Tests and browser checks run again outside the sandbox. A person reviews the draft; the bot cannot merge.",
     ],
     evidence: [{ label: "Resume, Mudita Studios", href: "/resume" }],
     diagram: {
-      label: "Fig. 1 · Inside the coding agent",
+      label: "Fig. 1 · Inside the agent",
       desc: "A request in Slack starts a coding agent in a sandbox with no credentials; a second model reviews its diff and can send it back; only the patch leaves; checks outside the agent's reach run before a draft pull request goes to a person, whose reply sends the work back.",
       zone: "Sandbox · no keys",
       nodes: [
@@ -328,12 +309,10 @@ export const work = {
     } satisfies Status,
     title: "Firecrawl's hosted MCP server, rebuilt",
     story:
-      "The old server took the API key in the URL, and its OAuth flow was wired wrong, so sign-in failed a lot. I rebuilt it on Firecrawl's OAuth with two endpoints: one for accounts and one that needs none, so an agent can start without signing up and is told what to do when a tool needs an account.",
-    points: [
-      "Agents now load half the tool-metadata tokens, and task success stayed the same in a paired A/B test. Firecrawl's Claude and Codex connectors run on it.",
-    ],
+      "The old server took the API key in the URL, and its sign-in was wired wrong. I rebuilt it on Firecrawl's OAuth, with one endpoint for accounts and one that needs none.",
+    points: [] as string[],
     diagram: {
-      label: "Fig. 2 · The hosted MCP server",
+      label: "Fig. 2 · Inside the tools",
       desc: "Before, an agent reached one server with an API key in the URL and an OAuth flow that was mis-wired and often failed. After, an agent signs in with Firecrawl OAuth to an account endpoint, or uses a keyless endpoint that needs no account.",
       stepNames: ["Before", "Account endpoint", "Keyless endpoint"],
       toggle: {
@@ -401,12 +380,16 @@ export const work = {
         number: 1158,
         summary: "Hosted connection modes",
       },
+      {
+        repo: "firecrawl-mcp-server",
+        number: 340,
+        summary: "A/B test of neutral tool descriptions",
+      },
     ],
     proof: [
       "firecrawl-hosted-mcp",
       "firecrawl-hosted-mcp-endpoints",
       "firecrawl-hosted-mcp-rebuild",
-      "firecrawl-connectors",
       "firecrawl-neutral-metadata",
     ] satisfies ProofClaimId[],
   },
@@ -414,17 +397,14 @@ export const work = {
     id: "harness",
     status: {
       kind: "previously",
-      text: "Previously · Firecrawl · May to September 2026",
+      text: "Previously · Firecrawl · 2026",
     } satisfies Status,
     title: "The Agent Experience harness",
     story:
-      "How Firecrawl found out whether agents could use its tools. Before a release shipped, real coding agents (Claude Code, Codex, Cursor, OpenCode) ran the candidate build against the published one in sandboxes set up like a user's, in a paired A/B test.",
-    points: [
-      "Every tool call, page read and answer was kept raw, and every quote in a weekly report was checked against its run.",
-      "What the runs found went into the docs, API, MCP server and website, and the next run tested it.",
-    ],
+      "Before a release shipped, Claude Code, Codex, Cursor and OpenCode ran the new build against the published one. Every finding went back into the product, and the next run tested the fix.",
+    points: [] as string[],
     diagram: {
-      label: "Fig. 3 · Inside the harness",
+      label: "Fig. 3 · Inside the tests",
       desc: "A loop of six steps, pin the builds, run real agents, keep every trace, check then judge, report findings and fix the product, then back to the first step to re-test; new releases enter at the first step, and search checks without agents feed the findings.",
       entry: "New releases",
       retest: "Re-test",
@@ -478,13 +458,6 @@ export const work = {
         },
       ] satisfies MeasureGroup[],
     },
-    prs: [
-      {
-        repo: "firecrawl-mcp-server",
-        number: 340,
-        summary: "A/B test of neutral tool descriptions",
-      },
-    ],
     proof: [
       "firecrawl-programme",
       "firecrawl-measurement",
@@ -492,30 +465,6 @@ export const work = {
       "firecrawl-insight-fixes",
     ] satisfies ProofClaimId[],
   },
-  alsoLabel: "Also",
-  also: [
-    {
-      meta: "Mudita Studios",
-      title: "The research product",
-      text: "Main engineer on a product whose answers cite their sources: data connectors, the test harness and release gates. I also set up CI/CD, previews and daily browser smoke tests for a second product.",
-      links: [{ label: "Resume", href: "/resume" }],
-      proof: ["mudita-main-engineer", "mudita-delivery-platform"],
-    },
-    {
-      meta: "Firecrawl · recovery",
-      title: "Errors an agent can act on",
-      text: "A spent limit or a wrong key now returns what to do next instead of ending the task, and API errors come back as JSON, not HTML pages.",
-      links: [
-        {
-          label: "firecrawl-mcp-server #365",
-          href: prLink("firecrawl-mcp-server", 365),
-        },
-        { label: "firecrawl #4211", href: prLink("firecrawl", 4211) },
-        { label: "firecrawl #4552", href: prLink("firecrawl", 4552) },
-      ],
-      proof: ["firecrawl-insight-fixes"],
-    },
-  ] satisfies WorkRow[],
 };
 
 /** One role on the to-scale timeline. Months are YYYY-MM; no end means ongoing. */
@@ -540,8 +489,8 @@ export type Area = {
 };
 
 export const background = {
-  label: "Background",
-  title: "Production ML since 2018, before agents.",
+  label: "Before agents",
+  title: "Production ML since 2018.",
   axis: { from: 2013, to: 2027, ticks: [2013, 2018, 2023, 2026] },
   timelineDesc:
     "Timeline, to scale: IIT (BHU) Varanasi 2013 to 2018, Whodat 2018 to 2019, Osmo 2019 to 2023, Epic! for Kids 2023 to 2024, Knit 2025 to 2026, then Firecrawl and Mudita Studios side by side from May 2026.",
@@ -597,15 +546,7 @@ export const background = {
       proof: "mudita-main-engineer",
     },
   ] satisfies Role[],
-  areasLabel: "What I have worked on",
   areas: [
-    {
-      label: "Agents and tools",
-      text: "Coding agents, MCP servers, CLIs, SDKs and the harnesses that test them.",
-      meta: "2026 · Mudita Studios, Firecrawl",
-      roles: [5, 6],
-      proof: ["mudita-coding-agent", "firecrawl-programme"],
-    },
     {
       label: "LLM pipelines",
       text: "I designed the AI pipeline of Knit's research platform; reports that took 2-3 days now take under an hour.",
@@ -634,15 +575,7 @@ export const background = {
       roles: [0],
       proof: ["education-sn-bose"],
     },
-    {
-      label: "Local AI and hardware",
-      text: "A 35B model on an 8 GB laptop GPU, a local NVR console, dictation for Linux.",
-      meta: "2026 · on the side",
-      roles: [],
-      proof: ["public-consumer-gpu-inference"],
-    },
   ] satisfies Area[],
-  resumeLink: "Roles and dates, on the resume",
 };
 
 export type LatestItem = {
@@ -657,8 +590,6 @@ export type LatestItem = {
 export const latest = {
   label: "Writing",
   title: "Agent Experience.",
-  intro:
-    "My guide to how agents use software, with an open readiness rubric, an evidence register, a checker and a public MCP server.",
   proof: "public-agent-experience-guide" satisfies ProofClaimId,
   items: [
     {
@@ -680,25 +611,6 @@ export const latest = {
       kind: "Guide",
     },
   ] satisfies LatestItem[],
-  more: [
-    {
-      label: "The Open Agent-Readiness Rubric",
-      href: "https://agentexperience.tech/insights/agent-readiness-rubric/",
-    },
-    {
-      label: "The evidence register: 40 public findings",
-      href: "https://agentexperience.tech/evidence/",
-    },
-    {
-      label:
-        "ax-check: 50 rules for tool descriptions, CLIs and agent instructions",
-      href: "https://agentexperience.tech/checks/",
-    },
-    {
-      label: "Connect to the public MCP server",
-      href: "https://agentexperience.tech/connect/",
-    },
-  ] satisfies ExternalLink[],
 };
 
 /** Side projects, the distinctive ones first; everything else is on GitHub. */
@@ -710,13 +622,13 @@ export const projects = {
     {
       name: "Talkies",
       href: `${github}/talkies`,
-      line: "Dictation for Linux: hold a key, speak, and the text is pasted at your cursor. Speech is transcribed on your own machine.",
+      line: "Dictation for Linux: hold a key, speak, and the text is pasted at your cursor.",
       meta: "2026",
     },
     {
       name: "Qwen3.6-35B on an 8 GB laptop GPU",
       href: `${github}/qwen-3.6-35b-consumer-gpu`,
-      line: "A 35B model on a laptop GPU at 43 tokens per second with 128K context, with launch scripts, a tuning guide and a coding benchmark.",
+      line: "43 tokens per second with 128K context, with scripts and a benchmark.",
       meta: "2026",
       evidence: {
         label: "RESULTS.md",
@@ -727,7 +639,7 @@ export const projects = {
     {
       name: "cctv-edge",
       href: `${github}/cctv-edge`,
-      line: "A local web console for a Dahua-compatible NVR: live view, Frigate detection and archive backfill, nothing exposed to the internet.",
+      line: "A local web console for an NVR, with nothing exposed to the internet.",
       meta: "2026",
     },
   ] satisfies OneLiner[],
@@ -830,6 +742,5 @@ export const anchors = [work.featured.id, work.mcp.id, work.harness.id];
 /** Every pull request the page cites, for validation */
 export const pullRequests = (): PullRequest[] => [
   ...work.mcp.prs,
-  ...work.harness.prs,
   ...work.harness.measures.groups.map((group) => group.pr),
 ];

@@ -18,8 +18,8 @@ export function BeforeAfterChart({
   label: string;
   keys: { before: string; after: string };
   metrics: readonly BeforeAfterMetric[];
-  /** Which state the figure is showing; the other dims */
-  emphasis: "before" | "after";
+  /** Which state a figure beside it shows; the other dims. Both full when unset */
+  emphasis?: "before" | "after";
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const phase = useGrowOnce(ref);
@@ -37,7 +37,7 @@ export function BeforeAfterChart({
             <div
               key={state}
               className="hm-bar-row"
-              data-dim={emphasis === state ? undefined : ""}
+              data-dim={emphasis && emphasis !== state ? "" : undefined}
             >
               <span className="hm-micro hm-muted">{keys[state]}</span>
               <div className="hm-bar-track">
