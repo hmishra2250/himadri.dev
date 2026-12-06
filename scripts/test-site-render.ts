@@ -11,7 +11,7 @@ const count = (text: string, needle: string) => text.split(needle).length - 1;
 
 const [home, resume] = renderSite();
 
-// One message per layer: the punchline is the h1, once; the facts line, once.
+// One message per layer: the punchline is the h1, once; the context line, once.
 const h1s = [...home.html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)];
 assert(h1s.length === 1, `home must have one h1, found ${h1s.length}`);
 assert(
@@ -52,11 +52,15 @@ for (const record of [work.featured, work.mcp, work.harness]) {
     assert(home.text.includes(point), `record point missing: ${point}`);
   }
 }
-for (const row of work.also) {
-  assert(home.text.includes(row.title), `row missing: ${row.title}`);
-  for (const link of row.links) {
-    assert(home.hrefs.includes(link.href), `row link missing: ${link.label}`);
-  }
+// FIG. 0: each mark names its system and links to its record, which opens
+// with the same label
+for (const mark of hero.map.marks) {
+  assert(home.text.includes(mark.title), `map mark missing: ${mark.title}`);
+  assert(home.hrefs.includes(mark.href), `map mark link missing: ${mark.href}`);
+  assert(
+    count(home.text, mark.label) === 2,
+    `mark label must appear on the map and on its record: ${mark.label}`,
+  );
 }
 for (const item of latest.items) {
   assert(home.hrefs.includes(item.href), `latest link missing: ${item.title}`);
@@ -69,8 +73,8 @@ for (const href of prLinks) {
   );
 }
 assert(
-  prLinks.length >= 8,
-  `expected at least 8 pull request links, found ${prLinks.length}`,
+  prLinks.length >= 7,
+  `expected at least 7 pull request links, found ${prLinks.length}`,
 );
 
 for (const page of [home, resume]) {

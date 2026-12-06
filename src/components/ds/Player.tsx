@@ -4,11 +4,9 @@ import { useCallback, useEffect, useReducer, useRef } from "react";
 import {
   player as words,
   type BeforeAfterDiagram,
-  type BeforeAfterMetric,
   type CodingAgentDiagram,
   type LoopDiagram,
 } from "@/content/site";
-import { BeforeAfterChart } from "./Charts";
 import { BeforeAfterForm, FlowForm, LoopForm, nodeState } from "./forms";
 import { useReducedMotion, useVisibility } from "./hooks";
 
@@ -51,15 +49,7 @@ function reducer(state: State, action: Action): State {
 type Figure =
   | { kind: "flow"; diagram: CodingAgentDiagram }
   | { kind: "loop"; diagram: LoopDiagram }
-  | {
-      kind: "ba";
-      diagram: BeforeAfterDiagram;
-      chart: {
-        label: string;
-        keys: { before: string; after: string };
-        metrics: BeforeAfterMetric[];
-      };
-    };
+  | { kind: "ba"; diagram: BeforeAfterDiagram };
 
 const stepNames = (figure: Figure): string[] =>
   figure.kind === "flow"
@@ -101,7 +91,7 @@ export function FigurePlayer(props: Figure) {
   const caption = atRest ? diagram.rest : diagram.steps[k];
   const status = playing ? words.playing : words.paused;
 
-  const panel = (
+  return (
     <div className="hm-panel hm-ink">
       <div className="hm-panel-head hm-label">
         <span>{diagram.label}</span>
@@ -203,18 +193,5 @@ export function FigurePlayer(props: Figure) {
         {caption}
       </p>
     </div>
-  );
-
-  if (props.kind !== "ba") return panel;
-  return (
-    <>
-      {panel}
-      <BeforeAfterChart
-        label={props.chart.label}
-        keys={props.chart.keys}
-        metrics={props.chart.metrics}
-        emphasis={k === 0 ? "before" : "after"}
-      />
-    </>
   );
 }

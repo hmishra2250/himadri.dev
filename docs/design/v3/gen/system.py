@@ -111,11 +111,12 @@ def foundations():
 
 # ======================================================================= 03 Components
 
-COMP_CSS = [CSS_BASE, CSS_PAGE, CSS_FOCUS, CSS_KEYS, CSS_LIFT, CSS_ARW, CSS_BTN, CSS_CHIP, CSS_ROW, CSS_CTL, CSS_BAR,
-            f".seg{{transition:background-color 120ms {INOUT}}}"]
+COMP_CSS = [CSS_BASE, CSS_PAGE, CSS_FOCUS, CSS_KEYS, CSS_DASH, CSS_LIFT, CSS_ARW, CSS_BTN, CSS_CHIP, CSS_ROW, CSS_CTL, CSS_BAR,
+            f".seg{{transition:background-color 120ms {INOUT}}}"] + FIG_CSS
 
 
 def components():
+    from homepage import legend, map_fig, zoom, MARKS
     btn = lambda label, bg, extra="": f'<span style="height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;background:{bg};color:#fff;font-weight:500;font-size:15px;{extra}">{label}</span>'
     sec = lambda label, bg, col, extra="": f'<span style="height:48px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:{bg};border:1px solid rgba(20,35,44,.28);color:{col};font-weight:500;font-size:15px;{extra}">{label}</span>'
     st_cap = f'font:400 11px {MONO};color:#56646C'
@@ -154,11 +155,17 @@ def components():
         f'<b style="font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600">{title}</b><span style="font-size:15px;line-height:1.6;color:#3D4D56">{line} <span class="arw">→</span></span></a>'
     )
     c612 = (
-        '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">'
-        + tabcard(True, "01 · MUDITA STUDIOS", status("date", "SINCE MAY 2026"), "A coding agent for Slack and Jira", "A ticket in, a draft pull request out.", 0.6)
-        + tabcard(False, "02 · FIRECRAWL", status("shipped", "SHIPPED"), "The hosted MCP server, rebuilt", "Sign-in that works, half the tokens.", 0)
-        + tabcard(False, "03 · FIRECRAWL", status("previously", "PREVIOUSLY"), "The Agent Experience harness", "Real agents test every release.", 0)
+        '<div style="display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px;align-items:start">'
+        f'<div class="ink" style="background:#0E1A21;border-radius:12px;padding:32px">{legend(0)}</div>'
+        + tabcard(False, "THE THREE SYSTEMS", "", "See each one running, on the home page", "The coding agent, the hosted MCP server and the harness.", 0)
         + "</div>"
+    )
+    c1718 = (
+        '<div style="display:flex;flex-direction:column;gap:24px">'
+        f'<div class="ink fig" style="background:#0E1A21;border-radius:12px;padding:32px">{map_fig(1)}</div>'
+        '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:24px;border-radius:12px;border:1px dashed rgba(20,35,44,.28)">'
+        + "".join(f'<div style="display:flex;align-items:center;gap:12px">{zoom(i)}<span style="{LABEL};color:#1F43AE">{MARKS[i][0]}</span></div>' for i in range(3))
+        + "</div></div>"
     )
     tile = lambda sel, label, text, meta: (
         f'<button type="button" class="lift" aria-pressed="{"true" if sel else "false"}" style="text-align:left;padding:24px;border-radius:12px;background:#fff;border:1px solid {"#2855D8" if sel else "rgba(20,35,44,.12)"};display:flex;flex-direction:column;gap:8px;color:#14232C;font:inherit">'
@@ -173,7 +180,7 @@ def components():
     )
     c910 = (
         '<div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px">'
-        f'<div style="display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:12px;border:1px dashed rgba(20,35,44,.28)"><div style="display:flex;justify-content:space-between;align-items:center;min-height:44px;{LABEL}"><span style="color:#1F43AE">01 · SELECTED WORK</span><a href="#" class="q" style="height:44px;display:inline-flex;align-items:center;padding:0 8px;border-radius:6px;color:#56646C">ALL MERGED PULL REQUESTS ↗</a></div><span style="{H2}">Three systems.</span></div>'
+        f'<div style="display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:12px;border:1px dashed rgba(20,35,44,.28)"><div style="display:flex;justify-content:space-between;align-items:center;min-height:44px;{LABEL}"><span style="color:#1F43AE">01 · WORK</span><a href="#" class="q" style="height:44px;display:inline-flex;align-items:center;padding:0 8px;border-radius:6px;color:#56646C">ALL MERGED PULL REQUESTS ↗</a></div><span style="{H2}">Each part, up close.</span></div>'
         '<div class="ink" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding:48px;border-radius:12px;background:#0E1A21;color:#E6ECEF">'
         f'<div style="display:flex;flex-direction:column;gap:12px"><span style="{LABEL};color:#8FA1AB">THE FULL RECORD</span><span style="{H2}">Resume, and where I write.</span></div>'
         '<div style="display:flex;flex-direction:column;gap:16px"><a href="#" class="btn btnb" style="height:48px;padding:0 24px;display:inline-flex;align-items:center;border-radius:6px;background:#4C7DFF;color:#0E1A21;font-weight:600;font-size:15px">Read the resume →</a>'
@@ -184,13 +191,14 @@ def components():
         + toggle_c11("tg", True) + "</div>" + toggle_c11("tg", False) + "</div>"
     )
     c13 = (
-        '<div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start;padding:24px;border:1px dashed rgba(20,35,44,.28);border-radius:12px">'
-        '<div style="display:flex;flex-direction:column;gap:16px">' + status("shipped", "SHIPPED · FIRECRAWL · JULY 2026")
+        '<div style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start;padding:24px;border:1px dashed rgba(20,35,44,.28);border-radius:12px">'
+        '<div style="display:flex;flex-direction:column;gap:16px">'
+        + f'<div style="display:flex;align-items:center;gap:12px">{zoom(1)}<span style="{LABEL};color:#1F43AE">{MARKS[1][0]}</span></div>'
+        + status("shipped", "SHIPPED · FIRECRAWL · JULY 2026")
         + f'<span style="{H3}">Firecrawl\'s hosted MCP server, rebuilt</span>'
         + "".join(f'<span style="height:12px;width:{w}%;border-radius:2px;background:#ECEEF0"></span>' for w in [100, 92, 96, 70])
-        + f'<span style="{SUB}">C4 STATUS · H3 · BODY 17 · C3 CHIPS</span></div>'
-        '<div style="display:flex;flex-direction:column;gap:16px"><div style="height:200px;border-radius:12px;background:#0E1A21;display:flex;align-items:center;justify-content:center;color:#8FA1AB;' + MICRO + '">FIGURE PANEL · A FORM FROM 05 · PLAYER</div>'
-        f'<div style="height:96px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);display:flex;align-items:center;justify-content:center;{SUB}">C14 CHART, WHEN THE RECORD HAS A MEASUREMENT</div></div></div>'
+        + f'<span style="{SUB}">C18 MARK · C4 STATUS · H3 · BODY 17 · C14 · C3</span></div>'
+        '<div style="height:280px;border-radius:12px;background:#0E1A21;display:flex;align-items:center;justify-content:center;color:#8FA1AB;' + MICRO + '">FIGURE PANEL · A FORM FROM 05 · PLAYER</div></div>'
     )
     c14 = chart_mcp("cmp", "cs")
     tl_seg = "".join(
@@ -213,14 +221,15 @@ def components():
     )
     two = lambda a, b: f'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px">{a}{b}</div>'
     body = (
-        f'<div class="pg" style="{BOARD};gap:64px;min-height:3400px">'
-        + intro("03 · COMPONENTS", "Sixteen parts, each with its states.", "Every block on the screens is one of these. Hover the cards, rows, chips and tiles on this board, and press the toggle: they respond the way the site does.")
+        f'<div class="pg" style="{BOARD};gap:64px;min-height:3840px">'
+        + intro("03 · COMPONENTS", "Eighteen parts, each with its states.", "Every block on the screens is one of these. Hover the cards, rows, chips and tiles on this board, and press the toggle: they respond the way the site does.")
         + block("C1 · SITE HEADER · STICKY, 64PX, OPAQUE", c1, "Opaque pearl with a hairline; no blur. The HM mark is graphite inside a 44px target, so the hero keeps the only cobalt. Three section anchors and a quiet Resume button. The 2px graphite bar tracks scroll depth (goal gradient). Under 600 the anchors hide.")
         + two(
             block("C2 · BUTTON · 48PX · REST, HOVER, PRESS, FOCUS", c2, "One filled button per screen. Press: 1px down and .98 in 80ms. Focus: a 2px outline 2px out. Arrows: → a page, ↗ outside, ↓ in-page or download. Arrow links get a 44px target."),
             block("C3 EVIDENCE · C4 STATUS · C5 FIGURE", c34, "Chips show 32px inside a 44px target; the green dot means merged. RUNNING (green dot, #197A42 label) only for a system the owner confirms is in use; SHIPPED is graphite, PREVIOUSLY a ring, and a date alone needs no dot. A figure stays at body size in mono on cobalt-wash."),
         )
-        + block("C6 WORK CARD · C12 THE SAME CARD AS A TAB OF THE HERO FIGURE", c612, "C6: title 20, line 15, status in the label row, the whole card is the target; hover lifts 3px and the arrow turns cobalt-dark. C12 adds one state: while its system plays in FIG. 0 the card has a cobalt border at 45% and a 2px bar that fills with transform, linear over each 3-second step, and jumps back without animating. Hover or focus selects; a click goes to the record.")
+        + block("C17 PATH MAP · FIG. 0 · C18 CHAPTER MARK", c1718, "C17: a person, an agent, its tools and the product, in the node and edge states of 05, with a dashed zone around the part agents touch and three numbered pins, one per system. It is the only loop: each mark for 3 seconds, then a beat at rest with every part lit. Under 760px of figure width it runs top to bottom, the pins in a left column. C18: the map in miniature, the record's part in cobalt (the tests box the whole path); it opens each record, before the status.")
+        + block("C12 MAP MARKS · THE WORK, UNDER FIG. 0 · C6 CARD", c612, "C12: one mark per system under a hairline: kicker in micro, title 17/600, meta in micro, a 2px track whose cobalt-bright bar fills with transform over the mark's 3 seconds and jumps back without animating. Hover or focus selects the mark in FIG. 0 and pauses it; a click goes to the record. Three columns, stacked under 900. C6: the card, now only on the resume page; hover lifts 3px and the arrow turns cobalt-dark.")
         + two(
             block("C7 · CAPABILITY TILE · A BUTTON", c7, "Click selects and lights the tile's years on C15 (aria-pressed). Selection stays until another tile is chosen; hover only lifts."),
             block("C8 · LIST ROW · LINK ROW AND EVIDENCE ROW", c8, "Hairlines between rows, square ends. A link row is one target with ↗; when a line carries a number, the right slot holds the C3 chip for its source instead."),
@@ -230,7 +239,7 @@ def components():
             block("C11 · SEGMENTED TOGGLE · PRESS IT", c11, "A radiogroup of two buttons with aria-checked. The thumb moves with transform in 320ms (out curve). It moves emphasis in a before-and-after figure and its chart; it never flips by itself."),
             block("C16 · IDENTITY", c16, "Portrait 48 at radius 12, the name in 15/600 and the role as a label. No status dot beside the name: a live dot there reads as “available”."),
         )
-        + block("C13 · RECORD", c13, "The work record: text 5 columns, figure 7, stacked under 900. Status, h3, body, evidence chips; the figure panel holds one form from 05 with its player, and a C14 chart follows when the record has a measurement.")
+        + block("C13 · RECORD", c13, "The work record: text 4 columns, figure 8, the middle record flipped; stacked under 900, text first. C18 mark, C4 status, h3, body, then a C14 chart when the record has a measurement and the C3 chips; the figure panel holds one form from 05 with its player.")
         + two(
             block("C14 · CHART · TWO BARS PER METRIC", c14, "12px bars at radius 2 on a pearl-warm track, value in mono 13. Before in #D9A55B with #8A5E0E text, after in #2855D8 with #1F43AE text; both always show. Bars grow once with transform (560ms out) when the chart is in view."),
             block("C15 · TIMELINE · TO SCALE", c15, "2013 to 2027 on one axis, ticks at every boundary and years under them. The gap from May 2024 to May 2025 stays empty, and concurrent roles take a second lane. Lit segments follow the selected C7 tile."),
@@ -249,7 +258,7 @@ def components():
         "  }\n"
         "}"
     )
-    return doc("Components", COMP_CSS, body, js, props(1440, 3400))
+    return doc("Components", COMP_CSS, body, js, props(1440, 3840))
 
 
 # ======================================================================= 04 Motion
@@ -262,7 +271,7 @@ MOTION_CSS = [CSS_BASE, CSS_PAGE, CSS_FOCUS, CSS_KEYS, CSS_DASH, CSS_LIFT, CSS_B
 
 def motion():
     dur = [("--dur-instant", "80ms", "Press"), ("--dur-fast", "120ms", "Colour on hover"), ("--dur-base", "200ms", "Hover lift, arrows"),
-           ("--dur-slow", "320ms", "Node states, toggle thumb, pages"), ("--dur-figure", "560ms", "Card rise, chart bars"), ("--dur-step", "3000ms", "One diagram step")]
+           ("--dur-slow", "320ms", "Node states, toggle thumb, pages"), ("--dur-figure", "560ms", "Mark rise, chart bars"), ("--dur-step", "3000ms", "One step or mark")]
     durs = '<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">' + "".join(
         f'<div style="{CARD};gap:4px"><span style="font:400 12px {MONO};color:#56646C">{a}</span><b style="font-size:24px;font-weight:600;letter-spacing:-.02em">{b}</b><span style="font-size:15px;color:#3D4D56">{c}</span></div>' for a, b, c in dur
     ) + "</div>"
@@ -272,15 +281,15 @@ def motion():
     )
     m1 = (
         f'<div style="{CARD}">'
-        f'<div style="display:flex;justify-content:space-between;{SUB}"><span>M1 · THE FIRST SCREEN, 0 TO 6 S</span><span>CARDS RISE 16PX · 560MS · OUT</span></div>'
+        f'<div style="display:flex;justify-content:space-between;{SUB}"><span>M1 · THE FIRST SCREEN, 0 TO 6 S</span><span>MARKS RISE 16PX · 560MS · OUT</span></div>'
         '<div style="position:relative;display:flex;flex-direction:column;gap:8px">'
         f'<div style="position:absolute;top:-4px;bottom:20px;left:172px;right:0;z-index:2;pointer-events:none"><span style="position:absolute;top:0;bottom:0;left:0;width:2px;background:#C2185B;animation:{H("head")}"></span></div>'
         + tl_row("Header and all text", 0, 0.6, "#14232C")
-        + tl_row("Work card 1", 0, 9.3, "#2855D8") + tl_row("Work card 2", 1.3, 9.3, "#2855D8") + tl_row("Work card 3", 2.7, 9.3, "#2855D8")
-        + tl_row("FIG. 0 at rest", 0, 50, "#55697A") + tl_row("FIG. 0 step 1", 50, 50, "#4C7DFF")
+        + tl_row("Map mark 1", 0, 9.3, "#2855D8") + tl_row("Map mark 2", 1.3, 9.3, "#2855D8") + tl_row("Map mark 3", 2.7, 9.3, "#2855D8")
+        + tl_row("FIG. 0 at rest", 0, 50, "#55697A") + tl_row("FIG. 0 mark 1", 50, 50, "#4C7DFF")
         + f'<div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;font:400 11px {MONO};color:#56646C"><span></span><div style="display:flex;justify-content:space-between"><span>0</span><span>1.5</span><span>3</span><span>4.5</span><span>6 S</span></div></div>'
         "</div>"
-        '<span style="font-size:15px;line-height:1.6;color:#3D4D56">Text is there on first paint: nothing a visitor reads waits for motion. Only the three work cards rise, 80ms apart, once. FIG. 0 opens at rest with every step lit, then takes one step every 3 seconds.</span>'
+        '<span style="font-size:15px;line-height:1.6;color:#3D4D56">Text is there on first paint: nothing a visitor reads waits for motion. Only the three map marks rise, 80ms apart, once. FIG. 0 opens at rest with every part lit, then lights one mark every 3 seconds.</span>'
         '<div style="display:flex;align-items:center;gap:16px"><div style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'
         + "".join(f'<div style="height:56px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12);animation:{H(f"r{i}")}"></div>' for i in range(3))
         + f'</div><button type="button" class="btn" onClick="{H("replay")}" style="height:48px;padding:0 24px;border-radius:6px;border:0;background:#2855D8;color:#fff;font-size:15px;font-weight:500">Replay ↻</button></div>'
@@ -296,16 +305,16 @@ def motion():
     )
     m3 = (
         f'<div style="{CARD}">'
-        f'<span style="{SUB}">M3 · WORK CARD AS A TAB (C12)</span>'
-        '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'
+        f'<span style="{SUB}">M3 · THE MAP MARKS IN TURN (C12)</span>'
+        f'<div class="ink" style="{INK};padding:24px"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">'
         + "".join(
-            f'<div style="position:relative;overflow:hidden;padding:16px;border-radius:12px;background:#fff;border:1px solid {H(f"m3.b{i}")}"><span style="position:absolute;left:0;right:0;top:0;height:2px;background:#2855D8;transform-origin:left;transform:scaleX({H(f"m3.s{i}")});transition:{H(f"m3.t{i}")}"></span>'
-            f'<span style="font:400 11px {MONO};color:#56646C">0{i + 1}</span><div style="font-size:14px;font-weight:600;margin-top:4px">{t}</div></div>'
-            for i, t in enumerate(["Coding agent", "MCP server", "Harness"])
+            f'<div style="position:relative;padding-top:16px;display:flex;flex-direction:column;gap:4px"><span style="position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;background:#2B3D47;overflow:hidden"><span style="display:block;height:2px;background:#4C7DFF;transform-origin:left;transform:scaleX({H(f"m3.s{i}")});transition:{H(f"m3.t{i}")}"></span></span>'
+            f'<span style="font:500 11px {MONO};letter-spacing:.08em;color:{H(f"m3.b{i}")}">0{i + 1} · {t}</span></div>'
+            for i, t in enumerate(["THE AGENT", "THE TOOLS", "THE TESTS"])
         )
-        + "</div>"
+        + "</div></div>"
         f'<div style="display:flex;align-items:center;gap:16px"><button type="button" class="btn" onClick="{H("m3Play")}" style="height:48px;padding:0 24px;border-radius:6px;border:0;background:#2855D8;color:#fff;font-size:15px;font-weight:500">{H("m3Label")}</button>'
-        '<span style="font-size:15px;line-height:1.6;color:#3D4D56">The bar fills with transform, linear over each 3-second step, and jumps back without animating. Hover a card to select it.</span></div>'
+        '<span style="font-size:15px;line-height:1.6;color:#3D4D56">The bar of each mark fills with transform, linear over its 3 seconds, and jumps back without animating. Hover or focus a mark to select it.</span></div>'
         "</div>"
     )
     m4 = (
@@ -322,7 +331,7 @@ def motion():
         '<div style="display:flex;gap:16px;align-items:center">'
         f'<div class="lift" style="flex:1;padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(20,35,44,.12)"><span style="font:400 11px {MONO};color:#56646C">HOVER ME</span><div style="font-size:15px;font-weight:600;margin-top:4px">The hosted MCP server, rebuilt</div></div>'
         '<button type="button" class="btn" style="height:48px;padding:0 24px;border-radius:6px;border:0;background:#2855D8;color:#fff;font-size:15px;font-weight:500">Press me</button></div>'
-        '<span style="font-size:15px;line-height:1.6;color:#3D4D56">Lift 3px with e1 in 200ms on the standard curve; the border does not change, so a selected card keeps its cobalt. Press: 1px down and .98 in 80ms.</span>'
+        '<span style="font-size:15px;line-height:1.6;color:#3D4D56">Lift 3px with e1 in 200ms on the standard curve; the border does not change, so a selected tile keeps its cobalt. Press: 1px down and .98 in 80ms.</span>'
         "</div>"
     )
     model = lambda t, s: f'<div style="flex:1;padding:16px;border-radius:8px;border:1px solid #3A4E59;background:#16252E;color:#C9D3D8"><b style="font-weight:600;font-size:15px;color:#E6ECEF">{t}</b><div style="font:400 11px/1.5 {MONO};color:#8FA1AB;margin-top:4px">{s}</div></div>'
@@ -333,7 +342,7 @@ def motion():
         f'<div class="ink" style="{INK};flex-direction:row;align-items:center;gap:8px;padding:24px">'
         + model("At rest", "every step lit, summary caption") + arr + model("60% in view", "once per visit") + arr + model("Plays once", "3 s a step, controls live") + arr + model("Back at rest", "Play replays")
         + "</div>"
-        '<span style="font-size:15px;line-height:1.6;color:#3D4D56">FIG. 0 in the hero is the one exception and the only autoplay: it loops one system, 3 seconds a step, and stops on hover, on focus, under half in view, in a hidden tab, and with its own Pause button. Under reduced motion nothing starts by itself; every figure shows its rest state and keeps its controls.</span>'
+        '<span style="font-size:15px;line-height:1.6;color:#3D4D56">FIG. 0 in the hero is the one exception and the only autoplay: it lights the mark of each system for 3 seconds, then rests a beat, and stops on hover, on focus, under half in view, in a hidden tab, and with its own Pause button. Under reduced motion nothing starts by itself; every figure shows its rest state and keeps its controls.</span>'
         "</div>"
     )
     curve = lambda name, d, use: (
@@ -353,7 +362,7 @@ def motion():
         "<span>• Animate transform, opacity and colour. Two named exceptions: the active edge's dash, and the active node's ring. No blur, no width or left, no layout shift; space for results is reserved.</span>"
         "<span>• One autoplay per page, FIG. 0, with a visible Pause. Every other figure plays once in view and has Play, previous, next and step bars.</span>"
         "<span>• Loops: the live dot and the active edge, only while a figure plays. A paused dot is still.</span>"
-        "<span>• Entrances play once and only for the three work cards. No parallax, scroll-jacking, pinning, typing effects or count-ups.</span>"
+        "<span>• Entrances play once and only for the three map marks. No parallax, scroll-jacking, pinning, typing effects or count-ups.</span>"
         "<span>• Reduced motion: no timers, no entrances, colour changes in 120ms, every control stays.</span>"
         "</div></div>"
     )
@@ -377,7 +386,7 @@ def motion():
         + JS_HELPERS
         + "    const m2 = flow(s.m2 >= 3 ? 6 : s.m2, s.m2p);\n"
         "    const m2c = ['A request arrives.', 'The agent works in the sandbox.', 'A second model reviews the diff.'];\n"
-        "    const cardS = (i) => (i === s.m3 ? (s.m3k + 1) / 4 : 0);\n"
+        "    const on = (i) => s.m3p && i === s.m3k;\n"
         "    const a = s.after;\n"
         "    return {\n"
         "      replay: () => this.setState({ k: s.k + 1 }),\n"
@@ -387,9 +396,9 @@ def motion():
         "      m2Label: s.m2p ? 'Playing' : 'Play',\n"
         "      m2Cap: s.m2 >= 3 ? 'At rest: every step lit.' : m2c[s.m2],\n"
         "      m2Play: () => { if (this.state.m2p) return; this.setState({ m2: 0, m2p: true }); this.run('m2', 3, () => this.setState({ m2: 3, m2p: false })); },\n"
-        "      m3: { b0: s.m3 === 0 ? 'rgba(40,85,216,.45)' : 'rgba(20,35,44,.12)', b1: s.m3 === 1 ? 'rgba(40,85,216,.45)' : 'rgba(20,35,44,.12)', b2: s.m3 === 2 ? 'rgba(40,85,216,.45)' : 'rgba(20,35,44,.12)',\n"
-        "        s0: String(cardS(0)), s1: String(cardS(1)), s2: String(cardS(2)),\n"
-        "        t0: s.m3 === 0 && s.m3p && s.m3k > 0 ? 'transform 3000ms linear' : 'none', t1: s.m3 === 1 && s.m3p && s.m3k > 0 ? 'transform 3000ms linear' : 'none', t2: s.m3 === 2 && s.m3p && s.m3k > 0 ? 'transform 3000ms linear' : 'none' },\n"
+        "      m3: { b0: on(0) ? '#9DB6FF' : '#8FA1AB', b1: on(1) ? '#9DB6FF' : '#8FA1AB', b2: on(2) ? '#9DB6FF' : '#8FA1AB',\n"
+        "        s0: on(0) ? '1' : '0', s1: on(1) ? '1' : '0', s2: on(2) ? '1' : '0',\n"
+        "        t0: on(0) ? 'transform 3000ms linear' : 'none', t1: on(1) ? 'transform 3000ms linear' : 'none', t2: on(2) ? 'transform 3000ms linear' : 'none' },\n"
         "      m3Label: s.m3p ? 'Playing' : 'Play',\n"
         "      m3Play: () => { if (this.state.m3p) return; this.setState({ m3k: 0, m3p: true }); this.run('m3k', 3, () => this.setState({ m3k: 3, m3p: false })); },\n"
         "      m4: { thumb: a ? 'translateX(100%)' : 'translateX(0)', bChecked: a ? 'false' : 'true', aChecked: a ? 'true' : 'false', bC: a ? '#8FA1AB' : '#FFFFFF', aC: a ? '#FFFFFF' : '#8FA1AB', showBefore: () => this.setState({ after: false }), showAfter: () => this.setState({ after: true }) },\n"
@@ -407,6 +416,7 @@ DIAG_CSS = [CSS_BASE, CSS_PAGE, CSS_FOCUS, CSS_KEYS, CSS_DASH, CSS_CTL, CSS_BAR,
 
 
 def diagrams():
+    from homepage import map_fig, map_fig_v
     def form_row(k, F, label, html, desc, n):
         compact = (
             '<div class="ink" style="background:#0E1A21;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:24px;color:#E6ECEF">'
@@ -447,7 +457,7 @@ def diagrams():
                 ("From the code", "Every node and arrow matches how the system works, and every word lives in site.ts."),
                 ("One active step", "Cobalt marks the active step only. At rest every step is lit; while playing, done steps stay lit and upcoming ones dim."),
                 ("Orthogonal, on a grid", "Three columns with 48px gutters (24 compact). 8px node radius, 2px edges, 7px heads, labels in mono 11 beside their edge."),
-                ("Three forms and a chart", "Flow, before and after, and loop, each at two widths, plus the C14 chart. Nothing else is drawn."),
+                ("A map, three forms, a chart", "The path map in the hero; flow, before and after, and loop, each at two widths; the C14 chart. Nothing else is drawn."),
             ]
         )
         + "</div>"
@@ -463,9 +473,12 @@ def diagrams():
         "</div></div></div>"
     )
     body = (
-        f'<div class="pg" style="{BOARD};gap:48px;min-height:3300px">'
-        + intro("05 · DIAGRAMS", "Three forms, each a system you can step through.", "Drawn from the code, set on ink, played one step at a time. Each form is drawn at the record width and at the compact width the hero and phones use, from the same markup the screens use. Press Play, or pick a step.")
+        f'<div class="pg" style="{BOARD};gap:48px;min-height:4080px">'
+        + intro("05 · DIAGRAMS", "A map of the path, then three systems you can step through.", "Set on ink, played one step at a time. FIG. 0 places the three systems on one agent's path; each form below draws one of them from its code, at the record width and at the compact width phones use. Press Play, or pick a step.")
         + principles + legend
+        + block("FIG. 0 · THE PATH MAP (C17) · WIDE, AND UNDER 760PX OF FIGURE WIDTH", '<div style="display:grid;grid-template-columns:minmax(0,1fr) 358px;gap:24px;align-items:start">'
+                f'<div class="ink fig" style="{INK};padding:32px">{map_fig(0)}</div><div class="ink fig" style="{INK};padding:16px">{map_fig_v(0)}</div></div>'
+                f'<span style="font-size:15px;line-height:1.6;color:#3D4D56;max-width:72ch">A generic path, not a call graph: the three systems do not call each other. Mark 01 lights the request and the agent, 02 the tool call and the tools, 03 the whole path with its zone; then every part rests lit for a beat. Node sublines stay at compact width.</span>')
         + block("FORM 1 · FLOW · THE CODING AGENT", form_row("a", "ga", "FIG. 1 · INSIDE THE CODING AGENT", flow_html("ga"), FLOW_DESC, 6))
         + block("FORM 2 · BEFORE AND AFTER · THE HOSTED MCP SERVER", form_row("b", "gb", "FIG. 2 · THE HOSTED MCP SERVER", ba_html("gb"), BA_DESC, 3))
         + block("FORM 3 · LOOP · THE HARNESS", form_row("c", "gc", "FIG. 3 · INSIDE THE HARNESS", loop_html("gc"), LOOP_DESC, 6))
@@ -495,7 +508,7 @@ def diagrams():
         "  }\n"
         "}"
     )
-    return doc("Diagram language", DIAG_CSS, body, js, props(1440, 3300))
+    return doc("Diagram language", DIAG_CSS, body, js, props(1440, 4080))
 
 
 if __name__ == "__main__":

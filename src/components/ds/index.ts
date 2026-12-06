@@ -7,7 +7,7 @@ export { Background } from "./Background";
 export { BeforeAfterChart, MeasuresChart } from "./Charts";
 export { DocumentPages, type DocumentPage } from "./DocumentPages";
 export { BeforeAfterForm, FlowForm, LoopForm } from "./forms";
-export { HeroFigure } from "./HeroFigure";
+export { PathMap } from "./PathMap";
 export { FigurePlayer } from "./Player";
 export {
   ArrowLink,
@@ -15,6 +15,7 @@ export {
   Chips,
   EvidenceRow,
   LinkRow,
+  PathMark,
   Section,
   SectionHead,
   Status,

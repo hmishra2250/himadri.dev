@@ -1,4 +1,7 @@
-"""06 Home and 09 Home on a phone: one markup, two board widths."""
+"""Parts shared by the screens: status, chips, section heads, the timeline and the tiles.
+
+build() drew the first Home board (06 and 09 until 6 December 2026); homepage.py draws them now.
+"""
 import json
 from common import *
 
@@ -412,10 +415,3 @@ def build(P, preview_w, preview_h, fold, fold_label, title):
     props = J({"showSpecs": {"editor": "boolean", "default": False, "section": "Review"}, "$preview": {"width": preview_w, "height": preview_h}})
     return doc(title, CSS, body, js, props)
 
-
-if __name__ == "__main__":
-    import sys
-    out = sys.argv[1]
-    open(out + "/Home.dc.html", "w").write(build("h06", 1440, 6600, 790, "FOLD · 1440 × 790", "Home"))
-    open(out + "/Mobile.dc.html", "w").write(build("h09", 390, 12400, 700, "FOLD · 390 × 700", "Home on a phone"))
-    print("ok")

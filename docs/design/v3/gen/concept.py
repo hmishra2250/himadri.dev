@@ -83,8 +83,8 @@ def main():
             ("Type", "IBM Plex Sans 400 headings", "Geist 600, tight tracking; Geist Mono for data. Eleven sizes."),
             ("Surfaces", "Pearl only, light only", "Pearl for reading, ink panels for systems"),
             ("Corners, depth", "Square, no shadows", "Radii 2 to 12; one elevation, on hover"),
-            ("Motion", "Colour fades only", "Hover lift, three card entrances, figures that play step by step; one autoplay, in the hero"),
-            ("Layout", "One 1080px column of rows", "1200px, 12 columns; work cards that steer the hero figure, then records"),
+            ("Motion", "Colour fades only", "Hover lift, three mark entrances, figures that play step by step; one autoplay, the map in the hero"),
+            ("Layout", "One 1080px column of rows", "1200px, 12 columns; a map of the three systems, then a record for each"),
             ("Pages", "Home and resume", "Home and resume; three case pages proposed"),
         ], 160)
         + "</div>"
@@ -145,7 +145,7 @@ def workflow():
         f'<div style="{KICK}">THE JOURNEY</div>'
         '<div class="ink" style="background:#0E1A21;border-radius:12px;padding:24px;display:flex;align-items:stretch;gap:8px">'
         + step("0 TO 5 S", "Land", "Name, statement, portrait. Text paints first; nothing waits on motion.") + arr
-        + step("5 TO 30 S", "Scan", "Proof line, the hero figure and three work cards above the fold.") + arr
+        + step("5 TO 30 S", "Scan", "The statement, the map and its three marks above the fold.") + arr
         + step("30 S TO 2 MIN", "Watch it run", "A record's figure plays once as it comes into view. The peak of the visit.", True) + arr
         + step("2 TO 5 MIN", "Verify", "Evidence chips open the pull request, repository or resume line.") + arr
         + step("THE END", "Go further", "Resume, Agent Experience, GitHub, LinkedIn, X.")
@@ -153,7 +153,7 @@ def workflow():
     )
     tree = [
         ("/", "home", None),
-        ("├ hero · statement, proof line, FIG. 0, 3 work cards", None, 1),
+        ("├ hero · statement, one line, FIG. 0 map, 3 marks", None, 1),
         ("├ 01 selected work · 3 records with figures, also", None, 1),
         ("├ 02 background · timeline to scale, 6 tiles", None, 1),
         ("├ 03 writing · Agent Experience, 3 guides", None, 1),
@@ -178,14 +178,14 @@ def workflow():
         + table(["PRINCIPLE", "RULE ON THE SITE"], [
             ("First impression", "Judged in about 50 ms. The first screen fits 1440 by 790 with one clear statement, and paints without layout shift."),
             ("Serial position", "Readers remember the first and last items. The coding agent leads; the page ends on the closing block, not a footer of noise."),
-            ("Von Restorff", "One cobalt element per view: the active step of a figure, the one filled button, the selected work card. The HM mark and the scroll bar are graphite."),
-            ("Hick's law", "One primary action in the hero. Three work cards, not six. The header carries three anchors and Resume; the places to go further sit in the closing block."),
+            ("Von Restorff", "One cobalt element per view: the active step of a figure, the one filled button, the selected map mark. The HM mark and the scroll bar are graphite."),
+            ("Hick's law", "One primary action in the hero. Three marks on one map, not six cards. The header carries three anchors and Resume; the places to go further sit in the closing block."),
             ("Peak-end rule", "A figure playing is the peak; the closing block (resume and links on ink) is a deliberate end."),
             ("Goal gradient", "A 2px graphite bar under the header fills with scroll depth, so the end of the page always feels close."),
             ("Reading pace", "A caption stays at least 3 seconds. Hero captions run about six words, so each is read before the step changes, and any figure can be paused."),
             ("Doherty threshold", "Every hover answers within 120 ms; nothing a visitor reads waits on motion."),
             ("Credibility", "Specifics beat adjectives: numbers with what was measured, and a link beside every claim."),
-            ("Fitts's law", "Whole cards are targets; every control is at least 44 px, chips and step bars included."),
+            ("Fitts's law", "Whole marks and cards are targets; every control is at least 44 px, chips and step bars included."),
         ], 200)
         + "</div>"
     )
@@ -193,7 +193,7 @@ def workflow():
         f'<div class="pg" style="{BOARD};gap:64px;min-height:2000px">'
         + intro("01 · WORKFLOW", "Who comes, what they need, and in what order.", "Three kinds of visitor, one page that serves all three. The first screen answers the 30-second question; everything below rewards the reader who stays.")
         + '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">'
-        + visitor("VISITOR A", "30 SECONDS", "Founder or engineering lead", "Wants to know what Himadri builds and whether it is real. Reads the h1, the proof line and the three work cards, then leaves or opens one.", "HERO, WORK CARDS")
+        + visitor("VISITOR A", "30 SECONDS", "Founder or engineering lead", "Wants to know what Himadri builds and whether it is real. Reads the h1, the map and its three marks, then leaves or opens one.", "HERO, MAP MARKS")
         + visitor("VISITOR B", "5 MINUTES", "Engineer checking the depth", "Wants to see how a system works and judge the decisions. Steps through a figure, reads the record, opens the pull requests.", "FIGURES, RECORDS, PULL REQUESTS")
         + visitor("VISITOR C", "2 CLICKS", "Someone who needs the resume", "Wants the PDF and the timeline. The header Resume button is on every screen; the page opens on the one-pager with the download.", "HEADER, /RESUME")
         + "</div>"
