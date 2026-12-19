@@ -127,7 +127,7 @@ export function FigurePlayer(props: Figure) {
           </span>
         )}
       </div>
-      <div ref={ref} className="hm-fig" role="img" aria-label={diagram.desc}>
+      <div ref={ref} className="hm-fig">
         {props.kind === "flow" ? (
           <FlowForm diagram={props.diagram} k={k} playing={playing} />
         ) : props.kind === "loop" ? (

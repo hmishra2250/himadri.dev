@@ -14,24 +14,25 @@ export type RouteSeo = {
 
 const routeSeoData = {
   "/": {
-    title: "Himadri Mishra | AI Engineer: Agents, MCP Servers, CLIs and SDKs",
+    title:
+      "Himadri Mishra | AI Engineer | Agents, Evaluation and Developer Tools",
     description:
-      "I build AI products at Mudita Studios and work on Agent Experience in the open: agents, MCP servers, CLIs and SDKs.",
+      "I lead product engineering across the AI portfolio at Mudita Studios. Previously, I led Agent Experience research and engineering at Firecrawl.",
     canonicalPath: "/",
     openGraphTitle: "Himadri Mishra | AI Engineer",
     openGraphDescription:
-      "What I work on now, the Agent Experience programme I ran at Firecrawl with its merged pull requests, and the production ML before that.",
-    lastModified: "2026-10-12",
+      "I build agents. Then I try to break them. Explore the AI products I lead at Mudita Studios and my Agent Experience work.",
+    lastModified: "2026-12-20",
   },
   "/resume": {
     title: "Resume",
     description:
-      "Read or download the resume for Himadri Mishra, AI engineer: agents, MCP servers, CLIs and SDKs, and production ML before that.",
+      "Download the one-page resume or full CV for Himadri Mishra. Work includes agent evaluation, developer tools and production machine learning.",
     canonicalPath: "/resume",
     openGraphTitle: "Resume | Himadri Mishra",
     openGraphDescription:
-      "Read or download the resume for Himadri Mishra, AI engineer: agents, MCP servers, CLIs and SDKs.",
-    lastModified: "2026-10-12",
+      "AI engineering at Mudita Studios, Firecrawl and Knit, with earlier work in search and computer vision.",
+    lastModified: "2026-12-20",
   },
 } satisfies Record<string, Omit<RouteSeo, "path">>;
 

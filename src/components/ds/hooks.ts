@@ -24,20 +24,6 @@ export function useReducedMotion() {
   );
 }
 
-function subscribeVisibility(callback: () => void) {
-  document.addEventListener("visibilitychange", callback);
-  return () => document.removeEventListener("visibilitychange", callback);
-}
-
-/** True while the tab is hidden. False on the server. */
-export function useDocumentHidden() {
-  return useSyncExternalStore(
-    subscribeVisibility,
-    () => document.hidden,
-    () => false,
-  );
-}
-
 /**
  * Calls `onChange` with the share of `ref` in view, at `threshold`.
  * Does nothing where IntersectionObserver is missing.

@@ -47,6 +47,8 @@ export default function ResumePage() {
         <div className="hm-resume-grid">
           <DocumentPages
             label={resumeDocument.label}
+            href={resumeDocument.pdf}
+            preview={resumePage.preview}
             pages={resumeDocument.pages}
           />
           <aside className="hm-glance">

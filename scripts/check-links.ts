@@ -48,7 +48,7 @@ for (const page of pages) {
     }
     const [path, fragment] = href.split("#");
     const target = path || "/";
-    const isAsset = /\.(pdf|png)$/.test(target);
+    const isAsset = /\.(pdf|png|svg)$/.test(target);
     if (isAsset) {
       if (!existsSync(join(process.cwd(), "public", target))) {
         errors.push(`${page.path}: link to missing file ${href}`);

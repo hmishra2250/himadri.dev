@@ -11,8 +11,8 @@ v2 (`design-system/tokens`, `components`, `ui_kits`) is the previous system; the
 
 ## Principles
 
-- One reading path: the statement and the map of the three systems, a record for each, background, writing, side projects, one closing action. One primary button per screen.
-- Show the system, then the proof. FIG. 0 places each system on one agent's path; each record opens with that map in miniature, its text in 4 columns and its figure in 8 (the middle record flipped), and every number sits next to the pull request or resume line that backs it.
+- The opening pairs a short bio and the Breakpoint cube with three project previews. Each preview leads directly to its case study.
+- Keep evidence with each claim. Use four columns for text and eight for the figure. Reverse the order for the middle record.
 - Pearl page, graphite text, one cobalt accent for action and the active step. Amber marks only the "before" state; green marks only merged pull requests and a running figure.
 - Geist for text, Geist Mono for labels, dates, figures and step names.
 - Motion explains, never decorates. Only transform, opacity and colour animate (the active edge dash and node ring are the two exceptions). Under reduced motion nothing moves on its own.
@@ -33,35 +33,37 @@ v2 (`design-system/tokens`, `components`, `ui_kits`) is the previous system; the
 
 | Id  | Component                | Classes                                                                        | React                                       |
 | --- | ------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------- |
-| C1  | Header                   | `hm-header`, `hm-mark`, `hm-anchors`, `hm-quiet`, `hm-progress`                 | `SiteHeader`                                |
+| C1  | Header                   | `hm-header`, `hm-byline`, `hm-anchors`, `hm-quiet`, `hm-progress`                 | `SiteHeader`                                |
 | C2  | Button and arrow link    | `hm-btn`, `hm-btn--bright`, `hm-arrow-link`                                    | `ArrowLink`                                 |
 | C3  | Evidence chip            | `hm-chips`, `hm-chip`, `hm-chip-face`, `hm-chip-merged`                        | `Chip`, `Chips`                             |
 | C4  | Status                   | `hm-status[data-kind]`, `hm-status-dot`                                        | `Status`                                    |
 | C5  | Figure panel and player  | `hm-panel`, `hm-panel-head`, `hm-fig`, `hm-player`, `hm-ctl`, `hm-steps`, `hm-caption`, `hm-live` | `FigurePlayer`                |
-| C6  | Diagram forms            | `hm-flow`, `hm-loop`, `hm-ba`, `hm-nd[data-state]`, `hm-edge[data-state]`, `hm-zone`, `hm-ml` | `FlowForm`, `LoopForm`, `BeforeAfterForm` |
+| C6  | Diagram forms            | `hm-drawing`, `hm-stage[data-state]`, `hm-route`, `hm-enclosure` | `FlowForm`, `LoopForm`, `BeforeAfterForm` |
 | C7  | Capability tiles         | `hm-tiles`, `hm-tile[aria-pressed]`                                            | `Background`                                |
 | C8  | Rows                     | `hm-rows`, `hm-row`, `hm-row--link`, `hm-row--writing`, `hm-row-end`           | `LinkRow`, `EvidenceRow`                    |
 | C9  | Section head             | `hm-section`, `hm-section-bar`, `hm-section-index`                             | `Section`, `SectionHead`                    |
 | C10 | Closing block            | `hm-closing`, `hm-ink-links`                                                   | page                                        |
 | C11 | Before and after toggle  | `hm-toggle[data-after]`, `hm-toggle-thumb`                                     | `FigurePlayer`                              |
-| C12 | Map marks                | `hm-legend`, `hm-legend-item[data-selected]`, `hm-legend-bar[data-run]`       | `PathMap`                                   |
+| C12 | Selected work | `hm-selected`, `hm-stories`, `hm-story` | Home and WorkGlyph |
 | C13 | Record                   | `hm-records`, `hm-record`, `hm-record--flip`, `hm-record-text`, `hm-record-figure` | page                                    |
 | C14 | Charts                   | `hm-chart`, `hm-metric`, `hm-bar-row`, `hm-bar`, `hm-bar-value`                | `BeforeAfterChart`, `MeasuresChart`         |
-| C15 | Timeline                 | `hm-timeline`, `hm-tl-row`, `hm-seg[data-lit]`, `hm-tick`, `hm-year`           | `Background`                                |
-| C16 | Identity                 | `hm-identity`                                                                  | page                                        |
-| C17 | Path map (FIG. 0)        | `hm-map`, `hm-map-zone`, `hm-pin[data-on]`, `hm-map-edge`, `hm-map-line`, `hm-map-tests` | `PathMap`                      |
-| C18 | Chapter mark             | `hm-chapter`, `hm-zoom`, `hm-zoom-box[data-on]`, `hm-zoom-zone`                | `PathMark`                                  |
+| C15 | Timeline                 | `hm-timeline`, `hm-tl-role`, `hm-seg[data-lit]`, `hm-tl-grid`, `hm-year`           | `Background`                                |
+| C16 | Identity | `hm-byline` | SiteHeader |
+| C17 | Introduction | `hm-opening`, `hm-introduction`, `hm-art`, `hm-statement`, `hm-intro-links` | Home |
+| C18 | Chapter label | `hm-chapter` | Record |
 
-Home hero: `hm-hero`, `hm-hero-row` (identity, the context line, the button). Resume page: `hm-resume`, `hm-doc` (`DocumentPages`), `hm-glance`, `hm-roles`, and the card back to Home, `hm-card` and `hm-card-line`.
+The portrait and name link home. The opening shows the headline and short bio beside the approved mint cube. On laptop screens, check that all three previews fit. On phones they stack after the introduction. The résumé preview preserves the document aspect ratio and links to the full-size PDF.
 
 ## Play model
 
 - Every figure rests with all steps lit, so a reader who never presses anything sees the whole system.
 - FIG. 1 to 3 play once when 60% of the figure is in view, then return to rest. Play, previous, next and the step bars work at any time; the caption is announced politely when a reader steps.
-- FIG. 0 in the hero, the path map, is the only loop. It opens at rest with every part lit, then lights one system's mark for 3 seconds at a time (the agent, the tools, then the whole path for the tests) and rests a beat before it starts again. It pauses on hover (mouse only), on focus, when under half in view, in a hidden tab, and with its own Pause button. Under reduced motion it starts paused.
-- Hovering or focusing a map mark selects that system on the map; the mark's bar fills over its 3 seconds and never runs backwards. The three marks are the only entrance animation: they rise once, 80ms apart.
 - Charts show full without JavaScript; with it, bars that start off screen grow once when they come into view.
 
 ## Diagrams
 
-Draw a system from its code, not from memory: every node and arrow must match how it works, and every word lives in `src/content/site.ts`. FIG. 0 is the one exception: a generic path (person, agent, tools, product) that places the three systems, and it must not suggest they call each other; under 760px of figure width it runs top to bottom. The three forms are a U-shaped flow (the coding agent), a before-and-after pair (the hosted MCP server) and a clockwise loop (the harness). Under 480px of figure width the forms go compact: secondary labels marked `hm-wide` hide, and node sublines hide unless marked `hm-keep`.
+Verify the three diagrams against the systems they describe. Keep labels and captions in `src/content/site.ts`. Visitors see each diagram inside its case study.
+
+FIG. 1 shows the credential boundary and separates the model review from independent checks. FIG. 2 compares the two connection designs with aligned clients and distinct endpoint routes. FIG. 3 distinguishes the return path from separate search checks. The wide and compact SVG views share their data, step state and controls. Below 552px of figure width, the workflow runs vertically, the comparison narrows and the loop uses two columns. Retain every label in both layouts. Use a unique title, description and marker IDs per projection.
+
+C14 uses bars for measured quantities and a text result for equivalence within a margin. C15 gives each role a row on one proportional time axis. Test 320px screens for collisions and 1440 by 790 for first-screen fit.

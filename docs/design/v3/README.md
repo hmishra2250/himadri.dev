@@ -32,9 +32,11 @@ The independent review of 6 December found that Home's first screen fits a 1440x
 
 The live site matched the first Home board almost line for line, and the owner judged both it and its words short of the system. Two rounds of directions followed (commits e1c70c9 and 26fd84c, both in this folder's git history); the owner chose direction B, the map. Boards 06 and 09 now draw it (`gen/homepage.py`):
 
-- The statement names what the map shows: "I build agents, the tools they call, and the tests that check both." One line of context follows; the proof line and the card blurbs are gone.
+- The current statement is "I build agents. Then I try to break them." The sentence break and decorative mint Breakpoint cube carry the approved identity. One line of context follows; the proof line and the card blurbs are gone.
 - FIG. 0 is a new figure, C17: the path from a person through an agent to its tools and the product, with each system pinned where it sits. It is the only loop. Its three marks, C12, replace the work cards.
 - Each record opens with the map in miniature (C18) and is titled by its part: the agent, the tools, the tests. Records split 4 and 8 columns, the middle one flipped, with the chart in the text column.
 - The "Also" rows, two capability tiles and the writing section's link list are gone; the first screen carries 130 words and the page 778, counted on the board (the old Home board: 227 and 1,003).
 
-The site follows these boards from the same date.
+## Selected work (20 December 2026)
+
+The December 6 boards above document the earlier map design. The approved homepage puts the name and portrait in the header, the Breakpoint cube next to the introduction and three linked project previews below it. Interactive diagrams now appear inside the case studies. See `design-system/v3/readme.md` for the current components and responsive checks.

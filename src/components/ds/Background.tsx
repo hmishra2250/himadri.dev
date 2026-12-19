@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import type { Area, Role } from "@/content/site";
 
 /**
@@ -30,6 +30,7 @@ export function Background({
   areasLabel?: string;
 }) {
   const [selected, setSelected] = useState(0);
+  const timelineId = useId();
   const lit = new Set(areas[selected]?.roles ?? []);
   const span = axis.to - axis.from;
   const x = (year: number) => ((year - axis.from) / span) * 100;
@@ -43,63 +44,15 @@ export function Background({
     ...(width === undefined ? {} : { width: `${width}%` }),
   });
 
-  const main = roles
-    .map((role, i) => ({ role, i, ...place(role) }))
-    .filter(({ role }) => role.lane === 0);
-  const lane = roles
-    .map((role, i) => ({ role, i, ...place(role) }))
-    .filter(({ role }) => role.lane === 1);
-  const ongoing = main.find(({ role }) => !role.to);
-  const ticks = [...new Set(roles.map((role) => x(at(role.from))))];
-
   return (
     <div className="hm-background">
-      <div className="hm-timeline" role="img" aria-label={timelineDesc}>
-        <div className="hm-tl-row hm-tl-row--label">
-          {ongoing ? (
-            <span className="hm-ml hm-tl-note" style={{ right: 0 }}>
-              {ongoing.role.name} ↓
-            </span>
-          ) : null}
-        </div>
-        <div className="hm-tl-row hm-tl-row--main">
-          <span className="hm-tl-track" aria-hidden="true" />
-          {main.map(({ role, i, left, width }) => (
-            <span
-              key={role.name}
-              className="hm-seg"
-              data-lit={lit.has(i) ? "" : undefined}
-              style={position(left, width)}
-            >
-              {role.to ? (
-                <span className={width < 10 ? "hm-tl-wide" : undefined}>
-                  {role.short ?? role.name}
-                </span>
-              ) : null}
-            </span>
-          ))}
-        </div>
-        <div className="hm-tl-row hm-tl-row--lane">
-          {lane.map(({ role, i, left, width }) => (
-            <span key={role.name}>
-              <span
-                className="hm-seg hm-seg--thin"
-                data-lit={lit.has(i) ? "" : undefined}
-                style={position(left, width)}
-              />
-              <span
-                className="hm-ml hm-tl-note"
-                style={{ right: `calc(${100 - left}% + 8px)` }}
-              >
-                {role.name} →
-              </span>
-            </span>
-          ))}
-        </div>
-        <div className="hm-tl-row hm-tl-row--axis" aria-hidden="true">
-          {ticks.map((tick) => (
-            <span key={tick} className="hm-tick" style={position(tick)} />
-          ))}
+      <div
+        className="hm-timeline"
+        id={timelineId}
+        role="img"
+        aria-label={timelineDesc}
+      >
+        <div className="hm-tl-axis" aria-hidden="true">
           {axis.ticks.map((year, i) => (
             <span
               key={year}
@@ -110,6 +63,34 @@ export function Background({
             </span>
           ))}
         </div>
+        {roles.map((role, i) => {
+          const { left, width } = place(role);
+          return (
+            <div
+              key={role.name}
+              className="hm-tl-role"
+              data-lit={lit.has(i) ? "" : undefined}
+              aria-hidden="true"
+              title={`${role.name} · ${role.from}${role.to ? " to " + role.to : " →"}`}
+            >
+              <span className="hm-tl-name">{role.name}</span>
+              <span className="hm-tl-plot">
+                {axis.ticks.map((year) => (
+                  <span
+                    key={year}
+                    className="hm-tl-grid"
+                    style={position(x(year))}
+                  />
+                ))}
+                <span
+                  className="hm-seg"
+                  data-lit={lit.has(i) ? "" : undefined}
+                  style={position(left, width)}
+                />
+              </span>
+            </div>
+          );
+        })}
       </div>
       <div className="hm-background-areas">
         {areasLabel ? (
@@ -122,6 +103,7 @@ export function Background({
               type="button"
               className="hm-tile hm-lift"
               aria-pressed={i === selected}
+              aria-controls={timelineId}
               onClick={() => setSelected(i)}
             >
               <span className="hm-label">{area.label}</span>

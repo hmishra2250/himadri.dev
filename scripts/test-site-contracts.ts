@@ -88,9 +88,9 @@ for (const [text, reason] of mustFail) {
   );
 }
 const mustPass = [
-  "I build agents, the tools they call, and the tests that check both.",
-  "Agent discovery rate, 158-run experiment",
-  "cut report turnaround from 2-3 days to under an hour.",
+  "I build agents. Then I try to break them.",
+  "Paper-index reach rose from 0% to 100% in controlled biomedical runs.",
+  "Cut report turnaround from days to minutes.",
 ];
 for (const text of mustPass) {
   assert(

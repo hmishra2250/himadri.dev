@@ -1,28 +1,29 @@
+import Image from "next/image";
 import Link from "next/link";
 import { hero, sections } from "@/content/site";
 import { navRoutes } from "@/lib/routes";
 
-/**
- * C1: opaque pearl on a hairline, no blur. The graphite HM mark goes home,
- * three anchors reach the home sections, the quiet Resume button reaches
- * the manifest's nav route, and a 2px graphite bar tracks scroll depth.
- */
 export function SiteHeader() {
   return (
     <header className="hm-header">
       <div className="hm-wrap hm-header-inner">
-        <div className="hm-header-start">
-          <Link href="/" className="hm-mark" aria-label={`${hero.name}, home`}>
-            <span aria-hidden="true">HM</span>
-          </Link>
-          <nav className="hm-anchors" aria-label="Sections">
-            {sections.slice(0, 3).map((section) => (
-              <a key={section.id} className="hm-quiet" href={`/#${section.id}`}>
-                {section.label}
-              </a>
-            ))}
-          </nav>
-        </div>
+        <Link href="/" className="hm-byline" aria-label={`${hero.name}, home`}>
+          <Image
+            src="/images/himadri-portrait.png"
+            width={80}
+            height={80}
+            alt=""
+            priority
+          />
+          {hero.name}
+        </Link>
+        <nav className="hm-anchors" aria-label="Sections">
+          {sections.slice(0, 3).map((section) => (
+            <a key={section.id} className="hm-quiet" href={`/#${section.id}`}>
+              {section.label}
+            </a>
+          ))}
+        </nav>
         <nav aria-label="Pages">
           {navRoutes.map((route) => (
             <Link

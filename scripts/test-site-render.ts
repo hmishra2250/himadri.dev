@@ -52,19 +52,91 @@ for (const record of [work.featured, work.mcp, work.harness]) {
     assert(home.text.includes(point), `record point missing: ${point}`);
   }
 }
-// FIG. 0: each mark names its system and links to its record, which opens
-// with the same label
-for (const mark of hero.map.marks) {
-  assert(home.text.includes(mark.title), `map mark missing: ${mark.title}`);
-  assert(home.hrefs.includes(mark.href), `map mark link missing: ${mark.href}`);
+assert(
+  home.text.includes("evidence for each requirement") &&
+    home.text.includes("workflow automation platform") &&
+    home.text.includes("interview") &&
+    home.text.includes("lead delivery across our products") &&
+    !home.text.includes("production release") &&
+    !home.text.includes("controlled routing trials"),
+  "portfolio should distinguish role scope from outcomes for customers and engineers",
+);
+// Percentage outcomes identify what changed and keep discovery distinct from use.
+assert(
+  home.text.includes("owned Agent Experience") &&
+    home.text.includes(
+      "discovered the product, chose it and completed the task",
+    ),
+  "programme scope must distinguish discovery, choice and successful use",
+);
+assert(
+  home.text.includes("50% fewer") &&
+    home.text.includes("predefined equivalence margin"),
+  "metadata saving must retain its task-success qualification",
+);
+assert(
+  home.text.includes("Paper-index reach") &&
+    home.text.includes("controlled biomedical") &&
+    home.text.includes("100%") &&
+    home.text.includes("0%"),
+  "index result must identify the controlled comparison",
+);
+assert(
+  !/48\/48|0\/48|15\/15|10\/15|360 hosted traces|2-3 days|11 percentage points|then tested those changes/.test(
+    home.text,
+  ),
+  "public impact copy must use the reviewed percentage wording",
+);
+assert(
+  !home.html.includes('class="hm-map"'),
+  "keep diagrams inside the case studies",
+);
+assert(count(home.html, 'class="hm-story"') === 3, "show three case studies");
+for (const [i, item] of hero.previews.entries()) {
+  const record = [work.featured, work.mcp, work.harness][i];
   assert(
-    count(home.text, mark.label) === 2,
-    `mark label must appear on the map and on its record: ${mark.label}`,
+    home.text.includes(item.title) && home.text.includes(item.summary),
+    "missing case study preview",
   );
+  assert(
+    home.html.includes(`class="hm-story" href="/#${record.id}"`) &&
+      home.ids.has(record.id),
+    "missing case study destination",
+  );
+  assert(home.text.includes(item.label), "missing case study chapter");
 }
 for (const item of latest.items) {
   assert(home.hrefs.includes(item.href), `latest link missing: ${item.title}`);
 }
+// Both projections must be meaningful before hydration, including the return paths.
+for (const [slug, stages, routes] of [
+  ["ticket-review", 6, 7],
+  ["hosted-mcp", 5, 3],
+  ["ax-retest", 7, 8],
+] as const) {
+  for (const suffix of ["", "-compact"]) {
+    const id = slug + suffix;
+    const figure =
+      home.html
+        .split(`aria-labelledby="${id}-title ${id}-desc">`)[1]
+        ?.split("</svg>")[0] ?? "";
+    assert(
+      figure.startsWith(`<title id="${id}-title">`) &&
+        figure.includes(`<desc id="${id}-desc">`),
+      `Missing accessible drawing: ${id}`,
+    );
+    assert(
+      count(figure, 'class="hm-stage"') === stages &&
+        count(figure, 'class="hm-route"') === routes,
+      `Incomplete drawing: ${id}`,
+    );
+  }
+}
+assert(
+  count(home.html, 'class="hm-bar-track"') === 4 &&
+    count(home.html, 'class="hm-metric-outcome"') === 1,
+  "Only quantitative outcomes use bars",
+);
 const prLinks = home.hrefs.filter((href) => href.includes("/pull/"));
 for (const href of prLinks) {
   assert(

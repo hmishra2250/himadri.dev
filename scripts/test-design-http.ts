@@ -74,8 +74,13 @@ async function main() {
     "--cobalt:#2855d8",
     ".hm-section-bar",
     ".hm-rows",
-    ".hm-flow",
-    ".hm-nd",
+    ".hm-drawing--compact",
+    ".hm-route",
+    ".hm-stage",
+    ".hm-metric-outcome",
+    ".hm-tl-role",
+    ".hm-story",
+    ".hm-introduction",
   ]) {
     assert(
       css.replace(/\s/g, "").includes(token),
