@@ -1664,6 +1664,11 @@ button {
     gap: 8px;
   }
 }
+@media (min-width: 740px) and (max-width: 899px) and (max-height: 710px) {
+  .hm-introduction {
+    padding-block: 28px;
+  }
+}
 @media (min-width: 740px) and (max-width: 899px) and (min-height: 900px) {
   .hm-introduction {
     grid-template-columns: minmax(0, 1fr) 43%;
@@ -1750,6 +1755,12 @@ button {
   }
   .hm-statement p {
     margin: 12px 0 4px;
+  }
+}
+@media (max-width: 360px) and (max-height: 600px) {
+  .hm-introduction {
+    padding-block: 12px;
+    gap: 16px;
   }
 }
 @media (max-height: 540px) and (min-width: 520px) {
