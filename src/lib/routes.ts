@@ -47,6 +47,7 @@ const retired = (
 
 export const routeManifest: RouteManifestEntry[] = [
   page("/", "Home"),
+  page("/work/mudita", "Mudita Studios"),
   page("/resume", "Resume", { includeInNav: true }),
 
   // Retired in the October 2026 one-page redesign. Old links land on the

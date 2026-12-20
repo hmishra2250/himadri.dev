@@ -1058,6 +1058,9 @@ button {
 .hm-closing .hm-label {
   color: var(--ink-muted);
 }
+.hm-closing-title .hm-body {
+  color: var(--ink-soft);
+}
 .hm-closing-title .hm-h2 {
   max-width: 18ch;
 }
@@ -1787,5 +1790,77 @@ button {
   .hm-selected,
   .hm-story {
     break-inside: avoid;
+  }
+}
+
+/* ------------------------------------------------------------ C19 case study */
+
+.hm-case-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--s-6);
+  padding-top: var(--s-8);
+}
+.hm-case-hero > .hm-h1 {
+  max-width: 16ch;
+  font-size: clamp(40px, 5.5vw, 72px);
+  text-wrap: balance;
+}
+.hm-case-hero > .hm-lead {
+  max-width: 68ch;
+}
+.hm-case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+.hm-case-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-8);
+  width: 100%;
+  margin: var(--s-6) 0 0;
+  padding-block: var(--s-6);
+  border-block: 1px solid var(--rule);
+}
+.hm-case-facts dd {
+  margin: var(--s-2) 0 0;
+}
+.hm-case-intro {
+  max-width: 68ch;
+  margin-bottom: var(--s-8);
+}
+.hm-case-decisions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-8);
+}
+.hm-case-decision {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding-top: var(--s-6);
+  border-top: 2px solid var(--cobalt);
+}
+.hm-case-result {
+  border-top: 1px solid var(--hair);
+  padding-top: var(--s-4);
+}
+@media (max-width: 899px) {
+  .hm-case-decisions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hm-case-decision {
+    max-width: 68ch;
+  }
+}
+@media (max-width: 599px) {
+  .hm-case-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+  .hm-case-actions .hm-btn {
+    white-space: normal;
   }
 }

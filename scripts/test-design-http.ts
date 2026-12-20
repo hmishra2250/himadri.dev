@@ -7,6 +7,7 @@ import {
   publicRoutes,
   retiredRedirectRoutes,
 } from "../src/lib/routes";
+import { links } from "../src/content/site";
 import { siteConfig } from "../src/lib/metadata";
 import { checkCopy } from "../src/lib/validation";
 
@@ -35,6 +36,25 @@ async function main() {
       `${route.path} returned ${response.status}`,
     );
     const html = await response.text();
+    assert(
+      !response.redirected,
+      `${route.path}: must serve directly without redirect`,
+    );
+    assert(
+      !/noindex/i.test(response.headers.get("x-robots-tag") ?? ""),
+      `${route.path}: HTTP robots must allow indexing`,
+    );
+    assert(
+      !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html),
+      `${route.path}: metadata must allow indexing`,
+    );
+    if (route.path === "/work/mudita") {
+      assert(
+        html.includes(links.linkedin) &&
+          html.includes("ticket-review-compact-title"),
+        "Mudita: LinkedIn and compact QA figure must be served",
+      );
+    }
     assert(
       (html.match(/<main[\s>]/g) ?? []).length === 1,
       `${route.path}: one main`,
@@ -106,6 +126,19 @@ async function main() {
       `${route.path} redirects to ${location}, expected ${expected}`,
     );
   }
+
+  const sitemap = await (await fetch(new URL("/sitemap.xml", base))).text();
+  for (const route of publicRoutes) {
+    assert(
+      sitemap.includes(new URL(route.path, siteConfig.url).toString()),
+      `${route.path}: missing from served sitemap`,
+    );
+  }
+  const robots = await (await fetch(new URL("/robots.txt", base))).text();
+  assert(
+    robots.includes("Allow: /") && !robots.includes("Disallow: /work"),
+    "public work study must be crawlable",
+  );
 
   const unknown = await fetch(new URL("/case-studies/not-a-page", base), {
     redirect: "manual",

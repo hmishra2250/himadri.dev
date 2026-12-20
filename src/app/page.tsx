@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import {
+  ArrowLink,
   Background,
   BeforeAfterChart,
   Chips,
@@ -19,6 +20,7 @@ import {
   hero,
   latest,
   links,
+  muditaStudy,
   projects,
   pullRequestUrl,
   sections,
@@ -220,6 +222,9 @@ export default function Home() {
               <a href="#selected">
                 {hero.action} <span aria-hidden="true">↓</span>
               </a>
+              <a href={links.linkedin}>
+                {muditaStudy.contact} <span aria-hidden="true">↗</span>
+              </a>
               <a href={links.agentExperience}>
                 {hero.guide} <span aria-hidden="true">↗</span>
               </a>
@@ -277,7 +282,14 @@ export default function Home() {
             title={featured.title}
             story={featured.story}
             points={featured.points}
-            extra={<Chips links={featured.evidence} />}
+            extra={
+              <>
+                <ArrowLink href={links.muditaStudy}>
+                  {muditaStudy.read}
+                </ArrowLink>
+                <Chips links={featured.evidence} />
+              </>
+            }
             figure={<FigurePlayer kind="flow" diagram={featured.diagram} />}
           />
           <Record

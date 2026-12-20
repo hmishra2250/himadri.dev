@@ -10,7 +10,7 @@ import { renderSite } from "./lib/render-site";
 
 const errors: string[] = [];
 
-for (const required of ["/", "/resume"]) {
+for (const required of ["/", "/resume", "/work/mudita"]) {
   if (!publicRoutes.some((route) => route.path === required)) {
     errors.push(`required public route missing: ${required}`);
   }

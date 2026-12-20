@@ -6,7 +6,7 @@ import { renderSite } from "./lib/render-site";
 const manifest = JSON.parse(
   readFileSync(".next/prerender-manifest.json", "utf8"),
 );
-for (const route of ["/", "/resume"]) {
+for (const route of ["/", "/resume", "/work/mudita"]) {
   const entry = manifest.routes[route];
   assert.ok(entry, `${route} must be prerendered at build time`);
   assert.equal(
@@ -17,7 +17,7 @@ for (const route of ["/", "/resume"]) {
   assert.ok(!manifest.dynamicRoutes[route]);
 }
 console.log(
-  "Home and Resume are statically prerendered, with no request-time content rendering.",
+  "Home, Resume and Mudita are statically prerendered, with no request-time content rendering.",
 );
 
 /*

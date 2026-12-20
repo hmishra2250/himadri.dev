@@ -48,8 +48,13 @@ if (existsSync(join(appDir, "api"))) {
 }
 
 const publicPaths = publicRoutes.map((route) => route.path).sort();
-if (JSON.stringify(publicPaths) !== JSON.stringify(["/", "/resume"])) {
-  errors.push(`public routes must be exactly / and /resume: ${publicPaths}`);
+if (
+  JSON.stringify(publicPaths) !==
+  JSON.stringify(["/", "/resume", "/work/mudita"])
+) {
+  errors.push(
+    `public routes must be exactly /, /resume and /work/mudita: ${publicPaths}`,
+  );
 }
 const navPaths = navRoutes.map((route) => route.path);
 if (JSON.stringify(navPaths) !== JSON.stringify(["/resume"])) {
@@ -117,7 +122,7 @@ async function main() {
     process.exit(1);
   }
   console.log(
-    `Route smoke test passed: 2 public pages, ${retiredRedirectExpectations.size} retired URLs redirect, resume asset in place.`,
+    `Route smoke test passed: 3 public pages, ${retiredRedirectExpectations.size} retired URLs redirect, resume asset in place.`,
   );
 }
 

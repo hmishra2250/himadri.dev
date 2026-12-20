@@ -24,6 +24,17 @@ const routeSeoData = {
       "I build agents. Then I try to break them. Explore the AI products I lead at Mudita Studios and my Agent Experience work.",
     lastModified: "2026-12-20",
   },
+  "/work/mudita": {
+    title: "Product engineering at Mudita Studios",
+    description:
+      "How Himadri Mishra leads delivery across AI products at Mudita Studios: workflow automation, requirements, business diagnostics and coding-agent review.",
+    canonicalPath: "/work/mudita",
+    openGraphTitle:
+      "From customer workflows to working products | Himadri Mishra",
+    openGraphDescription:
+      "Product scope, architecture and delivery across the Mudita Studios portfolio, with a visual walkthrough of coding-agent and browser QA review.",
+    lastModified: "2026-12-20",
+  },
   "/resume": {
     title: "Resume",
     description:

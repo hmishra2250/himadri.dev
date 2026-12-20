@@ -178,7 +178,7 @@ export function validateRoutes(): string[] {
   const pageFile = (path: string) =>
     join(appDir, ...path.split("/").filter(Boolean), "page.tsx");
 
-  for (const required of ["/", "/resume"]) {
+  for (const required of ["/", "/resume", "/work/mudita"]) {
     if (!requiredRoutes.some((route) => route.path === required)) {
       errors.push(`required route missing or disabled: ${required}`);
     }

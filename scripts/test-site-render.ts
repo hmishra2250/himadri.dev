@@ -1,5 +1,13 @@
 import { readFileSync } from "node:fs";
-import { hero, latest, projects, sections, work } from "../src/content/site";
+import {
+  hero,
+  latest,
+  links,
+  muditaStudy,
+  projects,
+  sections,
+  work,
+} from "../src/content/site";
 import { checkCopy } from "../src/lib/validation";
 import { renderSite } from "./lib/render-site";
 
@@ -9,7 +17,8 @@ const assert = (condition: unknown, message: string) => {
 };
 const count = (text: string, needle: string) => text.split(needle).length - 1;
 
-const [home, resume] = renderSite();
+const pages = renderSite();
+const [home, resume, mudita] = pages;
 
 // One message per layer: the punchline is the h1, once; the context line, once.
 const h1s = [...home.html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)];
@@ -105,6 +114,58 @@ for (const [i, item] of hero.previews.entries()) {
   );
   assert(home.text.includes(item.label), "missing case study chapter");
 }
+assert(
+  home.hrefs.includes(links.muditaStudy),
+  "home must link to the full Mudita study",
+);
+assert(
+  home.text.includes(muditaStudy.read),
+  "show an explicit Mudita case-study action",
+);
+assert(
+  mudita.text.includes(muditaStudy.title),
+  "render the Mudita study title",
+);
+assert(
+  (mudita.html.match(/<h1[\s>]/g) ?? []).length === 1,
+  "Mudita study must have one h1",
+);
+for (const page of [home, mudita]) {
+  assert(
+    page.hrefs.includes(links.linkedin) &&
+      page.text.includes(muditaStudy.contact),
+    `${page.path}: clear LinkedIn contact action`,
+  );
+}
+for (const decision of muditaStudy.portfolio.decisions) {
+  assert(
+    mudita.text.includes(decision.decision) &&
+      mudita.text.includes(decision.result),
+    `missing product decision: ${decision.label}`,
+  );
+}
+assert(
+  mudita.html.includes("ticket-review-compact-title") &&
+    mudita.html.includes("ticket-review-title"),
+  "case study must retain both coding and QA figure layouts",
+);
+assert(
+  mudita.text.includes("In staging") &&
+    mudita.text.includes("Engineers decide what to merge"),
+  "retain the staging qualification and human merge decision",
+);
+assert(
+  links.firecrawlPullRequests ===
+    "https://github.com/search?q=org%3Afirecrawl+author%3Ahmishra2250+is%3Amerged+is%3Apublic&type=pullrequests" &&
+    home.hrefs.includes(links.firecrawlPullRequests),
+  "contributions must link to the public signed-out search",
+);
+assert(
+  !pages.some((page) =>
+    page.hrefs.some((href) => href.startsWith("https://github.com/pulls")),
+  ),
+  "do not link to the authenticated pull-request dashboard",
+);
 for (const item of latest.items) {
   assert(home.hrefs.includes(item.href), `latest link missing: ${item.title}`);
 }
@@ -149,7 +210,7 @@ assert(
   `expected at least 7 pull request links, found ${prLinks.length}`,
 );
 
-for (const page of [home, resume]) {
+for (const page of pages) {
   for (const error of checkCopy(page.text, `rendered ${page.path}`)) {
     failures.push(error);
   }

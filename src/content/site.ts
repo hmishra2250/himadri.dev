@@ -131,8 +131,9 @@ export const links = {
   agentExperience: "https://agentexperience.tech/",
   agentExperienceGuides: "https://agentexperience.tech/insights/",
   resume: "/resume",
+  muditaStudy: "/work/mudita",
   firecrawlPullRequests:
-    "https://github.com/pulls?q=is%3Apr+author%3Ahmishra2250+org%3Afirecrawl+is%3Amerged",
+    "https://github.com/search?q=org%3Afirecrawl+author%3Ahmishra2250+is%3Amerged+is%3Apublic&type=pullrequests",
 } as const;
 
 export const pullRequestUrl = (pr: PullRequest) =>
@@ -145,7 +146,7 @@ export const hero = {
   punchline: "I build agents. Then I try to break them.",
   lead: [
     "I lead AI product engineering at ",
-    { text: "Mudita Studios", href: "/#coding-agent" },
+    { text: "Mudita Studios", href: links.muditaStudy },
     ". Previously, I led Agent Experience at ",
     { text: "Firecrawl", href: "/#harness" },
     ".",
@@ -184,6 +185,106 @@ export const hero = {
     "mudita-coding-agent",
     "firecrawl-programme",
   ] satisfies ProofClaimId[],
+};
+
+/** Public case study, reconciled from the approved Mudita experience entry. */
+export const muditaStudy = {
+  title: "From customer workflows to working products.",
+  lead: "I own end-to-end delivery across the studio portfolio: client automation, business diagnostics and internal developer tools. I define scope and architecture, guide engineers and decide where agents can act independently and where people review the work.",
+  contact: "Talk with me on LinkedIn",
+  back: "Back to selected work",
+  read: "Read the Mudita case study",
+  facts: [
+    { label: "My role", value: "AI Product Engineer" },
+    { label: "Ownership", value: "Product scope, architecture and delivery" },
+    { label: "Working with", value: "Engineers, analysts and agents" },
+  ],
+  portfolio: {
+    label: "Portfolio decisions",
+    title: "Start with the customer workflow.",
+    intro:
+      "I mapped customer workflows to requirements, code and live environments across products. This made the gaps between deployed software and a complete customer journey visible, along with the team responsible for the next step.",
+    decisions: [
+      {
+        label: "Client automation",
+        title: "Connect intake to execution.",
+        decision:
+          "I built the core path from client intake and the operator console to the SDK and runtime.",
+        result:
+          "The runtime supports multiple sandbox providers. In staging, it called a model without exposing the API key to sandboxed code.",
+        proof: ["mudita-platform-design", "mudita-runtime-boundary"],
+      },
+      {
+        label: "Requirements",
+        title: "Keep decisions separate from questions.",
+        decision:
+          "I compared interview formats and redesigned how conversations and source documents become specifications.",
+        result:
+          "Teams can distinguish decisions from open questions. I delivered the workflow in production through Codex and MCP.",
+        proof: ["mudita-requirements-design", "mudita-requirements"],
+      },
+      {
+        label: "Business diagnostics",
+        title: "Keep findings connected to their sources.",
+        decision:
+          "I built claim verification into the analysis workflow so analysts can trace findings to documents and connected data.",
+        result:
+          "Analysts can share signed reports with company details hidden while retaining the source trail behind the findings.",
+        proof: ["mudita-main-engineer", "mudita-report-sharing"],
+      },
+    ],
+    proof: ["mudita-delivery-platform", "mudita-platform-design"],
+  },
+  review: {
+    label: "Development and QA",
+    title: "Give reviewers evidence for each requirement.",
+    story:
+      "I designed how developers and QA agents work together. The coding agent turns Slack and Jira requests into draft pull requests. A browser agent checks the acceptance criteria and saves evidence as the run progresses.",
+    points: [
+      "A second model reviews the diff, and independent checks run before human review. An interrupted browser run still leaves evidence that an engineer can inspect.",
+      "Engineers decide what to merge. I also revised the rules for handing development and QA work between agents and people.",
+    ],
+    proof: [
+      "mudita-coding-agent",
+      "mudita-browser-qa",
+      "mudita-workflow-leadership",
+    ],
+  },
+  closing: {
+    label: "Work with me",
+    title: "Have a product workflow in mind?",
+    line: "Talk with me about AI products, developer tools and how engineers review agent work.",
+  },
+  proof: ["mudita-delivery-platform"],
+} satisfies {
+  title: string;
+  lead: string;
+  contact: string;
+  back: string;
+  read: string;
+  facts: { label: string; value: string }[];
+  portfolio: {
+    label: string;
+    title: string;
+    intro: string;
+    decisions: {
+      label: string;
+      title: string;
+      decision: string;
+      result: string;
+      proof: ProofClaimId[];
+    }[];
+    proof: ProofClaimId[];
+  };
+  review: {
+    label: string;
+    title: string;
+    story: string;
+    points: string[];
+    proof: ProofClaimId[];
+  };
+  closing: { label: string; title: string; line: string };
+  proof: ProofClaimId[];
 };
 
 /** The words on every figure player */

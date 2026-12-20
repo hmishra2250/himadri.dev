@@ -30,6 +30,30 @@ const resume = "public/resume/Himadri_Mishra_CV.pdf";
 
 export const proofClaims = [
   {
+    id: "mudita-runtime-boundary",
+    claim:
+      "The workflow runtime supports multiple sandbox providers. In staging, it called a model without exposing the API key to sandboxed code.",
+    sourcePath:
+      "Mudita Studios, owner-approved public experience entry, December 2026",
+    sourceLocator:
+      "LinkedIn experience, workflow platform and staging credential boundary",
+    sourceType: "work-record",
+    confidentialityLevel: "public",
+    approvedForPublicUse: true,
+  },
+  {
+    id: "mudita-report-sharing",
+    claim:
+      "Analysts can trace business diagnostics findings to documents and connected data, then share signed reports with company details hidden.",
+    sourcePath:
+      "Mudita Studios, owner-approved public experience entry, December 2026",
+    sourceLocator:
+      "LinkedIn experience, business diagnostics and report sharing",
+    sourceType: "work-record",
+    confidentialityLevel: "public",
+    approvedForPublicUse: true,
+  },
+  {
     id: "firecrawl-index-scope",
     claim:
       "In a separate test on unrelated tasks, agents called the paper index 0% of the time. This measures paper-index calls within the tested tasks.",

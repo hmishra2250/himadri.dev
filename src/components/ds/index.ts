@@ -3,6 +3,7 @@
  * design-system/v3 (tokens.css and components.css); these components emit
  * only the classes documented in design-system/v3/readme.md.
  */
+export { CaseDecisions } from "./CaseDecisions";
 export { Background } from "./Background";
 export { BeforeAfterChart, MeasuresChart } from "./Charts";
 export { DocumentPages, type DocumentPage } from "./DocumentPages";

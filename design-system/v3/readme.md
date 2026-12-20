@@ -51,6 +51,7 @@ v2 (`design-system/tokens`, `components`, `ui_kits`) is the previous system; the
 | C16 | Identity | `hm-byline` | SiteHeader |
 | C17 | Introduction | `hm-opening`, `hm-introduction`, `hm-art`, `hm-statement`, `hm-intro-links` | Home |
 | C18 | Chapter label | `hm-chapter` | Record |
+| C19 | Case study | `hm-case-hero`, `hm-case-actions`, `hm-case-facts`, `hm-case-intro`, `hm-case-decisions`, `hm-case-decision`, `hm-case-result` | `CaseDecisions`, MuditaPage |
 
 The portrait and name link home. The opening shows the headline and short bio beside the approved mint cube. On laptop screens, check that all three previews fit. On phones they stack after the introduction. The résumé preview preserves the document aspect ratio and links to the full-size PDF.
 
@@ -67,3 +68,5 @@ Verify the three diagrams against the systems they describe. Keep labels and cap
 FIG. 1 shows the credential boundary and separates the model review from independent checks. FIG. 2 compares the two connection designs with aligned clients and distinct endpoint routes. FIG. 3 distinguishes the return path from separate search checks. The wide and compact SVG views share their data, step state and controls. Below 552px of figure width, the workflow runs vertically, the comparison narrows and the loop uses two columns. Retain every label in both layouts. Use a unique title, description and marker IDs per projection.
 
 C14 uses bars for measured quantities and a text result for equivalence within a margin. C15 gives each role a row on one proportional time axis. Test 320px screens for collisions and 1440 by 790 for first-screen fit.
+
+C19 extends the same column and type system to `/work/mudita`. A role summary introduces the case, three product decisions stack below 900px, and role facts stack below 600px. The existing coding-agent figure retains its wide and compact views. Contact links lead to LinkedIn.

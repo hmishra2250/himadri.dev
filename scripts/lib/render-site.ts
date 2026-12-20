@@ -1,6 +1,7 @@
 import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Home from "../../src/app/page";
+import MuditaPage from "../../src/app/work/mudita/page";
 import ResumePage from "../../src/app/resume/page";
 import { SiteHeader } from "../../src/components/site/SiteHeader";
 
@@ -44,5 +45,9 @@ function render(path: string, page: () => React.ReactNode): RenderedPage {
 }
 
 export function renderSite(): RenderedPage[] {
-  return [render("/", Home), render("/resume", ResumePage)];
+  return [
+    render("/", Home),
+    render("/resume", ResumePage),
+    render("/work/mudita", MuditaPage),
+  ];
 }
