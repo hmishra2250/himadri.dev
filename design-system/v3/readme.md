@@ -34,7 +34,7 @@ v2 (`design-system/tokens`, `components`, `ui_kits`) is the previous system; the
 | Id  | Component                | Classes                                                                        | React                                       |
 | --- | ------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------- |
 | C1  | Header                   | `hm-header`, `hm-byline`, `hm-anchors`, `hm-quiet`, `hm-progress`                 | `SiteHeader`                                |
-| C2  | Button and arrow link    | `hm-btn`, `hm-btn--bright`, `hm-arrow-link`                                    | `ArrowLink`                                 |
+| C2  | Button and arrow link    | `hm-btn`, `hm-btn--paper`, `hm-arrow-link`                                    | `ArrowLink`                                 |
 | C3  | Evidence chip            | `hm-chips`, `hm-chip`, `hm-chip-face`, `hm-chip-merged`                        | `Chip`, `Chips`                             |
 | C4  | Status                   | `hm-status[data-kind]`, `hm-status-dot`                                        | `Status`                                    |
 | C5  | Figure panel and player  | `hm-panel`, `hm-panel-head`, `hm-fig`, `hm-player`, `hm-ctl`, `hm-steps`, `hm-caption`, `hm-live` | `FigurePlayer`                |
@@ -70,3 +70,5 @@ FIG. 1 shows the credential boundary and separates the model review from indepen
 C14 uses bars for measured quantities and a text result for equivalence within a margin. C15 gives each role a row on one proportional time axis. Test 320px screens for collisions and 1440 by 790 for first-screen fit.
 
 C19 extends the same column and type system to `/work/mudita`. A role summary introduces the case, three product decisions stack below 900px, and role facts stack below 600px. The existing coding-agent figure retains its wide and compact views. Contact links lead to LinkedIn.
+
+C10 gives the closing section one pearl action on ink, followed by understated text links on the same left edge. Keep all destinations. Reserve filled controls for the primary action and use the same treatment on the homepage and Mudita case study. The homepage anchor is `#full-record`.
