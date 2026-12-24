@@ -269,13 +269,16 @@ button {
   background: var(--cobalt-press);
   transform: translateY(1px) scale(0.98);
 }
-.hm-btn--bright {
-  background: var(--cobalt-bright);
+.hm-btn--paper {
+  background: var(--pearl);
   color: var(--ink);
   font-weight: 600;
 }
-.hm-btn--bright:hover {
-  background: var(--cobalt-light);
+.hm-btn--paper:hover {
+  background: var(--paper);
+}
+.hm-btn--paper:active {
+  background: var(--pearl-warm);
 }
 .hm-arrow-link {
   min-height: 44px;
@@ -1073,22 +1076,22 @@ button {
 .hm-ink-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2);
+  gap: var(--s-1) var(--s-6);
   font-size: var(--fs-small);
 }
 .hm-ink-link {
-  height: 44px;
-  padding: 0 var(--s-3);
+  min-height: 44px;
+  min-width: var(--s-6);
+  padding: 0;
   display: inline-flex;
   align-items: center;
   gap: var(--s-1);
-  border-radius: var(--r-control);
-  border: 1px solid var(--ink-line);
-  color: var(--ink-text);
-  transition: background-color var(--dur-fast) var(--ease-in-out);
+  color: var(--ink-soft);
+  text-underline-offset: 5px;
 }
 .hm-ink-link:hover {
-  background: var(--ink-2);
+  color: var(--ink-text);
+  text-decoration: underline;
 }
 
 /* ------------------------------------------------------------ resume page */

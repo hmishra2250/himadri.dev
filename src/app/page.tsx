@@ -373,14 +373,14 @@ export default function Home() {
         <ProjectRows items={projects.side} />
       </Section>
 
-      <section className="hm-wrap hm-closing-wrap">
+      <section id="full-record" className="hm-wrap hm-closing-wrap">
         <div className="hm-closing hm-ink">
           <div className="hm-closing-title">
             <span className="hm-label">{closing.label}</span>
             <h2 className="hm-h2">{closing.title}</h2>
           </div>
           <div className="hm-closing-actions">
-            <a className="hm-btn hm-btn--bright" href={links.resume}>
+            <a className="hm-btn hm-btn--paper" href={links.resume}>
               {closing.action} <span aria-hidden="true">→</span>
             </a>
             <div className="hm-ink-links">

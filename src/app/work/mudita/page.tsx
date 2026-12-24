@@ -80,7 +80,7 @@ export default function MuditaPage() {
               <p className="hm-body">{study.closing.line}</p>
             </div>
             <div className="hm-closing-actions">
-              <a className="hm-btn hm-btn--bright" href={links.linkedin}>
+              <a className="hm-btn hm-btn--paper" href={links.linkedin}>
                 {study.contact} <span aria-hidden="true">↗</span>
               </a>
               <Link className="hm-ink-link" href="/#selected">
